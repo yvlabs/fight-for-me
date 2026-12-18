@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#000000">
+  <title>Fight for Me</title>
+  <link rel="icon" href="assets/keep.svg">
+  <link rel="preload" as="image" href="assets/parchment.svg">
+  <link rel="preload" as="font" href="assets/Jersey15-Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="fortress.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="bible.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 32 48"><path d="M26 4 6 24l20 20"/></symbol>
+  <symbol id="arrow" viewBox="0 0 8 12"><path d="M5 0h2v1H5zM4 1h3v1H4zM3 2h3v1H3zM2 3h3v1H2zM1 4h3v1H1zM0 5h3v1H0zM0 6h3v1H0zM1 7h3v1H1zM2 8h3v1H2zM3 9h3v1H3zM4 10h3v1H4zM5 11h2v1H5z"/></symbol>
+  <symbol id="grid" viewBox="0 0 12 12"><path d="M0 0h5v1H0zM7 0h5v1H7zM0 1h5v1H0zM7 1h5v1H7zM0 2h5v1H0zM7 2h5v1H7zM0 3h5v1H0zM7 3h5v1H7zM0 4h5v1H0zM7 4h5v1H7zM0 7h5v1H0zM7 7h5v1H7zM0 8h5v1H0zM7 8h5v1H7zM0 9h5v1H0zM7 9h5v1H7zM0 10h5v1H0zM7 10h5v1H7zM0 11h5v1H0zM7 11h5v1H7z"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 12 12"><path d="M9 0h1v1H9zM9 1h2v1H9zM0 2h3v1H0zM7 2h5v1H7zM0 3h4v1H0zM6 3h6v1H6zM2 4h3v1H2zM6 4h2v1H6zM9 4h2v1H9zM3 5h4v1H3zM9 5h1v1H9zM4 6h4v1H4zM9 6h1v1H9zM3 7h2v1H3zM6 7h2v1H6zM9 7h2v1H9zM0 8h4v1H0zM6 8h6v1H6zM0 9h3v1H0zM7 9h5v1H7zM9 10h2v1H9zM9 11h1v1H9z"/></symbol>
+  <symbol id="info" viewBox="0 0 12 12"><path d="M3 0h6v1H3zM2 1h8v1H2zM1 2h2v1H1zM9 2h2v1H9zM0 3h2v1H0zM5 3h2v1H5zM10 3h2v1H10zM0 4h2v1H0zM10 4h2v1H10zM0 5h2v1H0zM4 5h3v1H4zM10 5h2v1H10zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM0 7h2v1H0zM5 7h2v1H5zM10 7h2v1H10zM0 8h2v1H0zM4 8h4v1H4zM10 8h2v1H10zM1 9h2v1H1zM9 9h2v1H9zM2 10h8v1H2zM3 11h6v1H3z"/></symbol>
+  <symbol id="close" viewBox="0 0 10 10"><path d="M0 0h2v1H0zM8 0h2v1H8zM0 1h3v1H0zM7 1h3v1H7zM1 2h3v1H1zM6 2h3v1H6zM2 3h6v1H2zM3 4h4v1H3zM3 5h4v1H3zM2 6h6v1H2zM1 7h3v1H1zM6 7h3v1H6zM0 8h3v1H0zM7 8h3v1H7zM0 9h2v1H0zM8 9h2v1H8z"/></symbol>
+  <symbol id="search" viewBox="0 0 12 12"><path d="M2 0h5v1H2zM1 1h7v1H1zM0 2h2v1H0zM7 2h2v1H7zM0 3h2v1H0zM7 3h2v1H7zM0 4h2v1H0zM7 4h2v1H7zM0 5h2v1H0zM7 5h2v1H7zM0 6h2v1H0zM7 6h2v1H7zM1 7h7v1H1zM2 8h5v1H2zM8 8h2v1H8zM9 9h2v1H9zM10 10h2v1H10zM11 11h1v1H11z"/></symbol>
+  <symbol id="external" viewBox="0 0 12 12"><path d="M5 0h7v1H5zM5 1h7v1H5zM9 2h3v1H9zM0 3h4v1H0zM8 3h4v1H8zM0 4h2v1H0zM7 4h2v1H7zM10 4h2v1H10zM0 5h2v1H0zM6 5h2v1H6zM10 5h2v1H10zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM0 7h2v1H0zM4 7h2v1H4zM0 8h2v1H0zM9 8h2v1H9zM0 9h2v1H0zM9 9h2v1H9zM0 10h11v1H0zM0 11h11v1H0z"/></symbol>
+  <symbol id="pause" viewBox="0 0 8 10"><path d="M0 0h3v1H0zM5 0h3v1H5zM0 1h3v1H0zM5 1h3v1H5zM0 2h3v1H0zM5 2h3v1H5zM0 3h3v1H0zM5 3h3v1H5zM0 4h3v1H0zM5 4h3v1H5zM0 5h3v1H0zM5 5h3v1H5zM0 6h3v1H0zM5 6h3v1H5zM0 7h3v1H0zM5 7h3v1H5zM0 8h3v1H0zM5 8h3v1H5zM0 9h3v1H0zM5 9h3v1H5z"/></symbol>
+  <symbol id="play" viewBox="0 0 10 10"><path d="M0 0h2v1H0zM0 1h4v1H0zM0 2h6v1H0zM0 3h8v1H0zM0 4h10v1H0zM0 5h10v1H0zM0 6h8v1H0zM0 7h6v1H0zM0 8h4v1H0zM0 9h2v1H0z"/></symbol>
+  <symbol id="book" viewBox="0 0 20 14">
+    <path fill="#c07641" d="M0 2h20v11h-8v1H8v-1H0z"/>
+    <path fill="#ffdb82" d="M1 1h7v1h4V1h7v11h-7v1H8v-1H1z"/>
+    <path fill="#fff2bc" d="M2 0h6v1h1v10H8v-1H2zM18 0h-6v1h-1v10h1v-1h6z"/>
+    <path fill="#995037" d="M9 2h2v10H9zM3 3h4v1H3zm0 2h5v1H3zm0 2h3v1H3zm10-4h4v1h-4zm-1 2h5v1h-5zm1 2h3v1h-3z"/>
+  </symbol>
+</svg>
+<main class="overview">
+  <section class="scene" aria-label="Trial selection">
+    <div id="vista">
+      <canvas id="storm" aria-hidden="true"></canvas>
+      <h1 id="title" aria-live="polite">Fear</h1>
+    </div>
+    <div class="topbar">
+      <header>
+        <div class="brand"><img src="assets/keep.svg" width="39" height="45" alt=""><span>Fight for Me</span></div>
+        <nav aria-label="Explore">
+          <button id="find" class="choose" aria-expanded="false" aria-controls="search-bar"><svg><use href="#search"/></svg>Search</button>
+          <button id="choose" class="choose"><svg><use href="#grid"/></svg>All trials</button>
+          <button id="random" aria-label="Random trial" title="Random trial"><svg><use href="#shuffle"/></svg></button>
+          <button id="about" aria-label="About and sources" title="About and sources" aria-haspopup="dialog"><svg><use href="#info"/></svg></button>
+        </nav>
+      </header>
+      <label class="search" id="search-bar" hidden><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Find a trial" aria-label="Find a trial" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div id="library">
+      <div id="options" role="group" aria-label="All trials"><noscript>Enable JavaScript to browse the trial library.</noscript></div>
+      <p id="error" role="alert" hidden>The library couldn’t load. <a href="./">Try again</a></p>
+    </div>
+    <div class="trial">
+      <button class="step" id="back" aria-label="Previous trial"><svg><use href="#chevron"/></svg></button>
+      <button class="step" id="forward" aria-label="Next trial"><svg class="right"><use href="#chevron"/></svg></button>
+    </div>
+  </section>
+  <section class="desk" aria-label="Passages">
+    <div class="divider" aria-hidden="true"><div><svg viewBox="0 0 20 14"><use href="#book"/></svg></div></div>
+    <div id="hope">
+      <div id="hope-content" hidden>
+        <p id="hope-text"></p>
+        <a id="hope-link" target="_blank" rel="noopener noreferrer"></a>
+        <p id="hope-credit"></p>
+      </div>
+      <button id="hope-retry" hidden>Reload verse</button>
+    </div>
+    <div id="scrolls"></div>
+    <div id="pages" aria-label="Scroll pages" hidden>
+      <button id="earlier" aria-label="Previous scrolls"><svg><use href="#arrow"/></svg></button>
+      <span id="position" aria-live="polite"></span>
+      <button id="later" aria-label="Next scrolls"><svg class="right"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="reader" hidden>
+      <button id="return"><svg><use href="#arrow"/></svg>Scrolls</button>
+      <aside id="speak-tip" hidden>
+        <strong>Speak the words out loud.</strong>
+        <span>Tap anywhere for the next word.</span>
+        <button id="dismiss-tip" aria-label="Dismiss reading tip"><svg><use href="#close"/></svg></button>
+      </aside>
+      <div class="verse-stage">
+        <div id="passage" tabindex="0" role="region" aria-labelledby="reference" aria-description="Tap anywhere or press Enter or Space for the next word." aria-keyshortcuts="Enter Space" aria-live="polite"></div>
+        <h2 id="reference"></h2>
+      </div>
+      <div class="actions">
+        <button id="retry" hidden>Try again</button>
+        <button id="listen" hidden><svg><use href="#play"/></svg><span>Listen</span></button>
+        <button id="replay" hidden>Amen</button>
+        <span id="hit" role="status"></span>
+      </div>
+      <footer>
+        <a id="context" target="_blank" rel="noopener noreferrer">YouVersion <svg><use href="#external"/></svg></a>
+        <p id="credit"></p>
+        <p id="audio-credit"></p>
+      </footer>
+    </div>
+  </section>
+</main>
+<dialog id="details" aria-labelledby="details-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close details"><svg><use href="#close"/></svg></button>
+    <h2 id="details-title">About the scrolls</h2>
+  </div>
+  <div class="notes">
+    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to read the passage in the New International Version and launch a strike. Listen plays the selected verses from Max McLean’s recording when available. Tap anywhere on the reading screen to advance one word at a time. During narration, the entire passage turns yellow. Scroll longer passages by hand. The tower crumbles as the sun rises. You can also bring it down with repeated strikes. Use Scrolls or Escape to return. The YouVersion link opens the passage in a new tab.</p>
+    <p>These are draft associations for review. They draw on community votes in the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener noreferrer">OpenBible.info Topical Bible</a>. The themes are selected, regrouped and relabeled from its December 14, 2026 <a href="https://a.openbible.info/data/topic-scores.zip">index</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    <p>Read each passage in context. There is no score, diagnosis or promise of recovery. Some trials involve adult themes.</p>
+    <p>The demo remembers when you dismiss the reading tip. It saves no reading history. The overview loads a single verse from the YouVersion Platform. Opening a scroll requests its passage and audio timing information from the YouVersion Platform. Listen streams the chapter from YouVersion and plays the selected verses. Trial names and searches stay in the browser. External links open sites with their own privacy practices.</p>
+    <p class="credits">An independent demo from <a href="mailto:biblelabs.dev@gmail.com">Bibleinator Labs</a>. No affiliation with YouVersion or Life.Church.</p>
+    <a class="data" href="trials.json" download>Download the reference database (JSON)</a>
+  </div>
+</dialog>
+</body>
+</html>

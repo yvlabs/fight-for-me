@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 38" preserveAspectRatio="none" shape-rendering="crispEdges">
+ <defs>
+  <linearGradient id="vellum" x2="0" y2="1">
+   <stop stop-color="#dba363"/><stop offset=".25" stop-color="#ffdfa2"/><stop offset=".6" stop-color="#ffedbe"/><stop offset="1" stop-color="#e0a965"/>
+  </linearGradient>
+  <g id="roll">
+   <path fill="#1b1125" d="M4 0h5v2h2v2h1v29h-2v3H8v2H4v-2H2v-3H1V5h1V2h2z"/>
+   <path fill="#b36138" d="M4 2h4v33H4zM3 4h7v29H3z"/>
+   <path fill="#ffcf63" d="M5 1h2v35H5zM3 3h6v2H3zm0 29h6v2H3z"/>
+   <path fill="#84422a" d="M1 5h10v27H1z"/>
+   <path fill="#dd984d" d="M2 6h8v25H2z"/>
+   <path fill="#f6c476" d="M3 6h5v24H3z"/>
+   <path fill="#ffedb3" d="M4 7h2v22H4z"/>
+   <path fill="#ffdf8d" d="M6 7h1v23H6z"/>
+  </g>
+ </defs>
+ <path fill="#23132c" d="M6 4h104v30H6z"/>
+ <path fill="url(#vellum)" d="M8 5h100v28H8z"/>
+ <path fill="#bf7843" d="M9 5h4v28H9zm94 0h4v28h-4zM13 6h90v1H13zm0 25h90v1H13z"/>
+ <path fill="#ffeca9" d="M14 7h88v1H14zm0 23h88v1H14z"/>
+ <path fill="#edb275" d="M13 8h2v6h-2zm88 11h2v11h-2zM15 28h3v1h-3zm84-18h2v2h-2z"/>
+ <use href="#roll"/><use href="#roll" transform="translate(116 0) scale(-1 1)"/>
+</svg>

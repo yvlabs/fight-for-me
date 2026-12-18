@@ -1,0 +1,56 @@
+name: Publish Fight for Me
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the static site
+        run: |
+          for file in site/*.js; do node --check "$file"; done
+          node -e "if (!require('./site/trials.json').trials.length) process.exit(1)"
+      - name: Add the dedicated browser App Key to the deployment only
+        env:
+          APP_KEY: ${{ secrets.YVP_DEMO_APP_KEY }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os
+          key = os.environ["APP_KEY"].strip()
+          if not key:
+              raise SystemExit("Missing YVP_DEMO_APP_KEY")
+          path = Path("site/bible.js")
+          text = path.read_text()
+          marker = "'__YVP_DEMO_APP_KEY__'"
+          assert text.count(marker) == 1
+          path.write_text(text.replace(marker, json.dumps(key)))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: publish
+        uses: actions/deploy-pages@v4
