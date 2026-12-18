@@ -56,6 +56,7 @@ document.fonts.ready.then(fitTitle)
 function fitPassage() {
   if (!el('reader').classList.contains('revealed')) return
   const passage = el('passage')
+  passage.classList.remove('fits')
   let lo = Math.round(Math.min(40, Math.max(27, innerWidth * .032)))
   let hi = Math.ceil(Math.min(innerWidth * .108, innerHeight * .145, 160))
   while (lo < hi) {
@@ -65,6 +66,8 @@ function fitPassage() {
     else hi = size - 1
   }
   passage.style.fontSize = lo + 'px'
+  // Even a fraction of a scrollable pixel lets a focused word shift on tap.
+  passage.classList.toggle('fits', passage.scrollHeight <= passage.clientHeight + 1)
 }
 new ResizeObserver(fitPassage).observe(document.querySelector('.verse-stage'))
 document.fonts.ready.then(fitPassage)

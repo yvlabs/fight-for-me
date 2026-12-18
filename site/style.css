@@ -218,6 +218,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 }
 /* The active word changes ink only. All spans retain the same metrics. */
 #reader.revealed{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#passage.fits{overflow:clip}
 #passage span{box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #passage.narrating{color:#ffe163;transition-duration:.85s}
 @media(prefers-reduced-motion:reduce){#passage,#passage.narrating{transition:none}}
