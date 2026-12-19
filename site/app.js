@@ -249,9 +249,8 @@ filter.onkeydown = e => {
   if(e.key==='Enter')options.querySelector('button')?.click()
 }
 
-// One fixed, non-personalized verse from the existing Hope entries.
-async function loadHope(){
-  const verse = trials.flatMap(t=>t.remedies).find(r=>r.id==='ROM.15.13')
+// The overview passage is independent of the trial list and search.
+async function loadHope(verse){
   el('hope-retry').hidden = true
   try {
     const {text,credit} = await bible.passage(verse.id)
@@ -265,7 +264,6 @@ async function loadHope(){
     el('hope-retry').hidden = false
   }
 }
-el('hope-retry').onclick = loadHope
 el('about').onclick=event=>{
   event.preventDefault()
   el('details').showModal()
@@ -303,5 +301,6 @@ document.addEventListener('keydown',e=>{
 fetch('trials.json').then(r=>r.json()).then(data=>{
   trials=data.trials
   library()
-  loadHope()
+  el('hope-retry').onclick = () => loadHope(data.overviewVerse)
+  loadHope(data.overviewVerse)
 }).catch(()=>{el('error').hidden=false})
