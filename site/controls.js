@@ -27,6 +27,10 @@
   const picker=el('versions')
   const strip=el('version-strip')
   const status=el('version-status')
+  // Available translations represented in ECPA bestseller lists. Prefer the
+  // current NASB edition to giving the same translation two leading slots.
+  const featured=[111,110,2692,1588]
+  const rank=item=>featured.includes(item.id) ? featured.indexOf(item.id) : featured.length
   let catalog, expires=0
   function scroll(step) {
     strip.scrollBy({left:step*Math.max(145,strip.clientWidth-90),
@@ -37,6 +41,26 @@
     el('versions-forward').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1
   }
   strip.onscroll=updateArrows
+  // Phones and trackpads scroll natively. Give a mouse drag the same result.
+  let drag
+  strip.onpointerdown=e=>{
+    if(e.pointerType==='mouse' && e.button===0)
+      drag={id:e.pointerId, x:e.clientX, left:strip.scrollLeft}
+  }
+  strip.onpointermove=e=>{
+    if (drag?.id!==e.pointerId || !(e.buttons&1)) return
+    const dx=e.clientX-drag.x
+    if (!strip.hasPointerCapture(e.pointerId)){
+      if (Math.abs(dx)<5) return
+      strip.setPointerCapture(e.pointerId)
+      strip.classList.add('dragging')
+    }
+    strip.scrollLeft=drag.left-dx
+  }
+  strip.onpointerup=strip.onpointercancel=strip.onlostpointercapture=()=>{
+    drag=null
+    strip.classList.remove('dragging')
+  }
   new ResizeObserver(updateArrows).observe(strip)
   el('versions-back').onclick=()=>scroll(-1)
   el('versions-forward').onclick=()=>scroll(1)
@@ -91,14 +115,12 @@
       const list=await catalog
       if (!list.length) throw new Error()
       if (!picker.open) return
-      // Pin NIV at the start so there's always a familiar way back.
-      const items=[...list].sort((a,b)=>Number(b.id===111)-Number(a.id===111) ||
+      const items=[...list].sort((a,b)=>rank(a)-rank(b) ||
         a.abbr.localeCompare(b.abbr))
       const cards=items.map(item=>card(item,book))
       strip.replaceChildren(...cards.sort((a,b)=>Number(a.disabled)-Number(b.disabled)))
       status.textContent=''
-      const selected=strip.querySelector('[aria-pressed="true"]')
-      selected?.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'})
+      strip.scrollLeft=0
       updateArrows()
     } catch {
       catalog=null

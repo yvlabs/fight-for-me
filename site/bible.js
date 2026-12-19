@@ -17,7 +17,7 @@ const bible = (() => {
         ? Date.parse(delay) : Date.now() + (Number(delay) || 60)*1000
     }
     if(!res.ok) throw new Error('Content unavailable')
-    return res.json()
+    return res.status===204 ? {data:[]} : res.json()
   }
 
   async function englishCatalog(allAvailable) {
@@ -68,14 +68,34 @@ const bible = (() => {
     return {text:result.content,credit}
   }
 
+  // Share one listing across rapid choices. After a request resolves the
+  // browser's private HTTP cache handles max-age and revalidation.
+  let pendingList
+  async function recordings() {
+    const items=[]
+    let token=''
+    do {
+      const page=await request('audio-bibles?language_ranges%5B%5D=en&page_size=99'+token)
+      items.push(...page.data)
+      token=page.next_page_token ? '&page_token='+encodeURIComponent(page.next_page_token) : ''
+    } while(token)
+    return items
+  }
+
+  const newTestament=new Set('MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' '))
   async function audio(id,signal,version=defaultVersion) {
     const [book,chapter,verses] = id.split('.')
     const [first,last=first] = verses.split('-').map(Number)
-    // A recording's API id comes from the current listing and may change.
-    const list = await request('audio-bibles?bible_id=' + version,signal)
-    const voice = list.data.find(r=>(version!==defaultVersion || r.stable_id===recording) && r.has_timings &&
-      r.bible_ids.includes(version))
-    if(!voice) throw new Error('Recording unavailable')
+    const testament=newTestament.has(book) ? 'new_testament' : 'old_testament'
+    pendingList ??= recordings().finally(()=>{pendingList=null})
+    const voices=await pendingList
+    if (signal?.aborted) return null
+    const voice=voices.filter(r=>r.has_timings && r.bible_ids.includes(version) &&
+      (version!==defaultVersion || r.stable_id===recording) && !/synthetic/i.test(r.title) &&
+      ['full',testament,'portions'].includes(r.coverage))
+      .sort((a,b)=>Number(b.coverage==='full')-Number(a.coverage==='full') ||
+        Number(a.dramatized)-Number(b.dramatized))[0]
+    if(!voice) return null
     const data = await request('audio-bibles/' + encodeURIComponent(voice.id) +
       '/books/' + encodeURIComponent(book) + '/chapters/' + encodeURIComponent(chapter),signal)
     const timings = data.timings || []

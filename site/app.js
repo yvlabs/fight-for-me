@@ -196,7 +196,6 @@ function setReferences(remedies) {
   const count=remedies.length
   const {id,reference}=remedies[verseIndex]
   el('verse-name').textContent=reference
-  el('reference').querySelector('small').textContent=edition.abbr
   el('version').querySelector('span').textContent=edition.abbr
   el('version').setAttribute('aria-label','Bible version, '+edition.abbr)
   el('context').href='https://www.bible.com/bible/'+edition.id+'/'+id+'.'+encodeURIComponent(edition.abbr)
@@ -233,6 +232,12 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
   reader.setAttribute('aria-busy','true')
   const covered=initial ? introduce(signal) : null
   const available=!version.books || version.books.includes(id.split('.')[0])
+  // Check coverage behind the opening cue, or after a short pause to skip
+  // intermediate choices when browsing rapidly. Never hold up the text.
+  const metadata=available && (async()=>{
+    if (!initial) await new Promise(resolve=>setTimeout(resolve,220))
+    if (!signal.aborted) return bible.audio(id,signal,version.id)
+  })().catch(()=>null)
   let result
   try {
     if (available) result=await bible.passage(id,signal,version.id)
@@ -258,8 +263,9 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
     el('credit').textContent=result.credit || ''
     readingCue.display(result.text)
     if (!el('amen').disabled) readingCue.prime()
-    narration.prepare(id,signal,version.id)
+    narration.prepare(metadata,signal)
   } else {
+    request.abort()
     narration.clear()
     el('credit').textContent=''
     passageText.style.removeProperty('font-size')

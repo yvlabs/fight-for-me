@@ -1,12 +1,12 @@
 # Scripture Fights for Me
 
-The browser demo is prepared for GitHub Pages. Publication is pending.
+[Open the browser demo](https://yvlabs.github.io/fight-for-me/).
 
 Choose a trial, open a scroll and read at your own pace. Each tap advances one word and brings down part of the tower. The last tap leaves the cross standing. Choose Listen to hear the passage instead. The text fades to yellow, and the scene follows playback.
 
 ## How it works
 
-The demo runs entirely in the browser. It requests Bible text, publisher notices and, after tapping Listen, recording details and verse times from the [YouVersion Platform](https://developers.youversion.com/api-usage). When available, Listen streams Max McLean’s recording of the NIV from YouVersion. No Bible text, recordings or playback URLs are bundled with the site.
+The demo runs entirely in the browser. It requests Bible text, publisher notices, recording details and verse times from the [YouVersion Platform](https://developers.youversion.com/api-usage). When available, Listen streams Max McLean’s recording of the NIV from YouVersion. No Bible text, recordings or playback URLs are bundled with the site.
 
 The trial list and search run locally. The browser remembers the chosen button style. The app keeps no reading history and includes no analytics. GitHub serves the site. YouVersion receives the passage and audio requests.
 
@@ -18,13 +18,13 @@ The saved list contains only names and references in this browser profile. Anyon
 
 ## Reading and comparing versions
 
-The screen fades to black and holds “Tap While you read and pray” for 2.5 seconds while the passage loads. The first word lights up without damaging the tower. Each tap advances one word. **Settings** below **Scrolls** offers five button styles. The default, Sunlight, emphasizes **Amen**.
+The screen fades to black and holds “Tap as you read and pray” for 2.5 seconds while the passage loads. “Tap” pulses twice unless reduced motion is enabled. The first word in the verse lights up without damaging the tower. Each tap advances one word. **Settings** below **Scrolls** offers five button styles. The default, Sunlight, emphasizes **Amen**.
 
-Open the Bible button above **Listen** to swipe through English versions. The strip stays open above the passage while you compare translations. The version choice lasts until reload. The overview stays in NIV. The picker checks the English catalog against the current app’s licensed list and marks missing books. Both apps returned the same 20 versions on December 19, 2026. The reader requests the current version metadata alongside each passage, displays the publisher notice when supplied and always links to the selected version on YouVersion. ASV and CPDV supplied no notice at the time of that check.
+Use the Bible button at the top right to swipe or drag through English versions. NIV, NIrV, NASB2020 and AMP lead the list. This is a sales-based estimate among available translations using the [2025 ECPA list](https://christianbookexpo.com/bestseller/translations.php?id=BO25) and the [December 2023 list](https://christianbookexpo.com/bestseller/translations.php?id=1223) for the fourth choice. We chose the 2020 edition of NASB. Actual reader usage may differ. The strip stays open above the passage while you compare translations. The version choice lasts until reload. The overview stays in NIV. The picker checks the English catalog against the current app’s licensed list and marks missing books. Both apps returned the same 20 versions on December 19, 2026. The reader requests the current version metadata alongside each passage, displays the publisher notice when supplied and always links to the selected version on YouVersion. ASV and CPDV supplied no notice at the time of that check.
 
-Only **Listen** requests audio. NIV uses the existing Max McLean recording. Other translations require a matching YouVersion narration and complete timings for the selection. Changing translations or passages stops pending and active playback while preserving the scene.
+The reader checks [YouVersion recording coverage](https://developers.youversion.com/api/audio-bibles) and exact chapter timings in the background. The browser follows the API’s private HTTP caching limits. The local preview reuses the English recording list for up to one minute and the last twelve chapters’ metadata for up to five minutes. **Listen** appears only when a timed clip is available. Only pressing it streams the MP3. NIV uses the existing Max McLean recording. Other translations require a matching YouVersion narration and complete timings for the selection. Changing translations or passages stops pending and active playback while preserving the scene.
 
-The previous and next buttons use abbreviated book names and cycle through all passages in the current trial, including other pages and personal additions. Left and right arrow keys also work. Changing passages stops the old recording and keeps the current tower, daylight and any Amen transition intact. **Scrolls** returns to the page of the current reference.
+The reference and paddles sit above the passage. The previous and next buttons use abbreviated book names and cycle through all passages in the current trial, including other pages and personal additions. Left and right arrow keys also work. Changing passages stops the old recording and keeps the current tower, daylight and any Amen transition intact. **Scrolls** returns to the page of the current reference.
 
 The selected name moves from its row into the castle heading as the Bible divider rises. Navigation respects reduced motion. When supplied, the full recording notice opens in **Audio credits**. **Amen** disappears, clears the current highlight and completes the demolition and sunrise from the current frame. The page fades to white beneath the cross. The recording can continue, pause or play again without rebuilding the tower. Leaving the passage cancels the animation. Reduced motion goes directly to the final picture.
 
@@ -38,7 +38,7 @@ The December 18, 2026 order is an editorial estimate of interest. Sources measur
 
 ## Deployment
 
-GitHub Pages uses the workflow in this repository. It reads the repository secret `YVP_DEMO_APP_KEY` at build time and inserts the dedicated web app identifier into the deployed JavaScript. Visitors can see that value. Use only a YouVersion App Key intended for a browser app. A fork needs its own registration, licensed access to NIV and the selected audio recording, and GitHub Pages set to GitHub Actions.
+The project repository remains private. Publish only the browser files in `site/` to the `fight-for-me/` folder of [the Pages host](https://github.com/yvlabs/yvlabs.github.io) on main. Omit the unused Jersey font and its license. The host workflow injects the dedicated browser identifier from `YVP_DEMO_APP_KEY` into the deployment artifact. This value is visible to browsers. The dormant workflow here skips pushes to the private source repository.
 
 ## Credits
 

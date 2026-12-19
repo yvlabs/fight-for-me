@@ -71,12 +71,12 @@ const narration = (() => {
   const credit = document.getElementById('audio-credit')
   const info = document.getElementById('audio-info')
   info.onclick = () => document.getElementById('recording').showModal()
-  let player, clip, stopTimer, source
+  let player, clip, stopTimer
 
   function status(text, playing=false) {
     label.textContent = text
     icon.setAttribute('href', playing ? '#pause' : '#play')
-    button.disabled = !source
+    button.disabled = !clip
   }
 
   function clear(switching=false) {
@@ -84,39 +84,26 @@ const narration = (() => {
     if (!switching) readingCue.clear()
     window.fortress?.stop(false)
     const old = player
-    player = clip = source = null
+    player = clip = null
     if (old) {
       old.pause()
       old.removeAttribute('src')
       old.load()
     }
     info.hidden = true
-    button.hidden = !switching
+    button.hidden = true
     status('Listen')
     credit.textContent = ''
   }
 
-  function prepare(id, signal, version) {
-    source = {id, signal, version}
+  // Resolve only the recording and timings. The MP3 request begins inside
+  // the Listen gesture, which also preserves mobile playback permissions.
+  async function prepare(metadata,signal) {
+    const data = await metadata
+    if (signal.aborted || !data) return
+    clip = data
     button.hidden = false
     status('Listen')
-  }
-
-  async function load() {
-    const {id, signal, version} = source
-    status('Loading…')
-    button.disabled = true
-    try {
-      const data = await bible.audio(id,signal,version)
-      if (signal.aborted) return false
-      clip = data
-      credit.textContent = clip.credit
-      info.hidden = !clip.credit
-      return true
-    } catch {
-      if (!signal.aborted) status('No audio')
-      return false
-    }
   }
 
   function createPlayer() {
@@ -160,8 +147,10 @@ const narration = (() => {
     return audio
   }
 
-  button.onclick = async () => {
-    if (!source || (!clip && !await load())) return
+  button.onclick = () => {
+    if (!clip) return
+    credit.textContent = clip.credit
+    info.hidden = !clip.credit
     if (player && !player.paused) {
       player.pause()
       readingCue.clear()
