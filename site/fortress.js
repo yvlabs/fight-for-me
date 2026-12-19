@@ -157,9 +157,9 @@ window.fortress = (() => {
   blocks.sort((a,b)=>a.order-b.order)
   // A short recoil in sprite pixels. The same clock as the stones pauses with narration.
   const recoil=[2,-2,1,-1]
-  let lost=0, progress=0, clock=0, reading=null, last=0, frozen=false, shakeAt=-1
+  let lost=0, progress=0, clock=0, reading=null, ending=null, last=0, frozen=false, shakeAt=-1
   function reset(){
-    reading=null
+    reading=ending=null
     lost=clock=progress=0
     shakeAt=-1
     for(const block of blocks)block.at=null
@@ -169,7 +169,7 @@ window.fortress = (() => {
     const n=Math.floor(blocks.length*progress)
     if(n<=lost)return
     // Group consecutive narrated losses so the tower settles between hits.
-    if(!reading || reading.manual || clock-shakeAt>=.4)shakeAt=clock
+    if(reading?.manual || clock-shakeAt>=.4)shakeAt=clock
     while(lost<Math.min(n,blocks.length)){
       blocks[lost++].at=clock
     }
@@ -178,6 +178,22 @@ window.fortress = (() => {
   function step(time){
     const dt=Math.min(.075,(time-last)/1000)
     last=time
+    // Amen takes over from taps or the audio clock. Keep the finished scene
+    // until reset, even if the recording ends or the listener plays it again.
+    if(ending){
+      clock+=dt
+      if(!ending.done)return
+      ending.elapsed+=dt
+      const t=frozen || !ending.duration ? 1 : Math.min(1,ending.elapsed/ending.duration)
+      const eased=t*t*(3-2*t)
+      breakTo(t===1 ? 1 : ending.base+(1-ending.base)*eased)
+      if(t===1){
+        const done=ending.done
+        ending.done=null
+        done()
+      }
+      return
+    }
     if(frozen)return
     // Between taps only the stones already dislodged keep falling.
     if(!reading || reading.manual){clock+=dt;return}
@@ -244,7 +260,14 @@ window.fortress = (() => {
     },
     get progress(){return progress},
     pause(value){frozen=value},
+    finish(done){
+      if(ending)return
+      reading=null
+      ending={base:progress,elapsed:0,duration:progress===1 ? 0 : .36+1.5*(1-progress),done}
+      window.battlefield?.redraw()
+    },
     readWord(count,total){
+      if(ending)return
       if(count===1){
         if(reading || lost===blocks.length)reset()
         reading={manual:true,base:progress,duration:total,elapsed:0}
@@ -255,10 +278,12 @@ window.fortress = (() => {
       if(frozen)window.battlefield?.redraw()
     },
     follow(duration,seconds){
+      if(ending)return
       if(reading || lost===blocks.length)reset()
       reading={duration,seconds,base:progress,elapsed:0}
     },
     stop(finished){
+      if(ending)return
       reading=null
       if(finished)breakTo(1)
       if(frozen)window.battlefield?.redraw()

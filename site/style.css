@@ -268,6 +268,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 }
 /* The active word changes ink only. All spans retain the same metrics. */
 #reader.revealed{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#reader.revealed:has(#amen:disabled){cursor:default}
 #passage.fits{overflow:clip}
 #passage span{box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #passage.narrating{color:#ffe163;transition-duration:.85s}
@@ -283,9 +284,8 @@ main:has(.reading) #vista::after{
   background:linear-gradient(transparent,white 48%)
 }
 main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
-.amen #passage{color:#211b16;--read-ink:#835505;text-shadow:none}
-.amen #passage.narrating,.amen #reference{color:#835505}
-.amen #passage .spoken{color:#291a20}
+.amen #passage{color:#835505;--read-ink:#835505;text-shadow:none}
+.amen #reference{color:#835505}
 .amen #reader footer,.amen #audio-info{color:#514d48}
 .amen #context{color:#714900}
 .amen #reader :is(#passage,#reference,footer,#context,#audio-info){

@@ -71,7 +71,7 @@ function dismissTip() {
 el('dismiss-tip').onclick = dismissTip
 el('listen').addEventListener('click',dismissTip)
 function tapVerse() {
-  if (!el('reader').classList.contains('revealed') || window.getSelection()?.type === 'Range') return
+  if (el('amen').disabled || !el('reader').classList.contains('revealed') || window.getSelection()?.type === 'Range') return
   dismissTip()
   narration.tapReading()
 }
@@ -199,8 +199,10 @@ el('retry').onclick = () => selected?.click()
 el('amen').onclick = () => {
   dismissTip()
   readingCue.unhighlight()
-  desk.classList.add('amen')
   el('amen').disabled = true
+  const fade = () => desk.classList.add('amen')
+  if (window.fortress) window.fortress.finish(fade)
+  else fade()
 }
 
 function show(i, p=0, origin=null) {
