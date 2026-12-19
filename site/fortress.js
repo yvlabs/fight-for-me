@@ -155,20 +155,25 @@ window.fortress = (() => {
     }
   }
   blocks.sort((a,b)=>a.order-b.order)
-  let lost=0, progress=0, clock=0, reading=null, last=0, frozen=false
+  // A short recoil in sprite pixels. The same clock as the stones pauses with narration.
+  const recoil=[2,-2,1,-1]
+  let lost=0, progress=0, clock=0, reading=null, last=0, frozen=false, shakeAt=-1
   function reset(){
     reading=null
     lost=clock=progress=0
+    shakeAt=-1
     for(const block of blocks)block.at=null
   }
   function breakTo(fraction){
     progress=Math.min(1,Math.max(progress,fraction))
     const n=Math.floor(blocks.length*progress)
     if(n<=lost)return
+    // Group consecutive narrated losses so the tower settles between hits.
+    if(!reading || reading.manual || clock-shakeAt>=.4)shakeAt=clock
     while(lost<Math.min(n,blocks.length)){
       blocks[lost++].at=clock
     }
-    if(lost===blocks.length)document.getElementById('hit').textContent='Stronghold demolished. A cross stands above the rubble.'
+    if(lost===blocks.length)document.getElementById('hit').textContent='Stronghold demolished. The cross stands in the clearing.'
   }
   function step(time){
     const dt=Math.min(.075,(time-last)/1000)
@@ -186,6 +191,7 @@ window.fortress = (() => {
     breakTo(base+(1-base)*played)
   }
   function draw(g,cx,floor){
+    const dx=frozen ? 0 : (recoil[Math.floor((clock-shakeAt)/.045)] ?? 0)
     g.save()
     g.translate(cx,floor-135)
     g.scale(1.08,1)
@@ -193,10 +199,10 @@ window.fortress = (() => {
     for(const b of blocks){
       const {x,y,w,vx,vy,spin,at,land}=b
       if(at===null){
-        g.drawImage(night,x,y,w,8,x,y,w,8)
+        g.drawImage(night,x,y,w,8,x+dx,y,w,8)
         if(progress>0){
           g.globalAlpha=progress
-          g.drawImage(sprite,x,y,w,8,x,y,w,8)
+          g.drawImage(sprite,x,y,w,8,x+dx,y,w,8)
           g.globalAlpha=1
         }
         continue
@@ -209,8 +215,8 @@ window.fortress = (() => {
         g.rotate(Math.round(spin*t*5)/5)
         g.drawImage(sprite,x,y,w,8,-5,-4,w,8)
         g.restore()
-      }else{
-        // Shattered stones collect in a low mound along the foundation.
+      }else if(lost<blocks.length){
+        // Keep fallen stones only until the last section breaks away.
         const rx=Math.round(64+(land-.5)*110)
         const ry=134-Math.round(((x+y)%7)*(1-Math.abs(rx-64)/65))
         g.fillStyle=shadow;g.fillRect(rx,ry,6,4)
