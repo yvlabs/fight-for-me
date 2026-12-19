@@ -6,9 +6,9 @@ Choose a trial, open a scroll and read at your own pace. Each tap advances one w
 
 ## How it works
 
-The demo runs entirely in the browser. It requests NIV text, attribution, audio listings and verse times from the [YouVersion Platform](https://developers.youversion.com/api-usage). When available, Listen streams Max McLean’s recording of the NIV from YouVersion. No Bible text, recordings or playback URLs are bundled with the site.
+The demo runs entirely in the browser. It requests Bible text, publisher notices and, after tapping Listen, recording details and verse times from the [YouVersion Platform](https://developers.youversion.com/api-usage). When available, Listen streams Max McLean’s recording of the NIV from YouVersion. No Bible text, recordings or playback URLs are bundled with the site.
 
-The trial list and search run locally. The browser remembers whether the speaking tip has appeared. The app keeps no reading history and includes no analytics. GitHub serves the site. YouVersion receives the passage and audio requests.
+The trial list and search run locally. The browser remembers the chosen button style. The app keeps no reading history and includes no analytics. GitHub serves the site. YouVersion receives the passage and audio requests.
 
 ## Adding a scroll
 
@@ -16,11 +16,17 @@ Choose **Add** (the plus on a phone) on the trial list or in a castle. Type a ne
 
 The saved list contains only names and references in this browser profile. Anyone sharing that profile can see them. Choose **Add → My scrolls → Remove → Confirm** to remove one. Removing the last personal scroll from a new trial removes that trial. The built-in entries stay intact. New trials appear first, with new scrolls first within a trial.
 
-Selecting a scroll leaves it in place until its passage is ready. Its reference moves below **Amen**. After one second, “Tap while you read” lifts away and the passage rises from the reference with its first word highlighted. The first cue does no damage. Each subsequent tap advances a word. **Listen** is at the top right.
+## Reading and comparing versions
 
-The previous and next buttons beside the reference cycle through all passages in the current trial, including other pages and personal additions. Left and right arrow keys also work. Changing passages stops the old recording and keeps the current tower, daylight and any Amen transition intact. **Scrolls** returns to the page of the current reference.
+The screen fades to black and holds “Tap While you read and pray” for 2.5 seconds while the passage loads. The first word lights up without damaging the tower. Each tap advances one word. **Settings** below **Scrolls** offers five button styles. The default, Sunlight, emphasizes **Amen**.
 
-The selected name moves from its row into the castle heading as the Bible divider rises. Navigation respects reduced motion. The reader keeps the full [Bible version notice](https://developers.youversion.com/sdks/javascript/guides/copyright-and-attribution) visible and opens the full recording notice in **Audio credits**. **Amen** clears the current highlight and completes the demolition and sunrise from the current frame. The page fades to white beneath the cross. The recording can continue, pause or play again without rebuilding the tower. Leaving the passage cancels the animation. Reduced motion goes directly to the final picture.
+Open the Bible button above **Listen** to swipe through English versions. The strip stays open above the passage while you compare translations. The version choice lasts until reload. The overview stays in NIV. The picker checks the English catalog against the current app’s licensed list and marks missing books. Both apps returned the same 20 versions on December 19, 2026. The reader requests the current version metadata alongside each passage, displays the publisher notice when supplied and always links to the selected version on YouVersion. ASV and CPDV supplied no notice at the time of that check.
+
+Only **Listen** requests audio. NIV uses the existing Max McLean recording. Other translations require a matching YouVersion narration and complete timings for the selection. Changing translations or passages stops pending and active playback while preserving the scene.
+
+The previous and next buttons use abbreviated book names and cycle through all passages in the current trial, including other pages and personal additions. Left and right arrow keys also work. Changing passages stops the old recording and keeps the current tower, daylight and any Amen transition intact. **Scrolls** returns to the page of the current reference.
+
+The selected name moves from its row into the castle heading as the Bible divider rises. Navigation respects reduced motion. When supplied, the full recording notice opens in **Audio credits**. **Amen** disappears, clears the current highlight and completes the demolition and sunrise from the current frame. The page fades to white beneath the cross. The recording can continue, pause or play again without rebuilding the tower. Leaving the passage cancels the animation. Reduced motion goes directly to the final picture.
 
 ## Trial order
 
@@ -38,6 +44,6 @@ GitHub Pages uses the workflow in this repository. It reads the repository secre
 
 The topic associations are a draft adapted from the [OpenBible.info Topical Bible](https://www.openbible.info/topics/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Topics and references were filtered, regrouped and relabeled. The 96 trials use 525 scrolls and 235 distinct passages. When a range changes, `sourceId` preserves its provenance. The displayed passage, YouVersion link and audio boundaries use the current `id`. Read each passage in context.
 
-[Cormorant Garamond](site/assets/CormorantGaramond-LICENSE.txt) and [Jersey 15](site/assets/Jersey15-LICENSE.txt) are included under the SIL Open Font License. Scripture and audio remain subject to the publishers’ terms. The reader displays the Bible notice with each passage and offers the audio notice in one tap.
+[Cormorant Garamond](site/assets/CormorantGaramond-LICENSE.txt) and [Jersey 15](site/assets/Jersey15-LICENSE.txt) are included under the SIL Open Font License. Scripture and audio remain subject to the publishers’ terms. When supplied, the Bible notice accompanies the passage and the audio notice opens in one tap.
 
 An independent, free, ad-free demo by Bibleinator Labs. Support and privacy questions can be sent to [Bibleinator Labs](mailto:biblelabs.dev@gmail.com).

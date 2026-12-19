@@ -1,7 +1,7 @@
 // The Pages build inserts this app's dedicated, browser-visible identifier.
 const bible = (() => {
   const appKey = '__YVP_DEMO_APP_KEY__'
-  const version = 111
+  const defaultVersion = 111
   const recording = '86mZOMg-T43U6eRCwESNVQ'
   let retryAfter = 0
 
@@ -20,31 +20,61 @@ const bible = (() => {
     return res.json()
   }
 
-  async function verses(id,signal) {
+  async function englishCatalog(allAvailable) {
+    const base = 'bibles?language_ranges%5B%5D=en&page_size=99' + (allAvailable ? '&all_available=true' : '')
+    const editions = []
+    let token = ''
+    do {
+      const page = await request(base + token)
+      for (const item of page.data) {
+        if (item.language_tag.split('-')[0] === 'en') editions.push({
+          id:item.id, abbr:item.localized_abbreviation || item.abbreviation,
+          title:item.localized_title || item.title, books:item.books
+        })
+      }
+      token = page.next_page_token ? '&page_token=' + encodeURIComponent(page.next_page_token) : ''
+    } while (token)
+    return editions
+  }
+
+  async function versions() {
+    const [all,licensed] = await Promise.all([englishCatalog(true),englishCatalog(false)])
+    const available = new Set(all.map(item=>item.id))
+    return licensed.filter(item=>available.has(item.id))
+  }
+
+  async function verses(id,signal,version=defaultVersion) {
     const [book,chapter] = id.split('.')
     const result = await request('bibles/'+version+'/books/'+encodeURIComponent(book)+
       '/chapters/'+encodeURIComponent(chapter)+'/verses',signal)
     return result.data.map(verse=>verse.passage_id)
   }
 
-  async function passage(id,signal) {
-    const [info, result] = await Promise.all([
+  async function passage(id,signal,version=defaultVersion) {
+    const [info, result, index] = await Promise.all([
       request('bibles/' + version,signal),
-      request('bibles/' + version + '/passages/' + encodeURIComponent(id) + '?format=text',signal)
+      request('bibles/' + version + '/passages/' + encodeURIComponent(id) + '?format=text',signal),
+      version !== defaultVersion && id.includes('-') ? verses(id,signal,version) : null
     ])
-    const credit = info.copyright?.trim() || info.promotional_content?.trim()
-    if(info.id !== version || result.id !== id || !credit || !result.content?.trim())
+    if (index) {
+      const [book,chapter,span] = id.split('.')
+      const [first,last] = span.split('-').map(Number)
+      for (let n=first; n<=last; n++)
+        if (!index.includes(book+'.'+chapter+'.'+n)) throw new Error('Incomplete range')
+    }
+    const credit = info.copyright?.trim() || info.promotional_content?.trim() || ''
+    if(info.id !== version || result.id !== id || !result.content?.trim())
       throw new Error('Incomplete passage')
     return {text:result.content,credit}
   }
 
-  async function audio(id,signal) {
+  async function audio(id,signal,version=defaultVersion) {
     const [book,chapter,verses] = id.split('.')
     const [first,last=first] = verses.split('-').map(Number)
     // A recording's API id comes from the current listing and may change.
     const list = await request('audio-bibles?bible_id=' + version,signal)
-    const voice = list.data.find(r=>r.stable_id===recording && r.has_timings &&
-      r.bible_ids.includes(version) && r.copyright)
+    const voice = list.data.find(r=>(version!==defaultVersion || r.stable_id===recording) && r.has_timings &&
+      r.bible_ids.includes(version))
     if(!voice) throw new Error('Recording unavailable')
     const data = await request('audio-bibles/' + encodeURIComponent(voice.id) +
       '/books/' + encodeURIComponent(book) + '/chapters/' + encodeURIComponent(chapter),signal)
@@ -58,7 +88,7 @@ const bible = (() => {
     const source = data.playback_sources.find(s=>s.format==='mp3')
     if(!source || new URL(source.url).origin !== 'https://cdn.youversion.com' ||
        !(start>=0 && start<end && end<=data.duration_ms)) throw new Error('Invalid audio')
-    return {start:start/1000,end:end/1000,url:source.url,credit:voice.copyright}
+    return {start:start/1000,end:end/1000,url:source.url,credit:voice.copyright?.trim() || ''}
   }
-  return {passage,audio,verses}
+  return {passage,audio,verses,versions}
 })()

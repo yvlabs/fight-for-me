@@ -7,7 +7,8 @@ const options = el('options')
 const filter = el('filter')
 const inOverview = () => main.classList.contains('overview')
 let listPosition = 0, lastTrial
-let request, selected, verseIndex=0, introTimer
+let request, verseIndex=0
+let edition={id:111,abbr:'NIV'}
 
 // Change layout once. Animate the composited layers, never the canvas dimensions
 // or the position of individual words. A second navigation supersedes the first.
@@ -61,66 +62,39 @@ function fanScrolls(direction=0,delay=0) {
   }
 }
 
-let tipSeen = false
-const tipKey = 'strongholds.readingTipSeen'
-try { tipSeen = localStorage.getItem(tipKey) === '1' } catch {}
 const promptText = el('read-prompt')
 const passageText = el('passage')
-const referenceControls = [el('amen'),el('prev-verse'),el('next-verse'),el('reference').querySelector('small')]
-function cancelIntro() {
-  clearTimeout(introTimer)
-  introTimer=null
-  for (const node of [promptText,passageText,el('verse-name'),...referenceControls]) moves.get(node)?.cancel()
-  promptText.hidden=true
-  passageText.style.removeProperty('visibility')
-}
+const reader = el('reader')
 
-function revealWords() {
-  if (!introTimer) return
-  clearTimeout(introTimer)
-  introTimer=null
-  const exit=motion(promptText,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -48px'}],290)
-  if (exit) exit.onfinish=()=>{promptText.hidden=true}
-  else promptText.hidden=true
-  passageText.style.removeProperty('visibility')
-  readingCue.prime()
-  const ref=el('verse-name').getBoundingClientRect()
-  const box=passageText.getBoundingClientRect()
-  const distance=ref.top+ref.height/2-box.top-box.height/2
-  enter(passageText,{opacity:0,translate:'0 '+distance+'px',scale:'.35'},490)
-  if (!tipSeen) {
-    tipSeen=true
-    try { localStorage.setItem(tipKey,'1') } catch {}
-  }
-}
-
-function introduce(origin) {
-  const label=el('verse-name')
-  const end=label.getBoundingClientRect()
-  const dx=origin.left+origin.width/2-end.left-end.width/2
-  const dy=origin.top+origin.height/2-end.top-end.height/2
-  const scale=Math.min(origin.width/end.width,origin.height/end.height)
-  motion(label,[{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},
-    {transform:'none'}],480)
-  // Let the reference cross the controls before their labels appear.
-  for (const node of referenceControls) enter(node,{opacity:0},180,280)
-  passageText.style.visibility='hidden'
-  el('speak-tip').hidden=tipSeen
+// Fetch in parallel with the full black interlude. Keep the scrolls in place
+// under the fade and switch layouts only when the screen is fully covered.
+async function introduce(signal) {
+  main.inert=true
   promptText.hidden=false
-  enter(promptText,{opacity:0,translate:'0 10px'},200,110)
-  introTimer=setTimeout(revealWords,1000)
+  const fade=motion(promptText,[{opacity:0},{opacity:1,offset:.7},{opacity:1}],300)
+  motion(promptText.firstElementChild,[{opacity:0},{opacity:0,offset:.7},{opacity:1}],300)
+  if (fade) await fade.finished.catch(()=>{})
+  if (!signal.aborted) await new Promise(resolve=>setTimeout(resolve,2500))
+}
+function hidePrompt() {
+  moves.get(promptText)?.cancel()
+  moves.get(promptText.firstElementChild)?.cancel()
+  promptText.hidden=true
+  main.inert=false
+}
+async function revealReader(signal) {
+  // Separate the two text layers with a moment of solid black.
+  motion(promptText.firstElementChild,[{opacity:1},{opacity:0,offset:.48},{opacity:0}],520)
+  const fade=motion(promptText,[{opacity:1},{opacity:1,offset:.5},{opacity:0}],520)
+  if (fade) await fade.finished.catch(()=>{})
+  if (signal.aborted) return
+  hidePrompt()
+  el('return').focus({preventScroll:true})
 }
 
-// A tap during the cue reveals the first word. A later tap advances exactly one.
-el('listen').addEventListener('click',cancelIntro)
 function tapVerse() {
-  if (el('amen').disabled || !el('reader').classList.contains('revealed') ||
-      el('reader').hasAttribute('aria-busy') || window.getSelection()?.type === 'Range') return
-  if (introTimer) {
-    revealWords()
-    return
-  }
-  moves.get(passageText)?.cancel()
+  if (el('amen').disabled || !reader.classList.contains('revealed') ||
+      reader.hasAttribute('aria-busy') || window.getSelection()?.type === 'Range') return
   narration.tapReading()
 }
 const readingSurface = target => desk.classList.contains('reading') && !target.closest('button,a,input')
@@ -173,13 +147,13 @@ function fitPassage() {
 new ResizeObserver(fitPassage).observe(document.querySelector('.verse-stage'))
 document.fonts.ready.then(fitPassage)
 
-function stopPassage() {
+function stopPassage(switching=false) {
   request?.abort()
-  selected?.removeAttribute('aria-busy')
-  cancelIntro()
-  narration.clear()
+  hidePrompt()
+  moves.get(passageText)?.cancel()
+  narration.clear(switching)
   request = null
-  el('reader').removeAttribute('aria-busy')
+  reader.removeAttribute('aria-busy')
 }
 function closeReader() {
   stopPassage()
@@ -206,99 +180,114 @@ function returnToScrolls() {
   el('scrolls').children[verseIndex%size]?.focus({preventScroll:true})
 }
 
-// Only the side buttons use abbreviated book names at narrow widths.
+// Keep the full reference both in the center and in each accessible name.
 const shortBooks = {
-  Thessalonians:'Thess.', Corinthians:'Cor.', Chronicles:'Chron.', Deuteronomy:'Deut.',
-  Ecclesiastes:'Eccl.', Lamentations:'Lam.', Philippians:'Phil.', Revelation:'Rev.'
+  GEN:'Gen', EXO:'Ex', LEV:'Lev', NUM:'Num', DEU:'Deut', JOS:'Josh', JDG:'Judg', RUT:'Ruth',
+  '1SA':'1 Sam', '2SA':'2 Sam', '1KI':'1 Kgs', '2KI':'2 Kgs', '1CH':'1 Chr', '2CH':'2 Chr',
+  EZR:'Ezra', NEH:'Neh', EST:'Est', JOB:'Job', PSA:'Ps', PRO:'Prov', ECC:'Eccl', SNG:'Song',
+  ISA:'Isa', JER:'Jer', LAM:'Lam', EZK:'Ezek', DAN:'Dan', HOS:'Hos', JOL:'Joel', AMO:'Amos',
+  OBA:'Obad', JON:'Jon', MIC:'Mic', NAM:'Nah', HAB:'Hab', ZEP:'Zeph', HAG:'Hag', ZEC:'Zech',
+  MAL:'Mal', MAT:'Matt', MRK:'Mk', LUK:'Lk', JHN:'Jn', ACT:'Acts', ROM:'Rom', '1CO':'1 Cor',
+  '2CO':'2 Cor', GAL:'Gal', EPH:'Eph', PHP:'Phil', COL:'Col', '1TH':'1 Thess', '2TH':'2 Thess',
+  '1TI':'1 Tim', '2TI':'2 Tim', TIT:'Tit', PHM:'Phlm', HEB:'Heb', JAS:'Jas', '1PE':'1 Pet',
+  '2PE':'2 Pet', '1JN':'1 Jn', '2JN':'2 Jn', '3JN':'3 Jn', JUD:'Jude', REV:'Rev'
 }
 function setReferences(remedies) {
   const count=remedies.length
-  el('verse-name').textContent=remedies[verseIndex].reference
-  for (const [id,step,direction] of [['prev-verse',-1,'Previous'],['next-verse',1,'Next']]) {
-    const button=el(id)
-    const label=remedies[(verseIndex+step+count)%count].reference
+  const {id,reference}=remedies[verseIndex]
+  el('verse-name').textContent=reference
+  el('reference').querySelector('small').textContent=edition.abbr
+  el('version').querySelector('span').textContent=edition.abbr
+  el('version').setAttribute('aria-label','Bible version, '+edition.abbr)
+  el('context').href='https://www.bible.com/bible/'+edition.id+'/'+id+'.'+encodeURIComponent(edition.abbr)
+  for (const [name,step,direction] of [['prev-verse',-1,'Previous'],['next-verse',1,'Next']]) {
+    const button=el(name)
+    const neighbor=remedies[(verseIndex+step+count)%count]
+    const [book,chapter,verses]=neighbor.id.split('.')
     button.hidden=count===1
-    const text=button.querySelector('span')
-    text.textContent=label
-    const compact=label.replace(/[A-Za-z]+/g,book=>shortBooks[book] || book)
-    if (compact!==label) text.dataset.compact=compact.replace(/^(\d) /,'$1\u00a0')
-    else delete text.dataset.compact
-    button.setAttribute('aria-label',direction+' verse, '+label)
+    button.querySelector('span').textContent=shortBooks[book].replace(' ',' ')+' '+chapter+':'+verses.replace('-','–')
+    button.setAttribute('aria-label',direction+' verse, '+neighbor.reference)
   }
 }
 
-async function readScroll(index, button=null, direction=0) {
-  if (button?.hasAttribute('aria-busy')) return
-  const initial=!!button
+// Wait for the new reading before moving the old text. The background,
+// controls and tower stay still even if the network is slow.
+async function slideOut(direction) {
+  if (reduceMotion.matches || !passageText.animate) return
+  const animation=passageText.animate([{opacity:1,translate:'0 0'},
+    {opacity:0,translate:-direction*42+'px 0'}],{duration:190,easing:'ease-in',fill:'forwards'})
+  moves.set(passageText,animation)
+  await animation.finished.catch(()=>{})
+  animation.cancel()
+}
+async function readScroll(index, {initial=false, direction=0, version}={}) {
+  // A newer comparison can interrupt an earlier translation request.
+  if (!promptText.hidden || (!version && reader.hasAttribute('aria-busy'))) return
+  version ??= edition
+  if (initial) verseIndex=index
   const remedies=trials[current].remedies
   const {id}=remedies[index]
-  // Only leaving the reader resets the scene. Adjacent scrolls replace the
-  // reading and its recording while the tower and any Amen animation persist.
-  stopPassage()
-  selected=button
-  if (initial) button.setAttribute('aria-busy','true')
-  else el('reader').setAttribute('aria-busy','true')
-  const controller = new AbortController()
-  request = controller
-  if (initial) narration.prepare(id,controller.signal)
+  stopPassage(!initial)
+  request = new AbortController()
+  const {signal}=request
+  reader.setAttribute('aria-busy','true')
+  const covered=initial ? introduce(signal) : null
+  const available=!version.books || version.books.includes(id.split('.')[0])
   let result
   try {
-    result=await bible.passage(id,controller.signal)
+    if (available) result=await bible.passage(id,signal,version.id)
   } catch {
-    // An unavailable passage still has a reference, adjacent scrolls and retry.
+    // Missing verses still leave navigation and retry available.
   }
-  if (controller.signal.aborted) return
-  const origin=button?.querySelector('.verse').getBoundingClientRect()
-  button?.removeAttribute('aria-busy')
-  el('reader').removeAttribute('aria-busy')
+  if (signal.aborted) return
+  if (initial) await covered
+  else await slideOut(direction)
+  if (signal.aborted) return
+
   verseIndex=index
+  edition=version
   setReferences(remedies)
-  el('context').href = 'https://www.bible.com/bible/111/' + id + '.NIV'
-  const loaded=!!(result?.text?.trim() && result.credit?.trim())
-  el('reader').classList.toggle('revealed',loaded)
+  const loaded=!!result?.text?.trim()
+  reader.classList.toggle('revealed',loaded)
+  reader.removeAttribute('aria-busy')
   el('retry').hidden=loaded
+  el('retry').textContent=available ? 'Try again' : 'Choose version'
+  el('retry').onclick=()=>available ? readScroll(verseIndex) : el('version').click()
   el('amen').hidden=!loaded
   if (loaded) {
-    el('credit').textContent=result.credit
+    el('credit').textContent=result.credit || ''
     readingCue.display(result.text)
-    if (!initial) narration.prepare(id,controller.signal)
+    if (!el('amen').disabled) readingCue.prime()
+    narration.prepare(id,signal,version.id)
   } else {
-    controller.abort()
     narration.clear()
     el('credit').textContent=''
     passageText.style.removeProperty('font-size')
     passageText.classList.remove('fits')
-    passageText.textContent='This passage couldn’t load. Try again or read it on YouVersion.'
+    passageText.textContent=available ? 'This passage couldn’t load. Try again or choose another version.'
+      : version.abbr+' doesn’t include this book. Choose another version.'
   }
   if (initial) {
-    for (const node of [desk,el('title'),el('storm'),heading]) moves.get(node)?.cancel()
-    const previous=el('vista').getBoundingClientRect()
+    for (const node of [desk,el('title'),el('storm'),heading,el('vista')]) moves.get(node)?.cancel()
     desk.classList.add('reading')
     desk.setAttribute('aria-labelledby','reference')
-    el('reader').hidden=false
-    moveScene(previous)
-    el('return').focus({preventScroll:true})
+    reader.hidden=false
   }
-  if (!loaded) return
   fitPassage()
   passageText.scrollTop=0
-  if (initial) introduce(origin)
-  else {
-    if (!el('amen').disabled) readingCue.prime()
-    enter(passageText,{opacity:0,translate:direction*18+'px 0'},200)
-  }
+  reader.querySelector('footer').scrollTop=0
+  if (initial) revealReader(signal)
+  else enter(passageText,{opacity:0,translate:direction*56+'px 0'},410)
 }
 function adjacent(step) {
   if (el('reader').hasAttribute('aria-busy')) return
   const count=trials[current].remedies.length
-  if(count>1) readScroll((verseIndex+step+count)%count,null,step)
+  if(count>1) readScroll((verseIndex+step+count)%count,{direction:step})
 }
 el('prev-verse').onclick=()=>adjacent(-1)
 el('next-verse').onclick=()=>adjacent(1)
 el('return').onclick = returnToScrolls
-el('retry').onclick = () => readScroll(verseIndex)
 el('amen').onclick = () => {
-  cancelIntro()
   readingCue.unhighlight()
   el('amen').disabled = true
   const fade = () => desk.classList.add('amen')
@@ -329,7 +318,7 @@ function show(i, p=0, origin=null) {
   el('scrolls').replaceChildren(...remedies.slice(page*size,page*size+size).map(({reference,theme},offset)=>{
     const button = document.createElement('button')
     button.className='scroll'
-    button.onclick=()=>readScroll(page*size+offset,button)
+    button.onclick=()=>readScroll(page*size+offset,{initial:true})
     const ref = document.createElement('span')
     ref.className='verse '+(reference.length>19?'long':reference.length>15?'medium':'')
     ref.textContent=reference
@@ -449,11 +438,11 @@ async function loadHope(verse){
   el('hope-retry').hidden = true
   try {
     const {text,credit} = await bible.passage(verse.id)
-    if (!text?.trim() || !credit?.trim()) throw new Error()
+    if (!text?.trim()) throw new Error()
     el('hope-text').textContent = text
     el('hope-link').textContent = verse.reference + ' · NIV · YouVersion'
     el('hope-link').href = 'https://www.bible.com/bible/111/' + verse.id + '.NIV'
-    el('hope-credit').textContent = credit
+    el('hope-credit').textContent = credit || ''
     el('hope-content').hidden = false
     enter(el('hope-content'),{opacity:0})
   } catch {
@@ -488,6 +477,10 @@ document.addEventListener('keydown',e=>{
         next.focus()
       }
     }
+    return
+  }
+  if (!promptText.hidden) {
+    if (e.key==='Escape') returnToScrolls()
     return
   }
   if(e.key==='Escape')return el('reader').hidden ? overview() : returnToScrolls()

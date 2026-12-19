@@ -71,46 +71,51 @@ const narration = (() => {
   const credit = document.getElementById('audio-credit')
   const info = document.getElementById('audio-info')
   info.onclick = () => document.getElementById('recording').showModal()
-  let player, clip, stopTimer
+  let player, clip, stopTimer, source
 
   function status(text, playing=false) {
     label.textContent = text
     icon.setAttribute('href', playing ? '#pause' : '#play')
-    button.disabled = !clip
+    button.disabled = !source
   }
 
-  function clear() {
+  function clear(switching=false) {
     clearTimeout(stopTimer)
-    readingCue.clear()
+    if (!switching) readingCue.clear()
     window.fortress?.stop(false)
     const old = player
-    player = clip = null
+    player = clip = source = null
     if (old) {
       old.pause()
       old.removeAttribute('src')
       old.load()
     }
-    button.hidden = info.hidden = true
+    info.hidden = true
+    button.hidden = !switching
+    status('Listen')
     credit.textContent = ''
   }
 
-  async function prepare(id, signal) {
+  function prepare(id, signal, version) {
+    source = {id, signal, version}
     button.hidden = false
-    info.hidden = false
-    info.disabled = true
-    status('Loading audio…')
+    status('Listen')
+  }
+
+  async function load() {
+    const {id, signal, version} = source
+    status('Loading…')
+    button.disabled = true
     try {
-      const data = await bible.audio(id,signal)
-      if (signal.aborted) return
+      const data = await bible.audio(id,signal,version)
+      if (signal.aborted) return false
       clip = data
       credit.textContent = clip.credit
-      info.disabled = false
-      status('Listen')
+      info.hidden = !clip.credit
+      return true
     } catch {
-      if (signal.aborted) return
-      info.hidden = true
-      button.hidden = false
-      status('Audio unavailable')
+      if (!signal.aborted) status('No audio')
+      return false
     }
   }
 
@@ -155,8 +160,8 @@ const narration = (() => {
     return audio
   }
 
-  button.onclick = () => {
-    if (!clip) return
+  button.onclick = async () => {
+    if (!source || (!clip && !await load())) return
     if (player && !player.paused) {
       player.pause()
       readingCue.clear()
@@ -166,12 +171,12 @@ const narration = (() => {
     }
     const audio = player || createPlayer()
     status('Loading…', true)
-    audio.play().catch(() => {
+    audio.play().catch(error => {
       if (audio !== player || !audio.error && audio.paused && label.textContent === 'Resume') return
       readingCue.clear()
       player = null
       window.fortress?.stop(false)
-      status('Retry audio')
+      status(error.name === 'NotAllowedError' ? 'Tap to play' : 'Retry audio')
     })
   }
   function tapReading() {
