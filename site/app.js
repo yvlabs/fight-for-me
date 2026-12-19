@@ -68,13 +68,24 @@ const reader = el('reader')
 
 // Fetch in parallel with the full black interlude. Keep the scrolls in place
 // under the fade and switch layouts only when the screen is fully covered.
-async function introduce(signal) {
+async function introduce(signal, remedies) {
   main.inert=true
   promptText.hidden=false
-  const fade=motion(promptText,[{opacity:0},{opacity:1,offset:.7},{opacity:1}],300)
-  motion(promptText.firstElementChild,[{opacity:0},{opacity:0,offset:.7},{opacity:1}],300)
-  if (fade) await fade.finished.catch(()=>{})
-  if (!signal.aborted) await new Promise(resolve=>setTimeout(resolve,2500))
+  const exitMs=reduceMotion.matches || !promptText.animate ? 0 : 300
+  motion(promptText,[{opacity:0},{opacity:1,offset:.7},{opacity:1}],220)
+  motion(promptText.firstElementChild,[{opacity:0},{opacity:0,offset:.7},{opacity:1}],220)
+  // The two seconds include both fades. A slow network should never prolong
+  // the cue or prevent the reader from returning to the scrolls.
+  await new Promise(resolve=>setTimeout(resolve,2000-exitMs))
+  if (signal.aborted) return
+  for (const node of [desk,el('title'),el('storm'),heading,el('vista')]) moves.get(node)?.cancel()
+  desk.classList.add('reading')
+  desk.setAttribute('aria-labelledby','reference')
+  setReferences(remedies)
+  el('amen').hidden=el('retry').hidden=true
+  passageText.textContent='Loading…'
+  reader.hidden=false
+  revealReader(signal,exitMs)
 }
 function hidePrompt() {
   moves.get(promptText)?.cancel()
@@ -82,10 +93,10 @@ function hidePrompt() {
   promptText.hidden=true
   main.inert=false
 }
-async function revealReader(signal) {
+async function revealReader(signal,exitMs) {
   // Separate the two text layers with a moment of solid black.
-  motion(promptText.firstElementChild,[{opacity:1},{opacity:0,offset:.48},{opacity:0}],520)
-  const fade=motion(promptText,[{opacity:1},{opacity:1,offset:.5},{opacity:0}],520)
+  motion(promptText.firstElementChild,[{opacity:1},{opacity:0,offset:.48},{opacity:0}],exitMs)
+  const fade=motion(promptText,[{opacity:1},{opacity:1,offset:.5},{opacity:0}],exitMs)
   if (fade) await fade.finished.catch(()=>{})
   if (signal.aborted) return
   hidePrompt()
@@ -230,7 +241,7 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
   request = new AbortController()
   const {signal}=request
   reader.setAttribute('aria-busy','true')
-  const covered=initial ? introduce(signal) : null
+  const covered=initial ? introduce(signal,remedies) : null
   const available=!version.books || version.books.includes(id.split('.')[0])
   // Check coverage behind the opening cue, or after a short pause to skip
   // intermediate choices when browsing rapidly. Never hold up the text.
@@ -251,7 +262,7 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
 
   verseIndex=index
   edition=version
-  setReferences(remedies)
+  if (!initial) setReferences(remedies)
   const loaded=!!result?.text?.trim()
   reader.classList.toggle('revealed',loaded)
   reader.removeAttribute('aria-busy')
@@ -265,7 +276,6 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
     if (!el('amen').disabled) readingCue.prime()
     narration.prepare(metadata,signal)
   } else {
-    request.abort()
     narration.clear()
     el('credit').textContent=''
     passageText.style.removeProperty('font-size')
@@ -273,17 +283,10 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
     passageText.textContent=available ? 'This passage couldn’t load. Try again or choose another version.'
       : version.abbr+' doesn’t include this book. Choose another version.'
   }
-  if (initial) {
-    for (const node of [desk,el('title'),el('storm'),heading,el('vista')]) moves.get(node)?.cancel()
-    desk.classList.add('reading')
-    desk.setAttribute('aria-labelledby','reference')
-    reader.hidden=false
-  }
   fitPassage()
   passageText.scrollTop=0
   reader.querySelector('footer').scrollTop=0
-  if (initial) revealReader(signal)
-  else enter(passageText,{opacity:0,translate:direction*56+'px 0'},410)
+  if (!initial) enter(passageText,{opacity:0,translate:direction*56+'px 0'},410)
 }
 function adjacent(step) {
   if (el('reader').hasAttribute('aria-busy')) return

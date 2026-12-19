@@ -27,9 +27,7 @@
   const picker=el('versions')
   const strip=el('version-strip')
   const status=el('version-status')
-  // Available translations represented in ECPA bestseller lists. Prefer the
-  // current NASB edition to giving the same translation two leading slots.
-  const featured=[111,110,2692,1588]
+  const featured=[111,12,3034,1932] // NIV, ASV, BSB, FBV
   const rank=item=>featured.includes(item.id) ? featured.indexOf(item.id) : featured.length
   let catalog, expires=0
   function scroll(step) {
