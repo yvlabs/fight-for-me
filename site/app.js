@@ -266,12 +266,14 @@ async function loadHope(){
   }
 }
 el('hope-retry').onclick = loadHope
-el('about').onclick=()=>el('details').showModal()
+el('about').onclick=event=>{
+  event.preventDefault()
+  el('details').showModal()
+}
 for(const dialog of document.querySelectorAll('dialog')){
   dialog.querySelector('[data-close]').onclick=()=>dialog.close()
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 }
-el('random').onclick=()=>show(current+1+Math.floor(Math.random()*(trials.length-1)))
 el('back').onclick=()=>show(current-1)
 el('forward').onclick=()=>show(current+1)
 el('earlier').onclick=()=>show(current,page-1)

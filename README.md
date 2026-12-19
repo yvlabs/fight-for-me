@@ -1,4 +1,4 @@
-# Fight for Me
+# Scripture Fights for Me
 
 The browser demo is prepared for GitHub Pages. Publication is pending.
 
