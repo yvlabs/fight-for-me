@@ -13,11 +13,37 @@ let request, selected
 // or the position of individual words. A second navigation supersedes the first.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const moves = new WeakMap()
-function enter(node, from, duration=230, delay=0) {
+function motion(node, frames, duration, delay=0) {
   moves.get(node)?.cancel()
   if (reduceMotion.matches || !node.animate) return
-  moves.set(node,node.animate([from,{opacity:1,translate:'0 0',scale:'1'}],
+  moves.set(node,node.animate(frames,
     {duration,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'}))
+}
+function enter(node, from, duration=230, delay=0) {
+  motion(node,[from,{opacity:1,translate:'0 0',scale:'1'}],duration,delay)
+}
+const heading = document.querySelector('.trial-heading')
+const divider = desk.querySelector('.divider')
+function liftTrial(origin) {
+  const title = el('title')
+  const end = title.getBoundingClientRect()
+  const start = origin.word
+  const dx = start.left + start.width/2 - end.left - end.width/2
+  const dy = start.top + start.height/2 - end.top - end.height/2
+  const scale = Math.min(start.width/end.width,start.height/end.height)
+  const frames = [{
+    transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',color:origin.color
+  }]
+  // A row just under the search bar has little distance to travel. Give it
+  // a short lift before settling over the tower.
+  if (dy<32) frames.push({
+    transform:'translateY('+(Math.min(0,dy)-14)+'px) scale('+(scale+(1-scale)*.52)+')',offset:.52
+  })
+  frames.push({transform:'none',color:getComputedStyle(title).color})
+  motion(title,frames,490)
+  enter(el('storm'),{opacity:0,scale:'1.045'},450)
+  const rise = origin.divider - divider.getBoundingClientRect().top
+  if (divider.offsetHeight) enter(desk,{translate:'0 '+rise+'px'},500,25)
 }
 function moveScene(previous) {
   const vista = el('vista')
@@ -27,9 +53,9 @@ function moveScene(previous) {
   if (previous.width !== next.width || !ratio) return enter(vista,{opacity:0})
   enter(vista,{translate:'0 '+distance+'px',scale:String(ratio),opacity:.6},310)
 }
-function fanScrolls(direction=0) {
+function fanScrolls(direction=0,delay=0) {
   for (const [i,node] of [...el('scrolls').children].entries()) {
-    enter(node,{opacity:0,translate:direction ? direction*24+'px 0' : '0 14px',scale:'.96'},215,i*22)
+    enter(node,{opacity:0,translate:direction ? direction*24+'px 0' : '0 14px',scale:'.96'},215,delay+i*22)
   }
 }
 
@@ -153,6 +179,7 @@ async function readScroll(button, id, reference) {
     el('retry').hidden = false
   }
   button.removeAttribute('aria-busy')
+  for (const node of [desk,el('title'),el('storm'),heading]) moves.get(node)?.cancel()
   const previous = el('vista').getBoundingClientRect()
   desk.classList.add('reading')
   desk.setAttribute('aria-labelledby','reference')
@@ -171,15 +198,17 @@ el('return').onclick = returnToScrolls
 el('retry').onclick = () => selected?.click()
 el('amen').onclick = () => {
   dismissTip()
+  readingCue.unhighlight()
   desk.classList.add('amen')
   el('amen').disabled = true
 }
 
-function show(i, p=0) {
+function show(i, p=0, origin=null) {
   if (!trials.length) return
   const opening = inOverview()
   const changingTrial = i!==current
   const direction = opening ? 0 : Math.sign(i-current || p-page)
+  for (const node of [el('title'),heading,el('vista'),el('storm'),desk]) moves.get(node)?.cancel()
   if (opening) {
     listPosition = window.scrollY
     main.classList.remove('overview')
@@ -209,10 +238,13 @@ function show(i, p=0) {
   }))
   el('position').textContent = (page*size+1)+'–'+Math.min(page*size+size,remedies.length)+' of '+remedies.length
   el('pages').hidden = count<2
-  if (opening) enter(el('vista'),{opacity:0,scale:'1.055'},360)
-  if (opening || changingTrial) enter(document.querySelector('.trial-heading'),
-    {opacity:0,translate:opening ? '0 20px' : direction*36+'px 0'},270)
-  fanScrolls(direction)
+  if (origin) liftTrial(origin)
+  else {
+    if (opening) enter(el('vista'),{opacity:0,scale:'1.055'},360)
+    if (opening || changingTrial) enter(heading,
+      {opacity:0,translate:opening ? '0 20px' : direction*36+'px 0'},270)
+  }
+  fanScrolls(direction,origin ? 165 : 0)
 }
 function library() {
   const term = filter.value.trim().toLowerCase()
@@ -221,9 +253,17 @@ function library() {
     if(!name.toLowerCase().includes(term)) return
     const row = document.createElement('button')
     row.className = 'trial-name'
-    row.textContent = name
+    const word = document.createElement('span')
+    word.textContent = name
+    row.append(word)
     row.dataset.length = name.length>15?'widest':name.length>10?'long':'short'
-    row.onclick = () => { lastTrial = row; show(i) }
+    row.onclick = () => {
+      lastTrial = row
+      // Measure the actual letters in viewport coordinates before hiding the
+      // scrolled list. The button itself spans almost the entire screen.
+      show(i,0,{word:word.getBoundingClientRect(),color:getComputedStyle(row).color,
+        divider:divider.getBoundingClientRect().top})
+    }
     rows.append(row)
   })
   if(!rows.childElementCount) {

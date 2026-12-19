@@ -16,7 +16,7 @@ Choose **Add** (the plus on a phone) on the trial list or in a castle. Type a ne
 
 The saved list contains only names and references in this browser profile. Anyone sharing that profile can see them. Choose **Add → My scrolls → Remove → Confirm** to remove one. Removing the last personal scroll from a new trial removes that trial. The built-in entries stay intact. New trials appear first, with new scrolls first within a trial.
 
-Selecting a scroll leaves it in place until its passage is ready. Navigation uses short fades and transforms and respects reduced motion. The reader keeps the full [Bible version notice](https://developers.youversion.com/sdks/javascript/guides/copyright-and-attribution) visible and opens the full recording notice in **Audio credits**. **Amen** fades the background to white while preserving the words, progress and playback. Leaving the passage clears that effect.
+Selecting a scroll leaves it in place until its passage is ready. The selected name moves from its row into the castle heading as the Bible divider rises. Navigation respects reduced motion. The reader keeps the full [Bible version notice](https://developers.youversion.com/sdks/javascript/guides/copyright-and-attribution) visible and opens the full recording notice in **Audio credits**. **Amen** clears the current word highlight and fades the page beneath the picture to white. The cross, words, progress and playback stay in place. Leaving the passage clears that effect.
 
 ## Trial order
 

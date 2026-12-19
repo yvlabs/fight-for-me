@@ -3,10 +3,14 @@ const readingCue = (() => {
   const passage = document.getElementById('passage')
   let words = [], active, nextWord = 0
 
-  function clear() {
-    passage.classList.remove('narrating')
+  function unhighlight() {
     active?.classList.remove('spoken')
     active = null
+  }
+
+  function clear() {
+    passage.classList.remove('narrating')
+    unhighlight()
     for (let i = 0; i < nextWord; i++) words[i].classList.remove('tapped')
     nextWord = 0
   }
@@ -47,7 +51,7 @@ const readingCue = (() => {
   function narrate() {
     passage.classList.add('narrating')
   }
-  return {display, clear, tap, narrate}
+  return {display, clear, tap, narrate, unhighlight}
 })()
 
 const narration = (() => {

@@ -32,8 +32,8 @@ button svg,.search svg{shape-rendering:geometricPrecision}
 }
 button:where(:not(.scroll,.step,.trial-name)):active:not(:disabled){background:#241c0c;border-color:var(--gold)}
 main{min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.scene{position:relative;isolation:isolate;min-height:clamp(295px,46svh,42vw);background:var(--deep)}
-#storm{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - clamp(36px,5.2svh,72px));pointer-events:none;image-rendering:pixelated}
+.scene{position:relative;isolation:isolate;min-height:clamp(270px,42svh,42vw);background:var(--deep)}
+#storm{pointer-events:none;image-rendering:pixelated}
 header{display:flex;position:relative;justify-content:space-between;align-items:center;gap:6px;padding:clamp(17px,2.85svh,36px) clamp(20px,3.4vw,72px) 0}
 .brand{font:650 clamp(26px,2.6vw,38px)/1.08 Cormorant,Georgia,serif;letter-spacing:-.015em}
 #find,#choose,#add{min-height:44px;gap:7px;padding:0 15px}
@@ -44,7 +44,7 @@ header{display:flex;position:relative;justify-content:space-between;align-items:
 #choose{padding-left:10px}
 #about{display:inline-block;padding:8px 12px 24px;color:#bdbdd2;font-size:14px}
 .trial{
-  position:absolute;inset:0 clamp(4px,1.25vw,26px);display:flex;
+  position:absolute;z-index:2;inset:0 clamp(4px,1.25vw,26px);display:flex;
   align-items:center;justify-content:space-between;pointer-events:none
 }
 #reference:before,#reference:after{
@@ -173,6 +173,7 @@ main.overview{min-height:100dvh;overflow:visible}
   letter-spacing:.015em;color:#fff4dc;text-transform:uppercase;outline-offset:-5px;
   color:var(--trial);outline-color:var(--trial-active)
 }
+.trial-name span{pointer-events:none}
 #options .trial-name[data-length=long]{font-size:clamp(25px,min(6.6vw,5.3dvh),66px)}
 #options .trial-name[data-length=widest]{font-size:clamp(22px,min(5.4vw,4.7dvh),58px)}
 .trial-name+.trial-name:before{
@@ -214,8 +215,10 @@ main.overview{min-height:100dvh;overflow:visible}
 
 /* The trial floats independently above the masonry. */
 @font-face{font-family:Cormorant;src:url(assets/CormorantGaramond.ttf) format("truetype");font-weight:300 700;font-display:swap}
-#vista{position:absolute;inset:0 0 auto;height:calc(100% - clamp(36px,5.2svh,72px));container-type:size;pointer-events:none}
-#storm{position:static;width:100%;height:100%}
+/* Keep a moving title above the rising divider, even from the lowest row. */
+main:not(.overview):not(:has(.reading)) .scene{isolation:auto}
+#vista{position:absolute;inset:0 0 auto;z-index:1;height:calc(100% - clamp(24px,3.2svh,50px));container-type:size;pointer-events:none}
+#storm{display:block;width:100%;height:100%;mask-image:linear-gradient(#000 79.44%,transparent)}
 .trial-heading{
   position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);z-index:1;width:max-content
 }
@@ -272,12 +275,14 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 @property --read-ink{syntax:"<color>";inherits:true;initial-value:#ffda88}
 #passage .tapped{color:var(--read-ink,var(--gold))}
 #passage .spoken{color:#291a20;background:#ffdf86;text-shadow:none;box-shadow:0 .035em #bd6939}
-/* The white layer covers the scene without changing the tower or the audio clock. */
-.desk.reading::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:white;opacity:0
+/* Change the paper behind the picture. The sky, cross and hillside stay put. */
+main:has(.amen) .scene{background-color:white;transition:background-color 1.15s ease-in-out}
+/* Soften the lower edge under the first line, just below the cross's foot. */
+main:has(.reading) #vista::after{
+  content:"";position:absolute;inset:75% 0 0;opacity:0;
+  background:linear-gradient(transparent,white 48%)
 }
-.desk.amen::before{opacity:1;transition:opacity 1.15s ease-in-out}
+main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
 .amen #passage{color:#211b16;--read-ink:#835505;text-shadow:none}
 .amen #passage.narrating,.amen #reference{color:#835505}
 .amen #passage .spoken{color:#291a20}
@@ -287,7 +292,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   transition:color .14s ease .48s,--read-ink .14s ease .48s,text-shadow .14s ease .48s
 }
 @media(prefers-reduced-motion:reduce){
-  .desk.amen::before,.amen #reader :is(#passage,#reference,footer,#context,#audio-info){transition:none}
+  main:has(.amen) .scene,main:has(.amen) #vista::after,.amen #reader :is(#passage,#reference,footer,#context,#audio-info){transition:none}
 }
 .actions{display:flex;gap:20px;justify-content:center;align-items:center;min-width:0}
 .actions button{font-size:17px;min-height:46px;width:min(190px,42vw);white-space:nowrap}
@@ -313,11 +318,11 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 #speak-tip svg{width:12px;height:12px}
 
 @media(max-width:980px){
-  .scene{min-height:clamp(274px,43svh,46vw)}
+  .scene{min-height:clamp(250px,39svh,46vw)}
   #scrolls{width:min(94vw,134svh);gap:8px 16px}
 }
 @media(max-aspect-ratio:1/1),(max-width:680px),(max-height:500px){
-  .scene{min-height:clamp(300px,40svh,560px)}
+  .scene{min-height:clamp(270px,36svh,560px)}
   #scrolls{grid-template-columns:repeat(2,minmax(0,1fr));width:min(93vw,68svh);gap:clamp(6px,1svh,18px) 3vw}
   #scrolls .scroll:nth-child(odd):last-child{grid-column:span 2;justify-self:center;width:calc((100% - 3vw)/2)}
   .desk{padding-top:clamp(32px,3.5svh,58px);padding-bottom:max(14px,env(safe-area-inset-bottom))}
@@ -334,7 +339,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   #find,#choose,#add{padding:0 11px;font-size:15px;gap:5px;min-height:40px}
   .overview #add{padding:0 9px}
   .overview #add span{display:none}
-  main:not(:has(.reading)) #vista{top:51px;height:calc(100% - 84px)}
+  main:not(:has(.reading)) #vista{top:51px;height:calc(100% - 73px)}
   .divider div{width:48px;height:34px}
   .divider svg{width:32px}
   .notes{padding:0 15px 19px}
@@ -359,7 +364,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   #return span{display:none}
 }
 @media(max-height:680px) and (min-width:681px){
-  .scene{min-height:280px}
+  .scene{min-height:258px}
   #scrolls{width:min(90vw,840px)}
 }
 @media(max-height:620px){
@@ -372,7 +377,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   #speak-tip span{display:none}
 }
 @media(max-height:740px) and (orientation:portrait){
-  main:not(.overview):not(:has(.reading)) .scene{min-height:min(45svh,300px)}
+  main:not(.overview):not(:has(.reading)) .scene{min-height:min(41svh,270px)}
   #scrolls{width:min(93vw,57svh)}
   #reader{padding-top:33dvh;gap:6px;grid-template-rows:minmax(0,1fr) 38px auto}
   main:has(.reading) #vista{height:41dvh}

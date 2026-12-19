@@ -142,9 +142,6 @@ window.battlefield = (() => {
       rect(cx+x,y,1,1,roll()>.5?top:grass)
       if(d>59 && roll()<.13)pine(cx+x,y+1,Math.round(6+roll()*14),fir)
     }
-    const fade=bg.createLinearGradient(0,143,0,180)
-    fade.addColorStop(0,'#00000000');fade.addColorStop(1,'#000000')
-    rect(0,143,w,37,fade)
     cross()
   }
   function bloom(){
