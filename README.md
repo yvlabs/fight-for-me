@@ -10,6 +10,22 @@ The demo runs entirely in the browser. It requests NIV text, attribution, audio 
 
 The trial list and search run locally. The browser remembers dismissal of the reading tip. The app keeps no reading history and includes no analytics. GitHub serves the site. YouVersion receives the passage and audio requests.
 
+## Adding a scroll
+
+Choose **Add** (the plus on a phone) on the trial list or in a castle. Type a new trial name or choose an existing one. Enter a reference such as John 3:16 or Psalm 23:1–3. Ranges must be within a single chapter. Short passages work best on phones. Longer custom passages can scroll. The form checks each verse against the [YouVersion verse index](https://developers.youversion.com/api-usage) because a passage request alone can return a partial range. A missing recording does not prevent reading.
+
+The saved list contains only names and references in this browser profile. Anyone sharing that profile can see them. Choose **Add → My scrolls → Remove → Confirm** to remove one. Removing the last personal scroll from a new trial removes that trial. The built-in entries stay intact. New trials appear first, with new scrolls first within a trial.
+
+Selecting a scroll leaves it in place until its passage is ready. Navigation uses short fades and transforms and respects reduced motion. The reader keeps the full [Bible version notice](https://developers.youversion.com/sdks/javascript/guides/copyright-and-attribution) visible and opens the full recording notice in **Audio credits**. **Amen** fades the background to white while preserving the words, progress and playback. Leaving the passage clears that effect.
+
+## Trial order
+
+The December 18, 2026 order is an editorial estimate of interest. Sources measure different things. There is no common prevalence ranking for all 96 trials. Each built-in trial records its source, matched topic and available count or percentage in `interest` in [trials.json](site/trials.json).
+
+1. Anxiety leads as an exact trial name among the [popular Bible App searches YouVersion highlighted in 2026](https://www.youversion.com/news/anxiety-hope-and-healing-youversion-reveals-what-the-world-is-searching-for-in-the-bible-this-year). YouVersion did not assign anxiety a numerical rank there.
+2. [Gallup’s 2025 World Poll](https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx) asked about experiences during much of the previous day. Worry (38%), stress (36%), physical pain (33%), sadness (26%) and anger (23%) follow in descending order. Pain is the closest trial to physical pain.
+3. The other 90 entries descend by summed [OpenBible.info votes](https://a.openbible.info/data/topic-votes.txt) for passages under one topic per trial in the December 14 snapshot, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We matched 83 labels exactly ignoring case. The seven proxies are caring for others, loss of a loved one, rest, self control, tough decisions, weary and widows. Older or broader topics can attract more votes. Votes measure engagement with suggested passages and cannot count people facing a trial.
+
 ## Deployment
 
 GitHub Pages uses the workflow in this repository. It reads the repository secret `YVP_DEMO_APP_KEY` at build time and inserts the dedicated web app identifier into the deployed JavaScript. Visitors can see that value. Use only a YouVersion App Key intended for a browser app. A fork needs its own registration, licensed access to NIV and the selected audio recording, and GitHub Pages set to GitHub Actions.
@@ -18,6 +34,6 @@ GitHub Pages uses the workflow in this repository. It reads the repository secre
 
 The topic associations are a draft adapted from the [OpenBible.info Topical Bible](https://www.openbible.info/topics/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Topics and references were filtered, regrouped and relabeled. The 96 trials use 525 scrolls and 235 distinct passages. When a range changes, `sourceId` preserves its provenance. The displayed passage, YouVersion link and audio boundaries use the current `id`. Read each passage in context.
 
-[Cormorant Garamond](site/assets/CormorantGaramond-LICENSE.txt) and [Jersey 15](site/assets/Jersey15-LICENSE.txt) are included under the SIL Open Font License. Scripture and audio remain subject to the publishers’ terms. The reader displays their credits with each passage.
+[Cormorant Garamond](site/assets/CormorantGaramond-LICENSE.txt) and [Jersey 15](site/assets/Jersey15-LICENSE.txt) are included under the SIL Open Font License. Scripture and audio remain subject to the publishers’ terms. The reader displays the Bible notice with each passage and offers the audio notice in one tap.
 
 An independent, free, ad-free demo by Bibleinator Labs. Support and privacy questions can be sent to [Bibleinator Labs](mailto:biblelabs.dev@gmail.com).

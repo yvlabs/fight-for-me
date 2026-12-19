@@ -243,13 +243,7 @@ window.fortress = (() => {
       return 1-t*t*(3-2*t)
     },
     get progress(){return progress},
-    get standing(){return lost<blocks.length},
-    get target(){return blocks[lost] || {x:59,y:122}},
     pause(value){frozen=value},
-    impact(){
-      if(!reading)breakTo(progress+(lost ? .245 : .035))
-    },
-    get reading(){return !!reading},
     readWord(count,total){
       if(count===1){
         if(reading || lost===blocks.length)reset()

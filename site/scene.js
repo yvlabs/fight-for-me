@@ -2,11 +2,10 @@
 window.battlefield = (() => {
   const canvas=document.getElementById('storm'), g=canvas.getContext('2d')
   const backdrop=document.createElement('canvas'), bg=backdrop.getContext('2d')
-  const replay=document.getElementById('replay')
   const hit=document.getElementById('hit'), reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const title=document.getElementById('title')
   const tower=window.fortress, height=180, floor=135
-  let w,cx,seed,sprouts=[],start=null,paused=false,last=0,animation,aim
+  let w,cx,seed,sprouts=[],paused=false,last=0,animation
   const roll=()=> (seed=seed*16807%2147483647)/2147483647
   const rect=(x,y,width,h,c)=>{bg.fillStyle=c;bg.fillRect(Math.round(x),Math.round(y),Math.ceil(width),Math.ceil(h))}
   function circle(x,y,r,c){
@@ -39,7 +38,7 @@ window.battlefield = (() => {
     return 'rgb('+ch(16)+','+ch(8)+','+ch(0)+')'
   }
   // The 68-pixel cross sits in the landscape, behind the 136-pixel keep.
-  // Falling masonry uncovers it naturally, including during manual strikes.
+  // Falling masonry uncovers it as the passage advances.
   function cross(){
     const top=floor-68, beam=top+16
     const ink='#291929', shade='#542937', wood='#8e492f', light='#ffcf75'
@@ -177,41 +176,6 @@ window.battlefield = (() => {
     phase=-1
     render(performance.now())
   }
-  function impact(){
-    if(!replay.disabled)return
-    hit.textContent='Stronghold hit'
-    tower.impact()
-    replay.disabled=false
-  }
-  function bolt(t){
-    const {x,y}=aim
-    if(t<.53){
-      const progress=Math.max(0,t/.53)
-      const head=x-Math.min(cx,151)*(1-progress)
-      const level=y+(133-y)*(1-progress)**2
-      glow(g,head,level,19,'#ff9e33')
-      for(let i=14;i>=0;i--){
-        const f=progress-i*.024
-        if(f<0)continue
-        const px=Math.round(x-Math.min(cx,151)*(1-f))
-        const py=Math.round(y+(133-y)*(1-f)**2)
-        g.fillStyle=i>8?'#ff6f36':i>3?'#ffbb40':'#fff9b7'
-        g.fillRect(px-2,py-1,5,Math.max(1,5-i/3))
-      }
-      return
-    }
-    impact()
-    const age=t-.53
-    g.globalAlpha=Math.max(0,1-age*2)
-    glow(g,x,y,49,'#ffe5a8')
-    for(let i=0;i<22;i++){
-      const a=i*2.4, r=(i%13+5)*age*6
-      g.fillStyle=i%2?'#ffe596':'#ff9f44'
-      g.fillRect(Math.round(x+r*Math.cos(a)),Math.round(y+r*Math.sin(a)+age*age*34),2,2)
-    }
-    g.globalAlpha=1
-    if(age>.55)start=null
-  }
   function render(now){
     if(!w)return
     tower.step(now)
@@ -254,7 +218,6 @@ window.battlefield = (() => {
       g.fillRect(0,0,w,height)
     }
     bloom()
-    if(start!==null && now>=start)bolt((now-start)/1000)
   }
   function frame(now){
     animation=requestAnimationFrame(frame)
@@ -266,7 +229,6 @@ window.battlefield = (() => {
     paused=value
     tower.pause(value)
     cancelAnimationFrame(animation)
-    if(value && start!==null){impact();start=null}
     if(!value)animation=requestAnimationFrame(frame)
     render(performance.now())
   }
@@ -276,14 +238,6 @@ window.battlefield = (() => {
   toggle(reduced.matches)
   return {
     redraw(){render(performance.now())},
-    reset(){tower.reset();start=null;hit.textContent='';replay.disabled=false;this.redraw()},
-    strike(){
-      if(!tower.standing && !tower.reading)tower.reset()
-      hit.textContent=''
-      replay.disabled=true
-      aim={x:cx+Math.round((tower.target.x-59)*1.08),y:Math.max(18,tower.target.y)}
-      if(paused){impact();this.redraw();return}
-      start=performance.now()
-    }
+    reset(){tower.reset();hit.textContent='';this.redraw()}
   }
 })()

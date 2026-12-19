@@ -55,6 +55,8 @@ const narration = (() => {
   const label = button.querySelector('span')
   const icon = button.querySelector('use')
   const credit = document.getElementById('audio-credit')
+  const info = document.getElementById('audio-info')
+  info.onclick = () => document.getElementById('recording').showModal()
   let player, clip, stopTimer
 
   function status(text, playing=false) {
@@ -74,21 +76,25 @@ const narration = (() => {
       old.removeAttribute('src')
       old.load()
     }
-    button.hidden = true
+    button.hidden = info.hidden = true
     credit.textContent = ''
   }
 
   async function prepare(id, signal) {
+    button.hidden = false
+    info.hidden = false
+    info.disabled = true
+    status('Loading audio…')
     try {
       const data = await bible.audio(id,signal)
       if (signal.aborted) return
       clip = data
-      // Lay out both credits before playback can start.
       credit.textContent = clip.credit
-      button.hidden = false
+      info.disabled = false
       status('Listen')
     } catch {
       if (signal.aborted) return
+      info.hidden = true
       button.hidden = false
       status('Audio unavailable')
     }

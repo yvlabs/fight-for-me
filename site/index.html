@@ -14,6 +14,7 @@
   <script src="scene.js" defer></script>
   <script src="bible.js" defer></script>
   <script src="player.js" defer></script>
+  <script src="personal.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -21,6 +22,7 @@
   <symbol id="chevron" viewBox="0 0 32 48"><path d="M26 4 6 24l20 20"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
   <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></symbol>
   <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
   <symbol id="external" viewBox="0 0 12 12"><path d="M5 0h7v1H5zM5 1h7v1H5zM9 2h3v1H9zM0 3h4v1H0zM8 3h4v1H8zM0 4h2v1H0zM7 4h2v1H7zM10 4h2v1H10zM0 5h2v1H0zM6 5h2v1H6zM10 5h2v1H10zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM0 7h2v1H0zM4 7h2v1H4zM0 8h2v1H0zM9 8h2v1H9zM0 9h2v1H0zM9 9h2v1H9zM0 10h11v1H0zM0 11h11v1H0z"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
@@ -44,8 +46,9 @@
     <div class="topbar">
       <header>
         <h1 class="brand">Scripture Fights for Me</h1>
-        <button id="find" aria-expanded="false" aria-controls="search-bar"><svg><use href="#search"/></svg>Search</button>
+        <button id="find" aria-label="Search" aria-expanded="false" aria-controls="search-bar"><svg><use href="#search"/></svg><span>Search</span></button>
         <button id="choose" aria-label="Back to trials"><svg><use href="#arrow"/></svg>Back</button>
+        <button id="add" aria-label="Add a trial or verse" aria-haspopup="dialog" disabled><svg><use href="#plus"/></svg><span>Add</span></button>
       </header>
       <label class="search" id="search-bar" hidden><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Find a trial" aria-label="Find a trial" autocomplete="off" spellcheck="false"></label>
     </div>
@@ -89,26 +92,59 @@
       <div class="actions">
         <button id="retry" hidden>Try again</button>
         <button id="listen" hidden><svg><use href="#play"/></svg><span>Listen</span></button>
-        <button id="replay" hidden>Amen</button>
+        <button id="amen" hidden>Amen</button>
         <span id="hit" role="status"></span>
       </div>
       <footer>
-        <a id="context" target="_blank" rel="noopener noreferrer">YouVersion <svg><use href="#external"/></svg></a>
+        <div class="source-links">
+          <a id="context" target="_blank" rel="noopener noreferrer">YouVersion <svg><use href="#external"/></svg></a>
+          <button id="audio-info" aria-haspopup="dialog" hidden>Audio credits</button>
+        </div>
         <p id="credit"></p>
-        <p id="audio-credit"></p>
       </footer>
     </div>
   </section>
 </main>
+<dialog id="recording" aria-labelledby="recording-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close audio credits"><svg><use href="#close"/></svg></button>
+    <h2 id="recording-title">Audio credits</h2>
+  </div>
+  <div class="notes"><p id="audio-credit"></p></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close editor"><svg><use href="#close"/></svg></button>
+    <h2 id="editor-title">Add a scroll</h2>
+  </div>
+  <form id="custom" autocomplete="off">
+    <label>Trial
+      <input id="trial-input" list="trial-names" maxlength="36" placeholder="Choose one or name your own" required spellcheck="false" dir="auto">
+    </label>
+    <datalist id="trial-names"></datalist>
+    <label>Verse reference
+      <input id="verse-input" maxlength="54" placeholder="John 3:16 or Psalm 23:1–3" required spellcheck="false" enterkeyhint="done">
+    </label>
+    <p class="privacy">Names and references are saved in this browser. Only the passage reference goes to YouVersion for lookup.</p>
+    <p id="custom-error" role="alert" hidden></p>
+    <button id="save" type="submit">Save scroll</button>
+  </form>
+  <details id="saved" hidden>
+    <summary>My scrolls</summary>
+    <ul id="my-scrolls"></ul>
+  </details>
+</dialog>
 <dialog id="details" aria-labelledby="details-title">
   <div class="modal-top">
     <button data-close aria-label="Close details"><svg><use href="#close"/></svg></button>
     <h2 id="details-title">About the scrolls</h2>
   </div>
   <div class="notes">
-    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to read the passage in the New International Version. Listen plays the selected verses from Max McLean’s recording when available. Tap anywhere on the reading screen to advance one word at a time. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. You can also bring it down with repeated strikes. Use Scrolls or Escape to return. The YouVersion link opens the passage in a new tab.</p>
+    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to read the passage in the New International Version. Listen plays the selected verses from Max McLean’s recording when available. Tap anywhere on the reading screen to advance one word at a time. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. Amen fades the scene to white and leaves the passage in place. Use Scrolls or Escape to return. The YouVersion link opens the passage in a new tab.</p>
     <p>The trial and passage pairings draw on community votes in the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener noreferrer">OpenBible.info Topical Bible</a>. We selected, regrouped and relabeled entries and adjusted verse ranges from its December 14, 2026 <a href="https://a.openbible.info/data/topic-scores.zip">index</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    <p>Your own trials come first. Anxiety leads the built-in list because it was among the <a href="https://www.youversion.com/news/anxiety-hope-and-healing-youversion-reveals-what-the-world-is-searching-for-in-the-bible-this-year" target="_blank" rel="noopener noreferrer">top Bible App searches</a>. Next come five experiences in <a href="https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx" target="_blank" rel="noopener noreferrer">Gallup’s worldwide survey</a>, ordered by how often people reported them. The rest follow <a href="https://a.openbible.info/data/topic-votes.txt" target="_blank" rel="noopener noreferrer">OpenBible topic votes</a>, a measure of interest that can differ from how common a struggle is.</p>
     <p>Read each passage in context. There is no score, diagnosis or promise of recovery. Some trials involve adult themes.</p>
+    <p>Use Add to save a verse under an existing trial or create a new one. Anyone using this browser profile can see your saved names and references. To remove them, open Add and expand My scrolls. The app does not save the text or audio.</p>
     <p>The demo remembers when you dismiss the reading tip. It saves no reading history. The overview loads a single verse from the YouVersion Platform. Opening a scroll requests its passage and audio timing information from the YouVersion Platform. Listen streams the chapter from YouVersion and plays the selected verses. Trial names and searches stay in the browser. External links open sites with their own privacy practices.</p>
     <p class="credits">An independent demo from <a href="mailto:biblelabs.dev@gmail.com">Bibleinator Labs</a>. No affiliation with YouVersion or Life.Church.</p>
     <a class="data" href="trials.json" download>Download the reference database (JSON)</a>

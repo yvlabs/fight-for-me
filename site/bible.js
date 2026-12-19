@@ -20,6 +20,13 @@ const bible = (() => {
     return res.json()
   }
 
+  async function verses(id,signal) {
+    const [book,chapter] = id.split('.')
+    const result = await request('bibles/'+version+'/books/'+encodeURIComponent(book)+
+      '/chapters/'+encodeURIComponent(chapter)+'/verses',signal)
+    return result.data.map(verse=>verse.passage_id)
+  }
+
   async function passage(id,signal) {
     const [info, result] = await Promise.all([
       request('bibles/' + version,signal),
@@ -53,5 +60,5 @@ const bible = (() => {
        !(start>=0 && start<end && end<=data.duration_ms)) throw new Error('Invalid audio')
     return {start:start/1000,end:end/1000,url:source.url,credit:voice.copyright}
   }
-  return {passage,audio}
+  return {passage,audio,verses}
 })()

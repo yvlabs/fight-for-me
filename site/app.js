@@ -9,6 +9,30 @@ const inOverview = () => main.classList.contains('overview')
 let listPosition = 0, lastTrial
 let request, selected
 
+// Change layout once. Animate the composited layers, never the canvas dimensions
+// or the position of individual words. A second navigation supersedes the first.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const moves = new WeakMap()
+function enter(node, from, duration=230, delay=0) {
+  moves.get(node)?.cancel()
+  if (reduceMotion.matches || !node.animate) return
+  moves.set(node,node.animate([from,{opacity:1,translate:'0 0',scale:'1'}],
+    {duration,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'}))
+}
+function moveScene(previous) {
+  const vista = el('vista')
+  const next = vista.getBoundingClientRect()
+  const distance = previous.top + previous.height/2 - next.top - next.height/2
+  const ratio = previous.height/next.height
+  if (previous.width !== next.width || !ratio) return enter(vista,{opacity:0})
+  enter(vista,{translate:'0 '+distance+'px',scale:String(ratio),opacity:.6},310)
+}
+function fanScrolls(direction=0) {
+  for (const [i,node] of [...el('scrolls').children].entries()) {
+    enter(node,{opacity:0,translate:direction ? direction*24+'px 0' : '0 14px',scale:'.96'},215,i*22)
+  }
+}
+
 let tipSeen = false
 const tipKey = 'strongholds.readingTipSeen'
 try { tipSeen = localStorage.getItem(tipKey) === '1' } catch {}
@@ -53,7 +77,7 @@ function fitTitle() {
 new ResizeObserver(fitTitle).observe(el('vista'))
 document.fonts.ready.then(fitTitle)
 
-// Fit the actual rendered text, leaving the reference and both credits in place.
+// Fit the actual rendered text above the fixed controls and attribution.
 // Keep scrolling available for unusually small viewports and enlarged system text.
 function fitPassage() {
   if (!el('reader').classList.contains('revealed')) return
@@ -77,13 +101,15 @@ document.fonts.ready.then(fitPassage)
 
 function closeReader() {
   request?.abort()
+  selected?.removeAttribute('aria-busy')
   narration.clear()
   el('destroy-tip').hidden=true
   el('speak-tip').hidden=true
   el('reader').classList.remove('revealed')
   request = null
   window.battlefield?.reset()
-  desk.classList.remove('reading')
+  desk.classList.remove('reading','amen')
+  el('amen').disabled = false
   desk.removeAttribute('aria-labelledby')
   el('reader').hidden = true
   el('passage').textContent = ''
@@ -92,52 +118,69 @@ function closeReader() {
 }
 
 function returnToScrolls() {
+  const previous = el('vista').getBoundingClientRect()
   closeReader()
+  moveScene(previous)
+  fanScrolls()
   selected?.focus({preventScroll:true})
 }
 
 async function readScroll(button, id, reference) {
+  if (button.getAttribute('aria-busy')==='true') return
   closeReader()
   selected = button
+  button.setAttribute('aria-busy','true')
   const controller = new AbortController()
   request = controller
-  desk.classList.add('reading')
   narration.prepare(id,controller.signal)
-  desk.setAttribute('aria-labelledby','reference')
-  el('reader').hidden = false
-  el('retry').hidden = el('replay').hidden = true
+  el('retry').hidden = el('amen').hidden = true
   el('reference').textContent = reference + ' · NIV'
   el('context').href = 'https://www.bible.com/bible/111/' + id + '.NIV'
-  el('passage').textContent = 'Opening scroll…'
-  el('return').focus({preventScroll:true})
+  // Keep the chosen scroll on screen while the request is in flight.
   try {
     const {text, credit} = await bible.passage(id,controller.signal)
     if (controller.signal.aborted) return
     if (!text?.trim() || !credit?.trim()) throw new Error()
     el('credit').textContent = credit
     readingCue.display(text)
-    el('destroy-tip').hidden = false
-    el('speak-tip').hidden = tipSeen
     el('reader').classList.add('revealed')
-    fitPassage()
-    el('passage').scrollTop = 0
+    el('amen').hidden = false
   } catch {
     if (controller.signal.aborted) return
     el('passage').textContent = 'This passage couldn’t load. Try again or read it on YouVersion.'
     controller.abort()
     narration.clear()
     el('retry').hidden = false
-    return
   }
-  el('replay').hidden = !window.battlefield
+  button.removeAttribute('aria-busy')
+  const previous = el('vista').getBoundingClientRect()
+  desk.classList.add('reading')
+  desk.setAttribute('aria-labelledby','reference')
+  el('reader').hidden = false
+  if (el('reader').classList.contains('revealed')) {
+    el('destroy-tip').hidden = false
+    el('speak-tip').hidden = tipSeen
+    fitPassage()
+    el('passage').scrollTop = 0
+  }
+  moveScene(previous)
+  enter(el('reader'),{opacity:0},240)
+  el('return').focus({preventScroll:true})
 }
 el('return').onclick = returnToScrolls
 el('retry').onclick = () => selected?.click()
-el('replay').onclick = () => window.battlefield?.strike()
+el('amen').onclick = () => {
+  dismissTip()
+  desk.classList.add('amen')
+  el('amen').disabled = true
+}
 
 function show(i, p=0) {
   if (!trials.length) return
-  if (inOverview()) {
+  const opening = inOverview()
+  const changingTrial = i!==current
+  const direction = opening ? 0 : Math.sign(i-current || p-page)
+  if (opening) {
     listPosition = window.scrollY
     main.classList.remove('overview')
     window.scrollTo(0,0)
@@ -166,6 +209,10 @@ function show(i, p=0) {
   }))
   el('position').textContent = (page*size+1)+'–'+Math.min(page*size+size,remedies.length)+' of '+remedies.length
   el('pages').hidden = count<2
+  if (opening) enter(el('vista'),{opacity:0,scale:'1.055'},360)
+  if (opening || changingTrial) enter(document.querySelector('.trial-heading'),
+    {opacity:0,translate:opening ? '0 20px' : direction*36+'px 0'},270)
+  fanScrolls(direction)
 }
 function library() {
   const term = filter.value.trim().toLowerCase()
@@ -231,13 +278,18 @@ function overview() {
   window.scrollTo(0,listPosition)
   const target = lastTrial?.isConnected ? lastTrial : el('find')
   target.focus({preventScroll:true})
+  enter(el('library'),{opacity:.2,translate:'0 -10px'})
+  enter(desk,{opacity:.2,translate:'0 14px'})
 }
 el('choose').onclick = overview
 el('find').onclick = () => {
   const bar = el('search-bar')
   bar.hidden = !bar.hidden
   el('find').setAttribute('aria-expanded', String(!bar.hidden))
-  if (!bar.hidden) return filter.focus()
+  if (!bar.hidden) {
+    enter(bar,{opacity:0,translate:'0 -6px'},160)
+    return filter.focus()
+  }
   if (filter.value) {
     filter.value = ''
     library()
@@ -260,6 +312,7 @@ async function loadHope(verse){
     el('hope-link').href = 'https://www.bible.com/bible/111/' + verse.id + '.NIV'
     el('hope-credit').textContent = credit
     el('hope-content').hidden = false
+    enter(el('hope-content'),{opacity:0})
   } catch {
     el('hope-retry').hidden = false
   }
@@ -298,8 +351,31 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')show(current-1)
   if(e.key==='ArrowRight')show(current+1)
 })
-fetch('trials.json').then(r=>r.json()).then(data=>{
+function updateScrolls(next,name) {
+  const old = trials[current]?.name
+  const wasOverview = inOverview()
+  trials = next
+  if (name && filter.value && !name.toLowerCase().includes(filter.value.trim().toLowerCase())) filter.value=''
+  library()
+  if (!name && wasOverview) return
+  const index = trials.findIndex(t=>t.name===(name || old))
+  if (index<0) return overview()
+  lastTrial = [...options.children].find(row=>row.textContent===trials[index].name)
+  show(index)
+}
+el('add').onclick = () => {
+  if (request && el('reader').hidden) closeReader()
+  personal.open(inOverview() ? '' : trials[current].name)
+}
+Promise.all([
+  fetch('trials.json').then(r=>r.json()),
+  fetch('books.json').then(r=>r.json()).catch(()=>null)
+]).then(([data,books])=>{
   trials=data.trials
+  if (books) {
+    trials=personal.init(data.trials,books,updateScrolls)
+    el('add').disabled=false
+  } else el('add').hidden=true
   library()
   el('hope-retry').onclick = () => loadHope(data.overviewVerse)
   loadHope(data.overviewVerse)
