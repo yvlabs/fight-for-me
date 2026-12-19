@@ -7,7 +7,7 @@ const options = el('options')
 const filter = el('filter')
 const inOverview = () => main.classList.contains('overview')
 let listPosition = 0, lastTrial
-let request, selected
+let request, selected, verseIndex=0, introTimer
 
 // Change layout once. Animate the composited layers, never the canvas dimensions
 // or the position of individual words. A second navigation supersedes the first.
@@ -16,8 +16,10 @@ const moves = new WeakMap()
 function motion(node, frames, duration, delay=0) {
   moves.get(node)?.cancel()
   if (reduceMotion.matches || !node.animate) return
-  moves.set(node,node.animate(frames,
-    {duration,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'}))
+  const animation=node.animate(frames,
+    {duration,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'})
+  moves.set(node,animation)
+  return animation
 }
 function enter(node, from, duration=230, delay=0) {
   motion(node,[from,{opacity:1,translate:'0 0',scale:'1'}],duration,delay)
@@ -62,17 +64,63 @@ function fanScrolls(direction=0,delay=0) {
 let tipSeen = false
 const tipKey = 'strongholds.readingTipSeen'
 try { tipSeen = localStorage.getItem(tipKey) === '1' } catch {}
-function dismissTip() {
-  el('destroy-tip').hidden = true
-  if (tipSeen) return
-  tipSeen = el('speak-tip').hidden = true
-  try { localStorage.setItem(tipKey,'1') } catch {}
+const promptText = el('read-prompt')
+const passageText = el('passage')
+const referenceControls = [el('amen'),el('prev-verse'),el('next-verse'),el('reference').querySelector('small')]
+function cancelIntro() {
+  clearTimeout(introTimer)
+  introTimer=null
+  for (const node of [promptText,passageText,el('verse-name'),...referenceControls]) moves.get(node)?.cancel()
+  promptText.hidden=true
+  passageText.style.removeProperty('visibility')
 }
-el('dismiss-tip').onclick = dismissTip
-el('listen').addEventListener('click',dismissTip)
+
+function revealWords() {
+  if (!introTimer) return
+  clearTimeout(introTimer)
+  introTimer=null
+  const exit=motion(promptText,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -48px'}],290)
+  if (exit) exit.onfinish=()=>{promptText.hidden=true}
+  else promptText.hidden=true
+  passageText.style.removeProperty('visibility')
+  readingCue.prime()
+  const ref=el('verse-name').getBoundingClientRect()
+  const box=passageText.getBoundingClientRect()
+  const distance=ref.top+ref.height/2-box.top-box.height/2
+  enter(passageText,{opacity:0,translate:'0 '+distance+'px',scale:'.35'},490)
+  if (!tipSeen) {
+    tipSeen=true
+    try { localStorage.setItem(tipKey,'1') } catch {}
+  }
+}
+
+function introduce(origin) {
+  const label=el('verse-name')
+  const end=label.getBoundingClientRect()
+  const dx=origin.left+origin.width/2-end.left-end.width/2
+  const dy=origin.top+origin.height/2-end.top-end.height/2
+  const scale=Math.min(origin.width/end.width,origin.height/end.height)
+  motion(label,[{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},
+    {transform:'none'}],480)
+  // Let the reference cross the controls before their labels appear.
+  for (const node of referenceControls) enter(node,{opacity:0},180,280)
+  passageText.style.visibility='hidden'
+  el('speak-tip').hidden=tipSeen
+  promptText.hidden=false
+  enter(promptText,{opacity:0,translate:'0 10px'},200,110)
+  introTimer=setTimeout(revealWords,1000)
+}
+
+// A tap during the cue reveals the first word. A later tap advances exactly one.
+el('listen').addEventListener('click',cancelIntro)
 function tapVerse() {
-  if (el('amen').disabled || !el('reader').classList.contains('revealed') || window.getSelection()?.type === 'Range') return
-  dismissTip()
+  if (el('amen').disabled || !el('reader').classList.contains('revealed') ||
+      el('reader').hasAttribute('aria-busy') || window.getSelection()?.type === 'Range') return
+  if (introTimer) {
+    revealWords()
+    return
+  }
+  moves.get(passageText)?.cancel()
   narration.tapReading()
 }
 const readingSurface = target => desk.classList.contains('reading') && !target.closest('button,a,input')
@@ -125,79 +173,132 @@ function fitPassage() {
 new ResizeObserver(fitPassage).observe(document.querySelector('.verse-stage'))
 document.fonts.ready.then(fitPassage)
 
-function closeReader() {
+function stopPassage() {
   request?.abort()
   selected?.removeAttribute('aria-busy')
+  cancelIntro()
   narration.clear()
-  el('destroy-tip').hidden=true
-  el('speak-tip').hidden=true
-  el('reader').classList.remove('revealed')
   request = null
+  el('reader').removeAttribute('aria-busy')
+}
+function closeReader() {
+  stopPassage()
+  el('reader').classList.remove('revealed')
   window.battlefield?.reset()
   desk.classList.remove('reading','amen')
   el('amen').disabled = false
   desk.removeAttribute('aria-labelledby')
   el('reader').hidden = true
-  el('passage').textContent = ''
-  el('passage').style.removeProperty('font-size')
+  passageText.textContent = ''
+  passageText.style.removeProperty('font-size')
   el('credit').textContent = ''
 }
 
 function returnToScrolls() {
   const previous = el('vista').getBoundingClientRect()
-  closeReader()
+  const targetPage = Math.floor(verseIndex/size)
+  if (page!==targetPage) show(current,targetPage)
+  else {
+    closeReader()
+    fanScrolls()
+  }
   moveScene(previous)
-  fanScrolls()
-  selected?.focus({preventScroll:true})
+  el('scrolls').children[verseIndex%size]?.focus({preventScroll:true})
 }
 
-async function readScroll(button, id, reference) {
-  if (button.getAttribute('aria-busy')==='true') return
-  closeReader()
-  selected = button
-  button.setAttribute('aria-busy','true')
+// Only the side buttons use abbreviated book names at narrow widths.
+const shortBooks = {
+  Thessalonians:'Thess.', Corinthians:'Cor.', Chronicles:'Chron.', Deuteronomy:'Deut.',
+  Ecclesiastes:'Eccl.', Lamentations:'Lam.', Philippians:'Phil.', Revelation:'Rev.'
+}
+function setReferences(remedies) {
+  const count=remedies.length
+  el('verse-name').textContent=remedies[verseIndex].reference
+  for (const [id,step,direction] of [['prev-verse',-1,'Previous'],['next-verse',1,'Next']]) {
+    const button=el(id)
+    const label=remedies[(verseIndex+step+count)%count].reference
+    button.hidden=count===1
+    const text=button.querySelector('span')
+    text.textContent=label
+    const compact=label.replace(/[A-Za-z]+/g,book=>shortBooks[book] || book)
+    if (compact!==label) text.dataset.compact=compact.replace(/^(\d) /,'$1\u00a0')
+    else delete text.dataset.compact
+    button.setAttribute('aria-label',direction+' verse, '+label)
+  }
+}
+
+async function readScroll(index, button=null, direction=0) {
+  if (button?.hasAttribute('aria-busy')) return
+  const initial=!!button
+  const remedies=trials[current].remedies
+  const {id}=remedies[index]
+  // Only leaving the reader resets the scene. Adjacent scrolls replace the
+  // reading and its recording while the tower and any Amen animation persist.
+  stopPassage()
+  selected=button
+  if (initial) button.setAttribute('aria-busy','true')
+  else el('reader').setAttribute('aria-busy','true')
   const controller = new AbortController()
   request = controller
-  narration.prepare(id,controller.signal)
-  el('retry').hidden = el('amen').hidden = true
-  el('reference').textContent = reference + ' · NIV'
-  el('context').href = 'https://www.bible.com/bible/111/' + id + '.NIV'
-  // Keep the chosen scroll on screen while the request is in flight.
+  if (initial) narration.prepare(id,controller.signal)
+  let result
   try {
-    const {text, credit} = await bible.passage(id,controller.signal)
-    if (controller.signal.aborted) return
-    if (!text?.trim() || !credit?.trim()) throw new Error()
-    el('credit').textContent = credit
-    readingCue.display(text)
-    el('reader').classList.add('revealed')
-    el('amen').hidden = false
+    result=await bible.passage(id,controller.signal)
   } catch {
-    if (controller.signal.aborted) return
-    el('passage').textContent = 'This passage couldn’t load. Try again or read it on YouVersion.'
+    // An unavailable passage still has a reference, adjacent scrolls and retry.
+  }
+  if (controller.signal.aborted) return
+  const origin=button?.querySelector('.verse').getBoundingClientRect()
+  button?.removeAttribute('aria-busy')
+  el('reader').removeAttribute('aria-busy')
+  verseIndex=index
+  setReferences(remedies)
+  el('context').href = 'https://www.bible.com/bible/111/' + id + '.NIV'
+  const loaded=!!(result?.text?.trim() && result.credit?.trim())
+  el('reader').classList.toggle('revealed',loaded)
+  el('retry').hidden=loaded
+  el('amen').hidden=!loaded
+  if (loaded) {
+    el('credit').textContent=result.credit
+    readingCue.display(result.text)
+    if (!initial) narration.prepare(id,controller.signal)
+  } else {
     controller.abort()
     narration.clear()
-    el('retry').hidden = false
+    el('credit').textContent=''
+    passageText.style.removeProperty('font-size')
+    passageText.classList.remove('fits')
+    passageText.textContent='This passage couldn’t load. Try again or read it on YouVersion.'
   }
-  button.removeAttribute('aria-busy')
-  for (const node of [desk,el('title'),el('storm'),heading]) moves.get(node)?.cancel()
-  const previous = el('vista').getBoundingClientRect()
-  desk.classList.add('reading')
-  desk.setAttribute('aria-labelledby','reference')
-  el('reader').hidden = false
-  if (el('reader').classList.contains('revealed')) {
-    el('destroy-tip').hidden = false
-    el('speak-tip').hidden = tipSeen
-    fitPassage()
-    el('passage').scrollTop = 0
+  if (initial) {
+    for (const node of [desk,el('title'),el('storm'),heading]) moves.get(node)?.cancel()
+    const previous=el('vista').getBoundingClientRect()
+    desk.classList.add('reading')
+    desk.setAttribute('aria-labelledby','reference')
+    el('reader').hidden=false
+    moveScene(previous)
+    el('return').focus({preventScroll:true})
   }
-  moveScene(previous)
-  enter(el('reader'),{opacity:0},240)
-  el('return').focus({preventScroll:true})
+  if (!loaded) return
+  fitPassage()
+  passageText.scrollTop=0
+  if (initial) introduce(origin)
+  else {
+    if (!el('amen').disabled) readingCue.prime()
+    enter(passageText,{opacity:0,translate:direction*18+'px 0'},200)
+  }
 }
+function adjacent(step) {
+  if (el('reader').hasAttribute('aria-busy')) return
+  const count=trials[current].remedies.length
+  if(count>1) readScroll((verseIndex+step+count)%count,null,step)
+}
+el('prev-verse').onclick=()=>adjacent(-1)
+el('next-verse').onclick=()=>adjacent(1)
 el('return').onclick = returnToScrolls
-el('retry').onclick = () => selected?.click()
+el('retry').onclick = () => readScroll(verseIndex)
 el('amen').onclick = () => {
-  dismissTip()
+  cancelIntro()
   readingCue.unhighlight()
   el('amen').disabled = true
   const fade = () => desk.classList.add('amen')
@@ -225,10 +326,10 @@ function show(i, p=0, origin=null) {
   el('title').textContent = name
   el('title').dataset.size = name.length>13?'widest':name.length>9?'long':name.length>6?'medium':'short'
   fitTitle()
-  el('scrolls').replaceChildren(...remedies.slice(page*size,page*size+size).map(({reference,id,theme})=>{
+  el('scrolls').replaceChildren(...remedies.slice(page*size,page*size+size).map(({reference,theme},offset)=>{
     const button = document.createElement('button')
     button.className='scroll'
-    button.onclick=()=>readScroll(button,id,reference)
+    button.onclick=()=>readScroll(page*size+offset,button)
     const ref = document.createElement('span')
     ref.className='verse '+(reference.length>19?'long':reference.length>15?'medium':'')
     ref.textContent=reference
@@ -390,8 +491,12 @@ document.addEventListener('keydown',e=>{
     return
   }
   if(e.key==='Escape')return el('reader').hidden ? overview() : returnToScrolls()
-  if(e.key==='ArrowLeft')show(current-1)
-  if(e.key==='ArrowRight')show(current+1)
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    const step=e.key==='ArrowLeft' ? -1 : 1
+    if (el('reader').hidden) show(current+step)
+    else adjacent(step)
+  }
 })
 function updateScrolls(next,name) {
   const old = trials[current]?.name

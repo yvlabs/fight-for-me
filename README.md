@@ -8,7 +8,7 @@ Choose a trial, open a scroll and read at your own pace. Each tap advances one w
 
 The demo runs entirely in the browser. It requests NIV text, attribution, audio listings and verse times from the [YouVersion Platform](https://developers.youversion.com/api-usage). When available, Listen streams Max McLean’s recording of the NIV from YouVersion. No Bible text, recordings or playback URLs are bundled with the site.
 
-The trial list and search run locally. The browser remembers dismissal of the reading tip. The app keeps no reading history and includes no analytics. GitHub serves the site. YouVersion receives the passage and audio requests.
+The trial list and search run locally. The browser remembers whether the speaking tip has appeared. The app keeps no reading history and includes no analytics. GitHub serves the site. YouVersion receives the passage and audio requests.
 
 ## Adding a scroll
 
@@ -16,7 +16,11 @@ Choose **Add** (the plus on a phone) on the trial list or in a castle. Type a ne
 
 The saved list contains only names and references in this browser profile. Anyone sharing that profile can see them. Choose **Add → My scrolls → Remove → Confirm** to remove one. Removing the last personal scroll from a new trial removes that trial. The built-in entries stay intact. New trials appear first, with new scrolls first within a trial.
 
-Selecting a scroll leaves it in place until its passage is ready. The selected name moves from its row into the castle heading as the Bible divider rises. Navigation respects reduced motion. The reader keeps the full [Bible version notice](https://developers.youversion.com/sdks/javascript/guides/copyright-and-attribution) visible and opens the full recording notice in **Audio credits**. **Amen** clears the current highlight and completes the demolition and sunrise from the current frame. The page fades to white beneath the cross. The recording can continue, pause or play again without rebuilding the tower. Leaving the passage cancels the animation. Reduced motion goes directly to the final picture.
+Selecting a scroll leaves it in place until its passage is ready. Its reference moves below **Amen**. After one second, “Tap while you read” lifts away and the passage rises from the reference with its first word highlighted. The first cue does no damage. Each subsequent tap advances a word. **Listen** is at the top right.
+
+The previous and next buttons beside the reference cycle through all passages in the current trial, including other pages and personal additions. Left and right arrow keys also work. Changing passages stops the old recording and keeps the current tower, daylight and any Amen transition intact. **Scrolls** returns to the page of the current reference.
+
+The selected name moves from its row into the castle heading as the Bible divider rises. Navigation respects reduced motion. The reader keeps the full [Bible version notice](https://developers.youversion.com/sdks/javascript/guides/copyright-and-attribution) visible and opens the full recording notice in **Audio credits**. **Amen** clears the current highlight and completes the demolition and sunrise from the current frame. The page fades to white beneath the cross. The recording can continue, pause or play again without rebuilding the tower. Leaving the passage cancels the animation. Reduced motion goes directly to the final picture.
 
 ## Trial order
 

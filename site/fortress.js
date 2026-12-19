@@ -254,7 +254,7 @@ window.fortress = (() => {
   return {
     draw, reset, step,
     get titleOpacity(){
-      const fraction=reading ? reading.elapsed/reading.duration : progress
+      const fraction=reading ? reading.base+(1-reading.base)*reading.elapsed/reading.duration : progress
       const t=Math.min(1,Math.max(0,(fraction-.4)/.6))
       return 1-t*t*(3-2*t)
     },
@@ -269,7 +269,6 @@ window.fortress = (() => {
     readWord(count,total){
       if(ending)return
       if(count===1){
-        if(reading || lost===blocks.length)reset()
         reading={manual:true,base:progress,duration:total,elapsed:0}
       }
       reading.elapsed=count
@@ -279,7 +278,6 @@ window.fortress = (() => {
     },
     follow(duration,seconds){
       if(ending)return
-      if(reading || lost===blocks.length)reset()
       reading={duration,seconds,base:progress,elapsed:0}
     },
     stop(finished){
