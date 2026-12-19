@@ -1,6 +1,6 @@
 # Fight for Me
 
-[Open the demo](https://yvlabs.github.io/fight-for-me/)
+The browser demo is prepared for GitHub Pages. Publication is pending.
 
 Choose a trial, open a scroll and read at your own pace. Each tap advances one word and brings down part of the tower. The last tap leaves the cross standing. Choose Listen to hear the passage instead. The text fades to yellow, and the scene follows playback.
 
@@ -16,7 +16,7 @@ GitHub Pages uses the workflow in this repository. It reads the repository secre
 
 ## Credits
 
-The topic associations are a draft adapted from the [OpenBible.info Topical Bible](https://www.openbible.info/topics/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Topics and references were filtered, regrouped and relabeled. Read each passage in context.
+The topic associations are a draft adapted from the [OpenBible.info Topical Bible](https://www.openbible.info/topics/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Topics and references were filtered, regrouped and relabeled. The 96 trials use 525 scrolls and 235 distinct passages. When a range changes, `sourceId` preserves its provenance. The displayed passage, YouVersion link and audio boundaries use the current `id`. Read each passage in context.
 
 [Cormorant Garamond](site/assets/CormorantGaramond-LICENSE.txt) and [Jersey 15](site/assets/Jersey15-LICENSE.txt) are included under the SIL Open Font License. Scripture and audio remain subject to the publishers’ terms. The reader displays their credits with each passage.
 

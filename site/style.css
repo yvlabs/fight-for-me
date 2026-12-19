@@ -83,6 +83,10 @@ nav .choose{padding:0 15px;color:var(--ivory);font-size:22px}
 .divider:after{right:auto;left:calc(50% + 46px);transform:scaleX(-1)}
 .desk h2{font-size:clamp(27px,min(3vw,4.5svh),42px);line-height:1;letter-spacing:.065em;color:var(--gold);text-align:center;text-shadow:0 3px #633244,0 5px #120c2a}
 #scrolls{width:min(88vw,1150px,136svh);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,1.1svh,16px) clamp(14px,2.6vw,43px)}
+@media(min-width:681px) and (min-height:501px) and (aspect-ratio > 1/1){
+  #scrolls:has(:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:min(58vw,750px,90svh)}
+  #scrolls .scroll:nth-child(3n+1):last-child{grid-column:2}
+}
 .scroll{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
   width:100%;aspect-ratio:3.05;color:#361c27;text-align:center;
@@ -269,9 +273,10 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   nav{gap:11px}
   nav .choose{padding:0 10px}
 }
-@media(max-aspect-ratio:1/1),(max-width:680px){
+@media(max-aspect-ratio:1/1),(max-width:680px),(max-height:500px){
   .scene{min-height:clamp(300px,40svh,560px)}
   #scrolls{grid-template-columns:repeat(2,minmax(0,1fr));width:min(93vw,68svh);gap:clamp(6px,1svh,18px) 3vw}
+  #scrolls .scroll:nth-child(odd):last-child{grid-column:span 2;justify-self:center;width:calc((100% - 3vw)/2)}
   .desk{padding-top:clamp(32px,3.5svh,58px);padding-bottom:max(14px,env(safe-area-inset-bottom))}
   .scroll{aspect-ratio:2.36;gap:3px}
   .scroll .verse{font-size:11cqw}
@@ -326,4 +331,46 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   #speak-tip{bottom:68%;padding-block:4px}
   #speak-tip strong{font-size:19px}
   #speak-tip span{display:none}
+}
+@media(max-height:740px) and (orientation:portrait){
+  #reader{padding-top:33dvh;gap:6px;grid-template-rows:minmax(0,1fr) 38px auto}
+  main:has(.reading) #vista{height:41dvh}
+  .verse-stage{gap:7px}
+  #reader footer{max-height:none;line-height:1.16}
+  #reference{font-size:20px;gap:6px}
+  #reference:before,#reference:after{width:18px}
+  #passage{line-height:1.12;padding-inline:1vw}
+  #speak-tip{bottom:68%;padding-block:4px}
+  #speak-tip span{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  main:not(.overview):not(:has(.reading)){flex-direction:row;align-items:center}
+  main:not(.overview):not(:has(.reading)) .scene{width:40vw;height:100dvh;min-height:0}
+  main:not(.overview) .brand,main:not(.overview) .divider{display:none}
+  main:not(.overview) header{justify-content:center;padding:12px 0 0}
+  main:not(.overview) nav .choose{padding-inline:8px;font-size:18px}
+  main:not(.overview) nav{gap:12px}
+  main:not(.overview) nav button{min-width:32px;min-height:32px}
+  main:not(.overview):not(:has(.reading)) #vista{top:54px;height:calc(100% - 54px)}
+  .trial{top:54px;inset-inline:1px}
+  .step{--size:32px}
+  .desk:not(.reading){padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 0}
+  #scrolls{width:min(100%,117dvh);gap:5px 3vw}
+  .scroll{aspect-ratio:2.65}
+  #pages{margin-top:8px}
+  main:has(.reading) #vista{inset:0 auto auto 0;width:36vw;height:83dvh}
+  main:has(.reading) .trial-heading{top:47%}
+  #return{top:10px;left:max(12px,env(safe-area-inset-left));min-height:32px;font-size:18px}
+  #destroy-tip{font-size:20px}
+  #reader{padding:10px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 37vw;grid-template-rows:minmax(0,1fr) auto}
+  .verse-stage{gap:6px}
+  #reference{font-size:20px}
+  #passage{padding-inline:0;line-height:1.12}
+  .actions{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));width:calc(36vw - 20px - env(safe-area-inset-left));gap:14px}
+  .actions button{width:45%;font-size:18px;gap:4px;white-space:normal;line-height:.95}
+  .actions svg{width:14px}
+  #reader footer{max-height:none;line-height:1.14}
+  #audio-credit{block-size:4lh}
+  #speak-tip{left:18vw;bottom:24%;width:32vw;font-size:16px}
+  #speak-tip strong{font-size:17px}
 }

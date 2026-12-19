@@ -2,7 +2,7 @@
   "source": "https://www.openbible.info/topics/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "sourceDate": "2026-12-14",
-  "status": "Draft for review",
+  "status": "Editorial prototype",
   "version": 111,
   "trials": [
     {
@@ -23,9 +23,10 @@
         },
         {
           "theme": "Refuge",
-          "reference": "Psalm 46:1–3",
-          "id": "PSA.46.1-3",
-          "topic": "refuge"
+          "reference": "Psalm 46:1",
+          "id": "PSA.46.1",
+          "topic": "refuge",
+          "sourceId": "PSA.46.1-3"
         },
         {
           "theme": "Peace",
@@ -34,28 +35,18 @@
           "topic": "peace"
         },
         {
-          "theme": "Courage",
-          "reference": "Deuteronomy 31:6",
-          "id": "DEU.31.6",
-          "topic": "courage"
-        },
-        {
           "theme": "God’s love",
-          "reference": "Romans 8:37–39",
-          "id": "ROM.8.37-39",
-          "topic": "gods_love"
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "gods_love",
+          "sourceId": "ROM.8.37-39"
         },
         {
           "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
-        },
-        {
-          "theme": "Confidence",
-          "reference": "1 John 4:18",
-          "id": "1JN.4.18",
-          "topic": "confidence"
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
         },
         {
           "theme": "Comfort",
@@ -64,16 +55,22 @@
           "topic": "comfort"
         },
         {
-          "theme": "Courage",
-          "reference": "2 Timothy 1:7",
-          "id": "2TI.1.7",
-          "topic": "courage"
-        },
-        {
           "theme": "Refuge",
           "reference": "Psalm 62:8",
           "id": "PSA.62.8",
           "topic": "refuge"
+        },
+        {
+          "theme": "Courage",
+          "reference": "Deuteronomy 31:6",
+          "id": "DEU.31.6",
+          "topic": "courage"
+        },
+        {
+          "theme": "Courage",
+          "reference": "2 Timothy 1:7",
+          "id": "2TI.1.7",
+          "topic": "courage"
         },
         {
           "theme": "Overcoming fear",
@@ -101,15 +98,10 @@
         },
         {
           "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
-        },
-        {
-          "theme": "Trusting God",
-          "reference": "Isaiah 26:3",
-          "id": "ISA.26.3",
-          "topic": "trusting_god"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
         },
         {
           "theme": "Prayer",
@@ -125,9 +117,10 @@
         },
         {
           "theme": "Anxiety",
-          "reference": "Matthew 6:25–34",
-          "id": "MAT.6.25-34",
-          "topic": "anxiety"
+          "reference": "Matthew 6:34",
+          "id": "MAT.6.34",
+          "topic": "anxiety",
+          "sourceId": "MAT.6.25-34"
         },
         {
           "theme": "Refuge",
@@ -136,28 +129,28 @@
           "topic": "refuge"
         },
         {
+          "theme": "Anxiety",
+          "reference": "Psalm 94:19",
+          "id": "PSA.94.19",
+          "topic": "anxiety"
+        },
+        {
+          "theme": "Trusting God",
+          "reference": "Isaiah 26:3",
+          "id": "ISA.26.3",
+          "topic": "trusting_god"
+        },
+        {
           "theme": "Peace of mind",
           "reference": "John 14:27",
           "id": "JHN.14.27",
           "topic": "peace_of_mind"
         },
         {
-          "theme": "Encouraging others",
-          "reference": "Proverbs 12:25",
-          "id": "PRO.12.25",
-          "topic": "encouraging_others"
-        },
-        {
           "theme": "Hope",
           "reference": "Romans 15:13",
           "id": "ROM.15.13",
           "topic": "hope"
-        },
-        {
-          "theme": "Anxiety",
-          "reference": "Psalm 94:19",
-          "id": "PSA.94.19",
-          "topic": "anxiety"
         }
       ]
     },
@@ -167,15 +160,10 @@
       "remedies": [
         {
           "theme": "Anxiety",
-          "reference": "Matthew 6:25–34",
-          "id": "MAT.6.25-34",
-          "topic": "anxiety"
-        },
-        {
-          "theme": "Trust",
-          "reference": "Isaiah 26:3–4",
-          "id": "ISA.26.3-4",
-          "topic": "trust"
+          "reference": "Matthew 6:34",
+          "id": "MAT.6.34",
+          "topic": "anxiety",
+          "sourceId": "MAT.6.25-34"
         },
         {
           "theme": "Peace",
@@ -190,16 +178,10 @@
           "topic": "prayer"
         },
         {
-          "theme": "Rest",
-          "reference": "Psalm 127:2",
-          "id": "PSA.127.2",
-          "topic": "rest"
-        },
-        {
-          "theme": "Provision",
-          "reference": "Philippians 4:19",
-          "id": "PHP.4.19",
-          "topic": "provision"
+          "theme": "Trust",
+          "reference": "Isaiah 26:3–4",
+          "id": "ISA.26.3-4",
+          "topic": "trust"
         }
       ]
     },
@@ -214,10 +196,17 @@
           "topic": "guidance"
         },
         {
+          "theme": "Wisdom",
+          "reference": "James 1:5",
+          "id": "JAS.1.5",
+          "topic": "wisdom"
+        },
+        {
           "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
         },
         {
           "theme": "Faith",
@@ -227,15 +216,10 @@
         },
         {
           "theme": "Trusting God",
-          "reference": "Jeremiah 17:7–8",
-          "id": "JER.17.7-8",
-          "topic": "trusting_god"
-        },
-        {
-          "theme": "Wisdom",
-          "reference": "James 1:5",
-          "id": "JAS.1.5",
-          "topic": "wisdom"
+          "reference": "Jeremiah 17:7",
+          "id": "JER.17.7",
+          "topic": "trusting_god",
+          "sourceId": "JER.17.7-8"
         },
         {
           "theme": "Faithfulness",
@@ -256,34 +240,23 @@
           "topic": "belief"
         },
         {
+          "theme": "Seeking God",
+          "reference": "Matthew 7:7",
+          "id": "MAT.7.7",
+          "topic": "seeking_god",
+          "sourceId": "MAT.7.7-8"
+        },
+        {
           "theme": "Faith",
           "reference": "Romans 10:17",
           "id": "ROM.10.17",
           "topic": "faith"
         },
         {
-          "theme": "Doubt",
-          "reference": "Jude 1:22",
-          "id": "JUD.1.22",
-          "topic": "doubt"
-        },
-        {
           "theme": "Prayer",
           "reference": "Romans 8:26",
           "id": "ROM.8.26",
           "topic": "prayer"
-        },
-        {
-          "theme": "Seeking God",
-          "reference": "Matthew 7:7–8",
-          "id": "MAT.7.7-8",
-          "topic": "seeking_god"
-        },
-        {
-          "theme": "Assurance",
-          "reference": "Hebrews 10:22",
-          "id": "HEB.10.22",
-          "topic": "assurance"
         }
       ]
     },
@@ -293,21 +266,16 @@
       "remedies": [
         {
           "theme": "Self worth",
-          "reference": "Psalm 139:13–15",
-          "id": "PSA.139.13-15",
-          "topic": "self_worth"
+          "reference": "Psalm 139:13–14",
+          "id": "PSA.139.13-14",
+          "topic": "self_worth",
+          "sourceId": "PSA.139.13-15"
         },
         {
           "theme": "God’s love",
           "reference": "1 John 3:1",
           "id": "1JN.3.1",
           "topic": "gods_love"
-        },
-        {
-          "theme": "Confidence",
-          "reference": "2 Corinthians 3:5",
-          "id": "2CO.3.5",
-          "topic": "confidence"
         },
         {
           "theme": "Grace",
@@ -353,21 +321,16 @@
         },
         {
           "theme": "Comfort",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "comfort"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "comfort",
+          "sourceId": "MAT.11.28-30"
         },
         {
           "theme": "Community",
           "reference": "Galatians 6:2",
           "id": "GAL.6.2",
           "topic": "community"
-        },
-        {
-          "theme": "Trust in God",
-          "reference": "Psalm 46:10",
-          "id": "PSA.46.10",
-          "topic": "trust_in_god"
         }
       ]
     },
@@ -375,12 +338,6 @@
       "name": "Bad news",
       "group": "Fear and uncertainty",
       "remedies": [
-        {
-          "theme": "Courage",
-          "reference": "Psalm 112:7",
-          "id": "PSA.112.7",
-          "topic": "courage"
-        },
         {
           "theme": "Help",
           "reference": "Psalm 54:4",
@@ -395,9 +352,10 @@
         },
         {
           "theme": "Refuge",
-          "reference": "Psalm 46:1–3",
-          "id": "PSA.46.1-3",
-          "topic": "refuge"
+          "reference": "Psalm 46:1",
+          "id": "PSA.46.1",
+          "topic": "refuge",
+          "sourceId": "PSA.46.1-3"
         },
         {
           "theme": "Trust",
@@ -424,34 +382,28 @@
           "topic": "encouragement"
         },
         {
-          "theme": "Hope",
-          "reference": "Romans 15:4",
-          "id": "ROM.15.4",
-          "topic": "hope"
-        },
-        {
           "theme": "Perseverance",
           "reference": "Galatians 6:9",
           "id": "GAL.6.9",
           "topic": "perseverance"
         },
         {
-          "theme": "Courage",
-          "reference": "Psalm 31:24",
-          "id": "PSA.31.24",
-          "topic": "courage"
-        },
-        {
-          "theme": "Community",
-          "reference": "1 Thessalonians 5:14",
-          "id": "1TH.5.14",
-          "topic": "community"
-        },
-        {
           "theme": "Grace",
           "reference": "2 Corinthians 12:9",
           "id": "2CO.12.9",
           "topic": "grace"
+        },
+        {
+          "theme": "Hope",
+          "reference": "Romans 15:4",
+          "id": "ROM.15.4",
+          "topic": "hope"
+        },
+        {
+          "theme": "Courage",
+          "reference": "Psalm 31:24",
+          "id": "PSA.31.24",
+          "topic": "courage"
         }
       ]
     },
@@ -460,28 +412,22 @@
       "group": "Fear and uncertainty",
       "remedies": [
         {
-          "theme": "Guidance",
-          "reference": "Proverbs 16:9",
-          "id": "PRO.16.9",
-          "topic": "guidance"
-        },
-        {
           "theme": "Hope",
           "reference": "Romans 15:13",
           "id": "ROM.15.13",
           "topic": "hope"
         },
         {
-          "theme": "Trust",
-          "reference": "Psalm 37:5",
-          "id": "PSA.37.5",
-          "topic": "trust"
-        },
-        {
           "theme": "Faithfulness",
           "reference": "Lamentations 3:22–23",
           "id": "LAM.3.22-23",
           "topic": "faithfulness"
+        },
+        {
+          "theme": "Guidance",
+          "reference": "Proverbs 16:9",
+          "id": "PRO.16.9",
+          "topic": "guidance"
         },
         {
           "theme": "Prayer",
@@ -514,18 +460,6 @@
           "topic": "guidance"
         },
         {
-          "theme": "Counsel",
-          "reference": "Proverbs 11:14",
-          "id": "PRO.11.14",
-          "topic": "counsel"
-        },
-        {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
-        },
-        {
           "theme": "Prayer",
           "reference": "Romans 8:26",
           "id": "ROM.8.26",
@@ -556,16 +490,17 @@
           "topic": "endurance"
         },
         {
-          "theme": "Waiting on God",
-          "reference": "James 5:7–8",
-          "id": "JAS.5.7-8",
-          "topic": "waiting_on_god"
-        },
-        {
           "theme": "Patience",
           "reference": "Proverbs 15:18",
           "id": "PRO.15.18",
           "topic": "patience"
+        },
+        {
+          "theme": "Waiting on God",
+          "reference": "James 5:7",
+          "id": "JAS.5.7",
+          "topic": "waiting_on_god",
+          "sourceId": "JAS.5.7-8"
         },
         {
           "theme": "Hope",
@@ -598,52 +533,24 @@
           "topic": "prayer"
         },
         {
-          "theme": "Praying for the sick",
-          "reference": "Psalm 41:3",
-          "id": "PSA.41.3",
-          "topic": "praying_for_the_sick"
-        },
-        {
           "theme": "God loves me",
-          "reference": "Romans 8:35–39",
-          "id": "ROM.8.35-39",
-          "topic": "god_loves_me"
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "god_loves_me",
+          "sourceId": "ROM.8.35-39"
         },
         {
           "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
         },
         {
           "theme": "Grace",
           "reference": "2 Corinthians 12:9",
           "id": "2CO.12.9",
           "topic": "grace"
-        },
-        {
-          "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
-        },
-        {
-          "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
-        },
-        {
-          "theme": "Compassion",
-          "reference": "Matthew 14:14",
-          "id": "MAT.14.14",
-          "topic": "compassion"
-        },
-        {
-          "theme": "Hope",
-          "reference": "Romans 15:13",
-          "id": "ROM.15.13",
-          "topic": "hope"
         },
         {
           "theme": "Peace",
@@ -656,6 +563,26 @@
           "reference": "Psalm 73:26",
           "id": "PSA.73.26",
           "topic": "strength"
+        },
+        {
+          "theme": "Help",
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
+        },
+        {
+          "theme": "Rest",
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
+        },
+        {
+          "theme": "Hope",
+          "reference": "Romans 15:13",
+          "id": "ROM.15.13",
+          "topic": "hope"
         }
       ]
     },
@@ -663,12 +590,6 @@
       "name": "Sickness",
       "group": "Illness and rest",
       "remedies": [
-        {
-          "theme": "Comfort",
-          "reference": "Psalm 23:4",
-          "id": "PSA.23.4",
-          "topic": "comfort"
-        },
         {
           "theme": "Caring for the sick",
           "reference": "3 John 1:2",
@@ -682,22 +603,22 @@
           "topic": "help"
         },
         {
-          "theme": "Community",
-          "reference": "Galatians 6:2",
-          "id": "GAL.6.2",
-          "topic": "community"
-        },
-        {
           "theme": "Prayer",
           "reference": "Romans 8:26",
           "id": "ROM.8.26",
           "topic": "prayer"
         },
         {
-          "theme": "Kindness",
-          "reference": "1 John 3:18",
-          "id": "1JN.3.18",
-          "topic": "kindness"
+          "theme": "Comfort",
+          "reference": "Psalm 23:4",
+          "id": "PSA.23.4",
+          "topic": "comfort"
+        },
+        {
+          "theme": "Community",
+          "reference": "Galatians 6:2",
+          "id": "GAL.6.2",
+          "topic": "community"
         }
       ]
     },
@@ -705,12 +626,6 @@
       "name": "Pain",
       "group": "Illness and rest",
       "remedies": [
-        {
-          "theme": "Comfort",
-          "reference": "Psalm 34:18",
-          "id": "PSA.34.18",
-          "topic": "comfort"
-        },
         {
           "theme": "Grace",
           "reference": "2 Corinthians 12:9",
@@ -730,16 +645,22 @@
           "topic": "strength"
         },
         {
-          "theme": "Hope",
-          "reference": "Romans 15:13",
-          "id": "ROM.15.13",
-          "topic": "hope"
-        },
-        {
           "theme": "Compassion",
           "reference": "2 Corinthians 1:3–4",
           "id": "2CO.1.3-4",
           "topic": "compassion"
+        },
+        {
+          "theme": "Comfort",
+          "reference": "Psalm 34:18",
+          "id": "PSA.34.18",
+          "topic": "comfort"
+        },
+        {
+          "theme": "Hope",
+          "reference": "Romans 15:13",
+          "id": "ROM.15.13",
+          "topic": "hope"
         }
       ]
     },
@@ -755,9 +676,10 @@
         },
         {
           "theme": "God loves me",
-          "reference": "Romans 8:35–39",
-          "id": "ROM.8.35-39",
-          "topic": "god_loves_me"
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "god_loves_me",
+          "sourceId": "ROM.8.35-39"
         },
         {
           "theme": "Prayer",
@@ -766,22 +688,17 @@
           "topic": "prayer"
         },
         {
-          "theme": "Restoration",
-          "reference": "1 Peter 5:10",
-          "id": "1PE.5.10",
-          "topic": "restoration"
+          "theme": "Community",
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
         },
         {
           "theme": "Hope",
           "reference": "Romans 12:12",
           "id": "ROM.12.12",
           "topic": "hope"
-        },
-        {
-          "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
         }
       ]
     },
@@ -791,9 +708,10 @@
       "remedies": [
         {
           "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
         },
         {
           "theme": "Rest",
@@ -808,10 +726,24 @@
           "topic": "strength"
         },
         {
-          "theme": "Sleep",
-          "reference": "Psalm 127:2",
-          "id": "PSA.127.2",
-          "topic": "sleep"
+          "theme": "Rest",
+          "reference": "Psalm 23:1–3",
+          "id": "PSA.23.1-3",
+          "topic": "rest",
+          "sourceId": "PSA.23.1-2"
+        },
+        {
+          "theme": "Encouraging others",
+          "reference": "Ecclesiastes 4:9–10",
+          "id": "ECC.4.9-10",
+          "topic": "encouraging_others",
+          "sourceId": "ECC.4.9-12"
+        },
+        {
+          "theme": "Peace",
+          "reference": "Psalm 4:8",
+          "id": "PSA.4.8",
+          "topic": "peace"
         },
         {
           "theme": "Community",
@@ -824,18 +756,6 @@
           "reference": "Isaiah 40:31",
           "id": "ISA.40.31",
           "topic": "hope"
-        },
-        {
-          "theme": "Rest",
-          "reference": "Psalm 23:1–2",
-          "id": "PSA.23.1-2",
-          "topic": "rest"
-        },
-        {
-          "theme": "Encouraging others",
-          "reference": "Ecclesiastes 4:9–12",
-          "id": "ECC.4.9-12",
-          "topic": "encouraging_others"
         },
         {
           "theme": "Sabbath",
@@ -854,12 +774,6 @@
           "reference": "Romans 8:26",
           "id": "ROM.8.26",
           "topic": "prayer"
-        },
-        {
-          "theme": "Peace",
-          "reference": "Psalm 4:8",
-          "id": "PSA.4.8",
-          "topic": "peace"
         }
       ]
     },
@@ -886,22 +800,16 @@
           "topic": "strength"
         },
         {
-          "theme": "Helping others",
-          "reference": "Romans 15:1",
-          "id": "ROM.15.1",
-          "topic": "helping_others"
+          "theme": "Strength",
+          "reference": "Isaiah 40:29",
+          "id": "ISA.40.29",
+          "topic": "strength"
         },
         {
           "theme": "Comfort",
           "reference": "Isaiah 41:10",
           "id": "ISA.41.10",
           "topic": "comfort"
-        },
-        {
-          "theme": "Strength",
-          "reference": "Isaiah 40:29",
-          "id": "ISA.40.29",
-          "topic": "strength"
         }
       ]
     },
@@ -916,34 +824,23 @@
           "topic": "sleep"
         },
         {
-          "theme": "Peace",
-          "reference": "John 14:27",
-          "id": "JHN.14.27",
-          "topic": "peace"
-        },
-        {
           "theme": "Sleep",
           "reference": "Psalm 121:3–4",
           "id": "PSA.121.3-4",
           "topic": "sleep"
         },
         {
-          "theme": "Trust",
-          "reference": "Isaiah 26:3–4",
-          "id": "ISA.26.3-4",
-          "topic": "trust"
+          "theme": "Peace",
+          "reference": "John 14:27",
+          "id": "JHN.14.27",
+          "topic": "peace"
         },
         {
           "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
-        },
-        {
-          "theme": "Sleep",
-          "reference": "Proverbs 3:24",
-          "id": "PRO.3.24",
-          "topic": "sleep"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
         }
       ]
     },
@@ -953,9 +850,10 @@
       "remedies": [
         {
           "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
         },
         {
           "theme": "Community",
@@ -970,12 +868,6 @@
           "topic": "burdens"
         },
         {
-          "theme": "Grace",
-          "reference": "Hebrews 4:16",
-          "id": "HEB.4.16",
-          "topic": "grace"
-        },
-        {
           "theme": "Peace",
           "reference": "1 Peter 5:7",
           "id": "1PE.5.7",
@@ -983,9 +875,16 @@
         },
         {
           "theme": "Friendship",
-          "reference": "Ecclesiastes 4:9–12",
-          "id": "ECC.4.9-12",
-          "topic": "friendship"
+          "reference": "Ecclesiastes 4:9–10",
+          "id": "ECC.4.9-10",
+          "topic": "friendship",
+          "sourceId": "ECC.4.9-12"
+        },
+        {
+          "theme": "Grace",
+          "reference": "Hebrews 4:16",
+          "id": "HEB.4.16",
+          "topic": "grace"
         }
       ]
     },
@@ -1010,24 +909,6 @@
           "reference": "Mark 6:31",
           "id": "MRK.6.31",
           "topic": "rest"
-        },
-        {
-          "theme": "Helping others",
-          "reference": "Matthew 25:35–40",
-          "id": "MAT.25.35-40",
-          "topic": "helping_others"
-        },
-        {
-          "theme": "Perseverance",
-          "reference": "Galatians 6:9",
-          "id": "GAL.6.9",
-          "topic": "perseverance"
-        },
-        {
-          "theme": "Support",
-          "reference": "1 Thessalonians 5:14",
-          "id": "1TH.5.14",
-          "topic": "support"
         }
       ]
     },
@@ -1049,27 +930,29 @@
         },
         {
           "theme": "Rest",
-          "reference": "Psalm 23:1–2",
-          "id": "PSA.23.1-2",
-          "topic": "rest"
-        },
-        {
-          "theme": "Sleep",
-          "reference": "Psalm 127:2",
-          "id": "PSA.127.2",
-          "topic": "sleep"
+          "reference": "Psalm 23:1–3",
+          "id": "PSA.23.1-3",
+          "topic": "rest",
+          "sourceId": "PSA.23.1-2"
         },
         {
           "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
         },
         {
           "theme": "Peace",
           "reference": "Psalm 4:8",
           "id": "PSA.4.8",
           "topic": "peace"
+        },
+        {
+          "theme": "Sleep",
+          "reference": "Psalm 127:2",
+          "id": "PSA.127.2",
+          "topic": "sleep"
         }
       ]
     },
@@ -1085,9 +968,10 @@
         },
         {
           "theme": "Growing old",
-          "reference": "Psalm 92:12–15",
-          "id": "PSA.92.12-15",
-          "topic": "growing_old"
+          "reference": "Psalm 92:14–15",
+          "id": "PSA.92.14-15",
+          "topic": "growing_old",
+          "sourceId": "PSA.92.12-15"
         },
         {
           "theme": "Old age",
@@ -1106,12 +990,6 @@
           "reference": "Psalm 73:26",
           "id": "PSA.73.26",
           "topic": "strength"
-        },
-        {
-          "theme": "Respect",
-          "reference": "Leviticus 19:32",
-          "id": "LEV.19.32",
-          "topic": "respect"
         }
       ]
     },
@@ -1127,15 +1005,22 @@
         },
         {
           "theme": "Endurance",
-          "reference": "Hebrews 12:1–3",
-          "id": "HEB.12.1-3",
-          "topic": "endurance"
+          "reference": "Hebrews 12:3",
+          "id": "HEB.12.3",
+          "topic": "endurance",
+          "sourceId": "HEB.12.1-3"
         },
         {
           "theme": "Hope",
           "reference": "Isaiah 40:31",
           "id": "ISA.40.31",
           "topic": "hope"
+        },
+        {
+          "theme": "Community",
+          "reference": "Hebrews 10:24–25",
+          "id": "HEB.10.24-25",
+          "topic": "community"
         },
         {
           "theme": "Diligence",
@@ -1148,12 +1033,6 @@
           "reference": "Psalm 31:24",
           "id": "PSA.31.24",
           "topic": "courage"
-        },
-        {
-          "theme": "Community",
-          "reference": "Hebrews 10:24–25",
-          "id": "HEB.10.24-25",
-          "topic": "community"
         }
       ]
     },
@@ -1193,9 +1072,10 @@
         },
         {
           "theme": "Restoration",
-          "reference": "Revelation 21:1–5",
-          "id": "REV.21.1-5",
-          "topic": "restoration"
+          "reference": "Revelation 21:4",
+          "id": "REV.21.4",
+          "topic": "restoration",
+          "sourceId": "REV.21.1-5"
         },
         {
           "theme": "Comfort",
@@ -1204,22 +1084,11 @@
           "topic": "comfort"
         },
         {
-          "theme": "Strength",
-          "reference": "Psalm 73:26",
-          "id": "PSA.73.26",
-          "topic": "strength"
-        },
-        {
-          "theme": "Hope",
-          "reference": "1 Peter 1:3",
-          "id": "1PE.1.3",
-          "topic": "hope"
-        },
-        {
           "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
         },
         {
           "theme": "Grieving",
@@ -1232,6 +1101,12 @@
           "reference": "Psalm 147:3",
           "id": "PSA.147.3",
           "topic": "healing_a_broken_heart"
+        },
+        {
+          "theme": "Strength",
+          "reference": "Psalm 73:26",
+          "id": "PSA.73.26",
+          "topic": "strength"
         }
       ]
     },
@@ -1265,15 +1140,17 @@
         },
         {
           "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
         },
         {
           "theme": "Restoration",
-          "reference": "Revelation 21:1–5",
-          "id": "REV.21.1-5",
-          "topic": "restoration"
+          "reference": "Revelation 21:4",
+          "id": "REV.21.4",
+          "topic": "restoration",
+          "sourceId": "REV.21.1-5"
         }
       ]
     },
@@ -1310,12 +1187,6 @@
           "reference": "Psalm 147:3",
           "id": "PSA.147.3",
           "topic": "healing_a_broken_heart"
-        },
-        {
-          "theme": "Hope",
-          "reference": "1 Peter 1:3",
-          "id": "1PE.1.3",
-          "topic": "hope"
         }
       ]
     },
@@ -1323,12 +1194,6 @@
       "name": "Loneliness",
       "group": "Loss and belonging",
       "remedies": [
-        {
-          "theme": "Loneliness",
-          "reference": "Psalm 68:5–6",
-          "id": "PSA.68.5-6",
-          "topic": "loneliness"
-        },
         {
           "theme": "Comfort",
           "reference": "Psalm 23:4",
@@ -1342,12 +1207,6 @@
           "topic": "community"
         },
         {
-          "theme": "Friendship",
-          "reference": "Proverbs 17:17",
-          "id": "PRO.17.17",
-          "topic": "friendship"
-        },
-        {
           "theme": "The comforter",
           "reference": "John 14:18",
           "id": "JHN.14.18",
@@ -1355,9 +1214,10 @@
         },
         {
           "theme": "God loves me",
-          "reference": "Romans 8:35–39",
-          "id": "ROM.8.35-39",
-          "topic": "god_loves_me"
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "god_loves_me",
+          "sourceId": "ROM.8.35-39"
         }
       ]
     },
@@ -1378,16 +1238,11 @@
           "topic": "gods_love"
         },
         {
-          "theme": "Rejection",
-          "reference": "1 Peter 2:4",
-          "id": "1PE.2.4",
-          "topic": "rejection"
-        },
-        {
           "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
         },
         {
           "theme": "Self worth",
@@ -1409,15 +1264,10 @@
       "remedies": [
         {
           "theme": "Abandonment",
-          "reference": "Isaiah 49:15–16",
-          "id": "ISA.49.15-16",
-          "topic": "abandonment"
-        },
-        {
-          "theme": "Courage",
-          "reference": "Deuteronomy 31:8",
-          "id": "DEU.31.8",
-          "topic": "courage"
+          "reference": "Isaiah 49:15",
+          "id": "ISA.49.15",
+          "topic": "abandonment",
+          "sourceId": "ISA.49.15-16"
         },
         {
           "theme": "The comforter",
@@ -1426,22 +1276,23 @@
           "topic": "the_comforter"
         },
         {
+          "theme": "God’s love",
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "gods_love",
+          "sourceId": "ROM.8.37-39"
+        },
+        {
+          "theme": "Courage",
+          "reference": "Deuteronomy 31:8",
+          "id": "DEU.31.8",
+          "topic": "courage"
+        },
+        {
           "theme": "Comfort",
           "reference": "Isaiah 41:10",
           "id": "ISA.41.10",
           "topic": "comfort"
-        },
-        {
-          "theme": "Abandonment",
-          "reference": "Hebrews 13:5–6",
-          "id": "HEB.13.5-6",
-          "topic": "abandonment"
-        },
-        {
-          "theme": "God’s love",
-          "reference": "Romans 8:37–39",
-          "id": "ROM.8.37-39",
-          "topic": "gods_love"
         }
       ]
     },
@@ -1456,34 +1307,28 @@
           "topic": "healing_a_broken_heart"
         },
         {
-          "theme": "Peace",
-          "reference": "John 14:27",
-          "id": "JHN.14.27",
-          "topic": "peace"
-        },
-        {
           "theme": "Comfort",
           "reference": "Psalm 34:18",
           "id": "PSA.34.18",
           "topic": "comfort"
         },
         {
-          "theme": "Grace",
-          "reference": "2 Corinthians 12:9",
-          "id": "2CO.12.9",
-          "topic": "grace"
-        },
-        {
-          "theme": "Friendship",
-          "reference": "Proverbs 17:17",
-          "id": "PRO.17.17",
-          "topic": "friendship"
-        },
-        {
           "theme": "Burdens",
           "reference": "Psalm 55:22",
           "id": "PSA.55.22",
           "topic": "burdens"
+        },
+        {
+          "theme": "Peace",
+          "reference": "John 14:27",
+          "id": "JHN.14.27",
+          "topic": "peace"
+        },
+        {
+          "theme": "Grace",
+          "reference": "2 Corinthians 12:9",
+          "id": "2CO.12.9",
+          "topic": "grace"
         }
       ]
     },
@@ -1498,12 +1343,6 @@
           "topic": "comfort"
         },
         {
-          "theme": "Joy",
-          "reference": "Psalm 30:5",
-          "id": "PSA.30.5",
-          "topic": "joy"
-        },
-        {
           "theme": "Hope",
           "reference": "Romans 15:13",
           "id": "ROM.15.13",
@@ -1516,16 +1355,16 @@
           "topic": "prayer"
         },
         {
-          "theme": "Friendship",
-          "reference": "Proverbs 17:17",
-          "id": "PRO.17.17",
-          "topic": "friendship"
-        },
-        {
           "theme": "Comfort",
           "reference": "Psalm 119:76",
           "id": "PSA.119.76",
           "topic": "comfort"
+        },
+        {
+          "theme": "Friendship",
+          "reference": "Proverbs 17:17",
+          "id": "PRO.17.17",
+          "topic": "friendship"
         }
       ]
     },
@@ -1535,9 +1374,10 @@
       "remedies": [
         {
           "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
         },
         {
           "theme": "Comfort",
@@ -1556,12 +1396,6 @@
           "reference": "Romans 15:13",
           "id": "ROM.15.13",
           "topic": "hope"
-        },
-        {
-          "theme": "Community",
-          "reference": "1 Thessalonians 5:14",
-          "id": "1TH.5.14",
-          "topic": "community"
         },
         {
           "theme": "Prayer",
@@ -1588,28 +1422,17 @@
           "topic": "comfort"
         },
         {
-          "theme": "Friendship",
-          "reference": "Proverbs 17:17",
-          "id": "PRO.17.17",
-          "topic": "friendship"
-        },
-        {
           "theme": "God’s love",
-          "reference": "Romans 8:37–39",
-          "id": "ROM.8.37-39",
-          "topic": "gods_love"
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "gods_love",
+          "sourceId": "ROM.8.37-39"
         },
         {
           "theme": "Wisdom",
           "reference": "James 1:5",
           "id": "JAS.1.5",
           "topic": "wisdom"
-        },
-        {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
         }
       ]
     },
@@ -1619,21 +1442,10 @@
       "remedies": [
         {
           "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
-        },
-        {
-          "theme": "Loneliness",
-          "reference": "Psalm 68:5–6",
-          "id": "PSA.68.5-6",
-          "topic": "loneliness"
-        },
-        {
-          "theme": "Hospitality",
-          "reference": "Leviticus 19:34",
-          "id": "LEV.19.34",
-          "topic": "hospitality"
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
         },
         {
           "theme": "Comfort",
@@ -1643,9 +1455,10 @@
         },
         {
           "theme": "Community",
-          "reference": "Ecclesiastes 4:9–12",
-          "id": "ECC.4.9-12",
-          "topic": "community"
+          "reference": "Ecclesiastes 4:9–10",
+          "id": "ECC.4.9-10",
+          "topic": "community",
+          "sourceId": "ECC.4.9-12"
         },
         {
           "theme": "Rest",
@@ -1678,22 +1491,18 @@
           "topic": "widows"
         },
         {
-          "theme": "Caring for others",
-          "reference": "James 1:27",
-          "id": "JAS.1.27",
-          "topic": "caring_for_others"
-        },
-        {
           "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
         },
         {
           "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
         }
       ]
     },
@@ -1709,9 +1518,10 @@
         },
         {
           "theme": "Listening",
-          "reference": "James 1:19",
-          "id": "JAS.1.19",
-          "topic": "listening"
+          "reference": "James 1:19–20",
+          "id": "JAS.1.19-20",
+          "topic": "listening",
+          "sourceId": "JAS.1.19"
         },
         {
           "theme": "Peacemakers",
@@ -1721,15 +1531,17 @@
         },
         {
           "theme": "Reconciliation",
-          "reference": "Matthew 5:23–26",
-          "id": "MAT.5.23-26",
-          "topic": "reconciliation"
+          "reference": "Matthew 5:23–24",
+          "id": "MAT.5.23-24",
+          "topic": "reconciliation",
+          "sourceId": "MAT.5.23-26"
         },
         {
           "theme": "Humility",
-          "reference": "Philippians 2:3",
-          "id": "PHP.2.3",
-          "topic": "humility"
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "humility",
+          "sourceId": "PHP.2.3"
         },
         {
           "theme": "Peacemakers",
@@ -1739,9 +1551,10 @@
         },
         {
           "theme": "Peacemaking",
-          "reference": "Romans 12:17–21",
-          "id": "ROM.12.17-21",
-          "topic": "peacemaking"
+          "reference": "Romans 12:17",
+          "id": "ROM.12.17",
+          "topic": "peacemaking",
+          "sourceId": "ROM.12.17-21"
         },
         {
           "theme": "Communication",
@@ -1756,16 +1569,16 @@
           "topic": "patience"
         },
         {
-          "theme": "Forgiving others",
-          "reference": "Colossians 3:13",
-          "id": "COL.3.13",
-          "topic": "forgiving_others"
-        },
-        {
           "theme": "Unity",
           "reference": "Romans 14:19",
           "id": "ROM.14.19",
           "topic": "unity"
+        },
+        {
+          "theme": "Forgiving others",
+          "reference": "Colossians 3:13",
+          "id": "COL.3.13",
+          "topic": "forgiving_others"
         },
         {
           "theme": "Kindness",
@@ -1811,9 +1624,10 @@
         },
         {
           "theme": "Peacemaking",
-          "reference": "Romans 12:17–21",
-          "id": "ROM.12.17-21",
-          "topic": "peacemaking"
+          "reference": "Romans 12:21",
+          "id": "ROM.12.21",
+          "topic": "peacemaking",
+          "sourceId": "ROM.12.17-21"
         }
       ]
     },
@@ -1823,15 +1637,10 @@
       "remedies": [
         {
           "theme": "Gentleness",
-          "reference": "2 Timothy 2:24–26",
-          "id": "2TI.2.24-26",
-          "topic": "gentleness"
-        },
-        {
-          "theme": "Communication",
-          "reference": "Proverbs 18:13",
-          "id": "PRO.18.13",
-          "topic": "communication"
+          "reference": "2 Timothy 2:24",
+          "id": "2TI.2.24",
+          "topic": "gentleness",
+          "sourceId": "2TI.2.24-26"
         },
         {
           "theme": "Peacemakers",
@@ -1856,6 +1665,12 @@
           "reference": "Ephesians 4:2",
           "id": "EPH.4.2",
           "topic": "humility"
+        },
+        {
+          "theme": "Communication",
+          "reference": "Proverbs 18:13",
+          "id": "PRO.18.13",
+          "topic": "communication"
         }
       ]
     },
@@ -1865,9 +1680,10 @@
       "remedies": [
         {
           "theme": "Compassion",
-          "reference": "Colossians 3:12–13",
-          "id": "COL.3.12-13",
-          "topic": "compassion"
+          "reference": "Colossians 3:12",
+          "id": "COL.3.12",
+          "topic": "compassion",
+          "sourceId": "COL.3.12-13"
         },
         {
           "theme": "Communication",
@@ -1877,9 +1693,10 @@
         },
         {
           "theme": "Listening",
-          "reference": "James 1:19",
-          "id": "JAS.1.19",
-          "topic": "listening"
+          "reference": "James 1:19–20",
+          "id": "JAS.1.19-20",
+          "topic": "listening",
+          "sourceId": "JAS.1.19"
         },
         {
           "theme": "Respecting others",
@@ -1888,16 +1705,17 @@
           "topic": "respecting_others"
         },
         {
-          "theme": "Unity",
-          "reference": "Ephesians 4:1–6",
-          "id": "EPH.4.1-6",
-          "topic": "unity"
-        },
-        {
           "theme": "Peacemakers",
           "reference": "Romans 12:18",
           "id": "ROM.12.18",
           "topic": "peacemakers"
+        },
+        {
+          "theme": "Unity",
+          "reference": "Ephesians 4:2–3",
+          "id": "EPH.4.2-3",
+          "topic": "unity",
+          "sourceId": "EPH.4.1-6"
         }
       ]
     },
@@ -1912,12 +1730,6 @@
           "topic": "letting_go"
         },
         {
-          "theme": "Mercy",
-          "reference": "Luke 6:36",
-          "id": "LUK.6.36",
-          "topic": "mercy"
-        },
-        {
           "theme": "Forgiving others",
           "reference": "Colossians 3:13",
           "id": "COL.3.13",
@@ -1925,21 +1737,29 @@
         },
         {
           "theme": "Patience",
-          "reference": "Psalm 37:7–9",
-          "id": "PSA.37.7-9",
-          "topic": "patience"
+          "reference": "Psalm 37:7–8",
+          "id": "PSA.37.7-8",
+          "topic": "patience",
+          "sourceId": "PSA.37.7-9"
+        },
+        {
+          "theme": "Peacemaking",
+          "reference": "Romans 12:21",
+          "id": "ROM.12.21",
+          "topic": "peacemaking",
+          "sourceId": "ROM.12.17-21"
+        },
+        {
+          "theme": "Mercy",
+          "reference": "Luke 6:36",
+          "id": "LUK.6.36",
+          "topic": "mercy"
         },
         {
           "theme": "Grace",
           "reference": "Hebrews 4:16",
           "id": "HEB.4.16",
           "topic": "grace"
-        },
-        {
-          "theme": "Peacemaking",
-          "reference": "Romans 12:17–21",
-          "id": "ROM.12.17-21",
-          "topic": "peacemaking"
         }
       ]
     },
@@ -1949,27 +1769,16 @@
       "remedies": [
         {
           "theme": "Compassion",
-          "reference": "Colossians 3:12–13",
-          "id": "COL.3.12-13",
-          "topic": "compassion"
+          "reference": "Colossians 3:12",
+          "id": "COL.3.12",
+          "topic": "compassion",
+          "sourceId": "COL.3.12-13"
         },
         {
           "theme": "Letting go",
           "reference": "Ephesians 4:31–32",
           "id": "EPH.4.31-32",
           "topic": "letting_go"
-        },
-        {
-          "theme": "Prayer",
-          "reference": "Romans 8:26",
-          "id": "ROM.8.26",
-          "topic": "prayer"
-        },
-        {
-          "theme": "Peacemakers",
-          "reference": "James 3:17–18",
-          "id": "JAS.3.17-18",
-          "topic": "peacemakers"
         },
         {
           "theme": "Patience",
@@ -1982,6 +1791,12 @@
           "reference": "1 Peter 3:9",
           "id": "1PE.3.9",
           "topic": "kindness"
+        },
+        {
+          "theme": "Peacemakers",
+          "reference": "James 3:17–18",
+          "id": "JAS.3.17-18",
+          "topic": "peacemakers"
         }
       ]
     },
@@ -1991,9 +1806,10 @@
       "remedies": [
         {
           "theme": "Peacemaking",
-          "reference": "Romans 12:17–21",
-          "id": "ROM.12.17-21",
-          "topic": "peacemaking"
+          "reference": "Romans 12:19",
+          "id": "ROM.12.19",
+          "topic": "peacemaking",
+          "sourceId": "ROM.12.17-21"
         },
         {
           "theme": "Loving your enemies",
@@ -2006,12 +1822,6 @@
           "reference": "1 Peter 3:9",
           "id": "1PE.3.9",
           "topic": "kindness"
-        },
-        {
-          "theme": "Justice",
-          "reference": "Isaiah 1:17",
-          "id": "ISA.1.17",
-          "topic": "justice"
         },
         {
           "theme": "Self-control",
@@ -2044,22 +1854,16 @@
           "topic": "kindness"
         },
         {
-          "theme": "Mercy",
-          "reference": "Luke 6:36",
-          "id": "LUK.6.36",
-          "topic": "mercy"
-        },
-        {
           "theme": "Forgiving others",
           "reference": "Matthew 18:21–22",
           "id": "MAT.18.21-22",
           "topic": "forgiving_others"
         },
         {
-          "theme": "Reconciliation",
-          "reference": "2 Corinthians 5:18–21",
-          "id": "2CO.5.18-21",
-          "topic": "reconciliation"
+          "theme": "Mercy",
+          "reference": "Luke 6:36",
+          "id": "LUK.6.36",
+          "topic": "mercy"
         },
         {
           "theme": "Grace",
@@ -2081,33 +1885,29 @@
         },
         {
           "theme": "Patience",
-          "reference": "Psalm 37:7–9",
-          "id": "PSA.37.7-9",
-          "topic": "patience"
-        },
-        {
-          "theme": "Mercy",
-          "reference": "Luke 6:36–37",
-          "id": "LUK.6.36-37",
-          "topic": "mercy"
+          "reference": "Psalm 37:7–8",
+          "id": "PSA.37.7-8",
+          "topic": "patience",
+          "sourceId": "PSA.37.7-9"
         },
         {
           "theme": "Compassion",
-          "reference": "Colossians 3:12–13",
-          "id": "COL.3.12-13",
-          "topic": "compassion"
-        },
-        {
-          "theme": "Love",
-          "reference": "1 Peter 4:8",
-          "id": "1PE.4.8",
-          "topic": "love"
+          "reference": "Colossians 3:12",
+          "id": "COL.3.12",
+          "topic": "compassion",
+          "sourceId": "COL.3.12-13"
         },
         {
           "theme": "Peacemakers",
           "reference": "Romans 12:18",
           "id": "ROM.12.18",
           "topic": "peacemakers"
+        },
+        {
+          "theme": "Mercy",
+          "reference": "Luke 6:36–37",
+          "id": "LUK.6.36-37",
+          "topic": "mercy"
         }
       ]
     },
@@ -2117,15 +1917,17 @@
       "remedies": [
         {
           "theme": "Unity",
-          "reference": "Ephesians 4:1–6",
-          "id": "EPH.4.1-6",
-          "topic": "unity"
+          "reference": "Ephesians 4:2–3",
+          "id": "EPH.4.2-3",
+          "topic": "unity",
+          "sourceId": "EPH.4.1-6"
         },
         {
           "theme": "Humility",
-          "reference": "Philippians 2:3",
-          "id": "PHP.2.3",
-          "topic": "humility"
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "humility",
+          "sourceId": "PHP.2.3"
         },
         {
           "theme": "Peacemakers",
@@ -2165,9 +1967,10 @@
         },
         {
           "theme": "Peacemaking",
-          "reference": "Romans 12:17–21",
-          "id": "ROM.12.17-21",
-          "topic": "peacemaking"
+          "reference": "Romans 12:21",
+          "id": "ROM.12.21",
+          "topic": "peacemaking",
+          "sourceId": "ROM.12.17-21"
         },
         {
           "theme": "Brotherly love",
@@ -2176,16 +1979,16 @@
           "topic": "brotherly_love"
         },
         {
-          "theme": "Mercy",
-          "reference": "Luke 6:36",
-          "id": "LUK.6.36",
-          "topic": "mercy"
-        },
-        {
           "theme": "God’s love",
           "reference": "1 John 4:19",
           "id": "1JN.4.19",
           "topic": "gods_love"
+        },
+        {
+          "theme": "Mercy",
+          "reference": "Luke 6:36",
+          "id": "LUK.6.36",
+          "topic": "mercy"
         },
         {
           "theme": "Kindness",
@@ -2206,34 +2009,17 @@
           "topic": "refuge"
         },
         {
-          "theme": "Justice",
-          "reference": "Isaiah 1:17",
-          "id": "ISA.1.17",
-          "topic": "justice"
-        },
-        {
-          "theme": "Standing up for others",
-          "reference": "Proverbs 31:8–9",
-          "id": "PRO.31.8-9",
-          "topic": "standing_up_for_others"
-        },
-        {
-          "theme": "Help",
-          "reference": "Psalm 121:1–8",
-          "id": "PSA.121.1-8",
-          "topic": "help"
-        },
-        {
           "theme": "Peacemakers",
           "reference": "Romans 12:18",
           "id": "ROM.12.18",
           "topic": "peacemakers"
         },
         {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
+          "theme": "Help",
+          "reference": "Psalm 121:1–2",
+          "id": "PSA.121.1-2",
+          "topic": "help",
+          "sourceId": "PSA.121.1-8"
         }
       ]
     },
@@ -2278,22 +2064,11 @@
           "topic": "being_pure"
         },
         {
-          "theme": "Purity",
-          "reference": "Matthew 5:8",
-          "id": "MAT.5.8",
-          "topic": "purity"
-        },
-        {
-          "theme": "Self-control",
-          "reference": "Titus 2:11–14",
-          "id": "TIT.2.11-14",
-          "topic": "self-control"
-        },
-        {
-          "theme": "Sexual purity",
-          "reference": "Romans 6:11–14",
-          "id": "ROM.6.11-14",
-          "topic": "sexual_purity"
+          "theme": "Grace",
+          "reference": "Romans 6:14",
+          "id": "ROM.6.14",
+          "topic": "sexual_purity",
+          "sourceId": "ROM.6.11-14"
         },
         {
           "theme": "Overcoming temptation",
@@ -2332,12 +2107,6 @@
           "topic": "overcoming_temptation"
         },
         {
-          "theme": "Prayer",
-          "reference": "James 5:16",
-          "id": "JAS.5.16",
-          "topic": "prayer"
-        },
-        {
           "theme": "Overcoming temptation",
           "reference": "Matthew 26:41",
           "id": "MAT.26.41",
@@ -2354,6 +2123,12 @@
           "reference": "Psalm 119:11",
           "id": "PSA.119.11",
           "topic": "renewing_your_mind"
+        },
+        {
+          "theme": "Prayer",
+          "reference": "James 5:16",
+          "id": "JAS.5.16",
+          "topic": "prayer"
         }
       ]
     },
@@ -2362,10 +2137,10 @@
       "group": "Temptation and habits",
       "remedies": [
         {
-          "theme": "Sexual purity",
-          "reference": "Hebrews 13:4",
-          "id": "HEB.13.4",
-          "topic": "sexual_purity"
+          "theme": "Confession",
+          "reference": "Proverbs 28:13",
+          "id": "PRO.28.13",
+          "topic": "confession"
         },
         {
           "theme": "Overcoming temptation",
@@ -2374,28 +2149,11 @@
           "topic": "overcoming_temptation"
         },
         {
-          "theme": "Confession",
-          "reference": "Proverbs 28:13",
-          "id": "PRO.28.13",
-          "topic": "confession"
-        },
-        {
-          "theme": "Accountability",
-          "reference": "James 5:16",
-          "id": "JAS.5.16",
-          "topic": "accountability"
-        },
-        {
-          "theme": "Sexual purity",
-          "reference": "Romans 6:11–14",
-          "id": "ROM.6.11-14",
-          "topic": "sexual_purity"
-        },
-        {
-          "theme": "Repentance",
-          "reference": "Matthew 3:8",
-          "id": "MAT.3.8",
-          "topic": "repentance"
+          "theme": "Grace",
+          "reference": "Romans 6:14",
+          "id": "ROM.6.14",
+          "topic": "sexual_purity",
+          "sourceId": "ROM.6.11-14"
         }
       ]
     },
@@ -2416,28 +2174,16 @@
           "topic": "community"
         },
         {
-          "theme": "Freedom",
-          "reference": "1 Corinthians 6:12",
-          "id": "1CO.6.12",
-          "topic": "freedom"
-        },
-        {
-          "theme": "Accountability",
-          "reference": "James 5:16",
-          "id": "JAS.5.16",
-          "topic": "accountability"
-        },
-        {
           "theme": "Overcoming temptation",
           "reference": "Hebrews 2:18",
           "id": "HEB.2.18",
           "topic": "overcoming_temptation"
         },
         {
-          "theme": "Restoration",
-          "reference": "Galatians 6:1",
-          "id": "GAL.6.1",
-          "topic": "restoration"
+          "theme": "Freedom",
+          "reference": "1 Corinthians 6:12",
+          "id": "1CO.6.12",
+          "topic": "freedom"
         }
       ]
     },
@@ -2447,21 +2193,10 @@
       "remedies": [
         {
           "theme": "Being sober",
-          "reference": "Ephesians 5:18",
-          "id": "EPH.5.18",
-          "topic": "being_sober"
-        },
-        {
-          "theme": "Self-control",
-          "reference": "Titus 2:11–14",
-          "id": "TIT.2.11-14",
-          "topic": "self-control"
-        },
-        {
-          "theme": "Accountability",
-          "reference": "Ecclesiastes 4:9–12",
-          "id": "ECC.4.9-12",
-          "topic": "accountability"
+          "reference": "Ephesians 5:18–20",
+          "id": "EPH.5.18-20",
+          "topic": "being_sober",
+          "sourceId": "EPH.5.18"
         },
         {
           "theme": "Freedom",
@@ -2470,16 +2205,17 @@
           "topic": "freedom"
         },
         {
-          "theme": "Community",
-          "reference": "1 Thessalonians 5:14",
-          "id": "1TH.5.14",
-          "topic": "community"
-        },
-        {
           "theme": "Grace",
           "reference": "Hebrews 4:16",
           "id": "HEB.4.16",
           "topic": "grace"
+        },
+        {
+          "theme": "Accountability",
+          "reference": "Ecclesiastes 4:9–10",
+          "id": "ECC.4.9-10",
+          "topic": "accountability",
+          "sourceId": "ECC.4.9-12"
         }
       ]
     },
@@ -2500,22 +2236,23 @@
           "topic": "gentleness"
         },
         {
+          "theme": "Self-control",
+          "reference": "2 Timothy 1:7",
+          "id": "2TI.1.7",
+          "topic": "self-control"
+        },
+        {
           "theme": "Self discipline",
-          "reference": "1 Corinthians 9:24–27",
-          "id": "1CO.9.24-27",
-          "topic": "self_discipline"
+          "reference": "1 Corinthians 9:25",
+          "id": "1CO.9.25",
+          "topic": "self_discipline",
+          "sourceId": "1CO.9.24-27"
         },
         {
           "theme": "Renewing your mind",
           "reference": "Philippians 4:8",
           "id": "PHP.4.8",
           "topic": "renewing_your_mind"
-        },
-        {
-          "theme": "Self-control",
-          "reference": "2 Timothy 1:7",
-          "id": "2TI.1.7",
-          "topic": "self-control"
         },
         {
           "theme": "Overcoming temptation",
@@ -2529,12 +2266,6 @@
       "name": "Greed",
       "group": "Temptation and habits",
       "remedies": [
-        {
-          "theme": "Generosity",
-          "reference": "1 Timothy 6:17–19",
-          "id": "1TI.6.17-19",
-          "topic": "generosity"
-        },
         {
           "theme": "Contentment",
           "reference": "1 Timothy 6:6–8",
@@ -2560,10 +2291,18 @@
           "topic": "contentment"
         },
         {
-          "theme": "Helping the needy",
-          "reference": "Matthew 6:19–21",
-          "id": "MAT.6.19-21",
-          "topic": "helping_the_needy"
+          "theme": "Material wealth",
+          "reference": "Matthew 6:21",
+          "id": "MAT.6.21",
+          "topic": "helping_the_needy",
+          "sourceId": "MAT.6.19-21"
+        },
+        {
+          "theme": "Trusting God",
+          "reference": "1 Timothy 6:17",
+          "id": "1TI.6.17",
+          "topic": "generosity",
+          "sourceId": "1TI.6.17-19"
         }
       ]
     },
@@ -2578,34 +2317,30 @@
           "topic": "contentment"
         },
         {
-          "theme": "Gratitude",
-          "reference": "James 1:17",
-          "id": "JAS.1.17",
-          "topic": "gratitude"
-        },
-        {
           "theme": "Contentment",
-          "reference": "Philippians 4:11–13",
-          "id": "PHP.4.11-13",
-          "topic": "contentment"
-        },
-        {
-          "theme": "Generosity",
-          "reference": "Proverbs 11:24–25",
-          "id": "PRO.11.24-25",
-          "topic": "generosity"
-        },
-        {
-          "theme": "Humility",
-          "reference": "Philippians 2:3",
-          "id": "PHP.2.3",
-          "topic": "humility"
+          "reference": "Philippians 4:12",
+          "id": "PHP.4.12",
+          "topic": "contentment",
+          "sourceId": "PHP.4.11-13"
         },
         {
           "theme": "Sharing",
           "reference": "Hebrews 13:16",
           "id": "HEB.13.16",
           "topic": "sharing"
+        },
+        {
+          "theme": "Gratitude",
+          "reference": "James 1:17",
+          "id": "JAS.1.17",
+          "topic": "gratitude"
+        },
+        {
+          "theme": "Humility",
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "humility",
+          "sourceId": "PHP.2.3"
         }
       ]
     },
@@ -2615,21 +2350,17 @@
       "remedies": [
         {
           "theme": "Love",
-          "reference": "1 Corinthians 13:4–8",
-          "id": "1CO.13.4-8",
-          "topic": "love"
+          "reference": "1 Corinthians 13:4",
+          "id": "1CO.13.4",
+          "topic": "love",
+          "sourceId": "1CO.13.4-8"
         },
         {
           "theme": "Contentment",
-          "reference": "Philippians 4:11–13",
-          "id": "PHP.4.11-13",
-          "topic": "contentment"
-        },
-        {
-          "theme": "Gratitude",
-          "reference": "James 1:17",
-          "id": "JAS.1.17",
-          "topic": "gratitude"
+          "reference": "Philippians 4:12",
+          "id": "PHP.4.12",
+          "topic": "contentment",
+          "sourceId": "PHP.4.11-13"
         },
         {
           "theme": "Brotherly love",
@@ -2642,6 +2373,12 @@
           "reference": "Philippians 2:3–4",
           "id": "PHP.2.3-4",
           "topic": "respecting_others"
+        },
+        {
+          "theme": "Gratitude",
+          "reference": "James 1:17",
+          "id": "JAS.1.17",
+          "topic": "gratitude"
         },
         {
           "theme": "Renewing your mind",
@@ -2657,21 +2394,23 @@
       "remedies": [
         {
           "theme": "Kindness",
-          "reference": "1 Corinthians 13:4–7",
-          "id": "1CO.13.4-7",
-          "topic": "kindness"
-        },
-        {
-          "theme": "Contentment",
-          "reference": "Hebrews 13:5",
-          "id": "HEB.13.5",
-          "topic": "contentment"
+          "reference": "1 Corinthians 13:4–5",
+          "id": "1CO.13.4-5",
+          "topic": "kindness",
+          "sourceId": "1CO.13.4-7"
         },
         {
           "theme": "Humility",
-          "reference": "Philippians 2:3",
-          "id": "PHP.2.3",
-          "topic": "humility"
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "humility",
+          "sourceId": "PHP.2.3"
+        },
+        {
+          "theme": "Brotherly love",
+          "reference": "Romans 12:10",
+          "id": "ROM.12.10",
+          "topic": "brotherly_love"
         },
         {
           "theme": "God’s love",
@@ -2684,12 +2423,6 @@
           "reference": "Colossians 3:15",
           "id": "COL.3.15",
           "topic": "peace"
-        },
-        {
-          "theme": "Brotherly love",
-          "reference": "Romans 12:10",
-          "id": "ROM.12.10",
-          "topic": "brotherly_love"
         }
       ]
     },
@@ -2726,12 +2459,6 @@
           "reference": "1 Corinthians 16:13",
           "id": "1CO.16.13",
           "topic": "courage"
-        },
-        {
-          "theme": "Obedience",
-          "reference": "Acts 5:29",
-          "id": "ACT.5.29",
-          "topic": "obedience"
         }
       ]
     },
@@ -2746,12 +2473,6 @@
           "topic": "choosing_friends"
         },
         {
-          "theme": "Friendship",
-          "reference": "Proverbs 27:17",
-          "id": "PRO.27.17",
-          "topic": "friendship"
-        },
-        {
           "theme": "Choosing friends",
           "reference": "Proverbs 22:24–25",
           "id": "PRO.22.24-25",
@@ -2764,10 +2485,10 @@
           "topic": "fellowship"
         },
         {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
+          "theme": "Friendship",
+          "reference": "Proverbs 27:17",
+          "id": "PRO.27.17",
+          "topic": "friendship"
         },
         {
           "theme": "Friendship",
@@ -2800,22 +2521,16 @@
           "topic": "communication"
         },
         {
-          "theme": "Listening",
-          "reference": "Proverbs 18:13",
-          "id": "PRO.18.13",
-          "topic": "listening"
-        },
-        {
-          "theme": "Kindness",
-          "reference": "1 John 3:18",
-          "id": "1JN.3.18",
-          "topic": "kindness"
-        },
-        {
           "theme": "Speech",
           "reference": "Proverbs 21:23",
           "id": "PRO.21.23",
           "topic": "speech"
+        },
+        {
+          "theme": "Listening",
+          "reference": "Proverbs 18:13",
+          "id": "PRO.18.13",
+          "topic": "listening"
         }
       ]
     },
@@ -2849,9 +2564,10 @@
         },
         {
           "theme": "Listening",
-          "reference": "James 1:19",
-          "id": "JAS.1.19",
-          "topic": "listening"
+          "reference": "James 1:19–20",
+          "id": "JAS.1.19-20",
+          "topic": "listening",
+          "sourceId": "JAS.1.19"
         },
         {
           "theme": "Communication",
@@ -2866,12 +2582,6 @@
       "group": "Words and integrity",
       "remedies": [
         {
-          "theme": "Honesty",
-          "reference": "Proverbs 11:3",
-          "id": "PRO.11.3",
-          "topic": "honesty"
-        },
-        {
           "theme": "Confession",
           "reference": "Proverbs 28:13",
           "id": "PRO.28.13",
@@ -2884,22 +2594,23 @@
           "topic": "speech"
         },
         {
+          "theme": "Honesty",
+          "reference": "1 Peter 3:10",
+          "id": "1PE.3.10",
+          "topic": "honesty",
+          "sourceId": "1PE.3.10-12"
+        },
+        {
+          "theme": "Honesty",
+          "reference": "Proverbs 11:3",
+          "id": "PRO.11.3",
+          "topic": "honesty"
+        },
+        {
           "theme": "Integrity",
           "reference": "2 Corinthians 8:21",
           "id": "2CO.8.21",
           "topic": "integrity"
-        },
-        {
-          "theme": "Honesty",
-          "reference": "1 Peter 3:10–12",
-          "id": "1PE.3.10-12",
-          "topic": "honesty"
-        },
-        {
-          "theme": "Truth",
-          "reference": "1 John 3:18",
-          "id": "1JN.3.18",
-          "topic": "truth"
         }
       ]
     },
@@ -2909,9 +2620,10 @@
       "remedies": [
         {
           "theme": "Honesty",
-          "reference": "1 Peter 3:10–12",
-          "id": "1PE.3.10-12",
-          "topic": "honesty"
+          "reference": "1 Peter 3:10",
+          "id": "1PE.3.10",
+          "topic": "honesty",
+          "sourceId": "1PE.3.10-12"
         },
         {
           "theme": "Being honest",
@@ -2956,28 +2668,29 @@
           "topic": "kindness"
         },
         {
-          "theme": "Gentleness",
-          "reference": "Proverbs 15:1",
-          "id": "PRO.15.1",
-          "topic": "gentleness"
-        },
-        {
           "theme": "Peacemaking",
-          "reference": "Romans 12:17–21",
-          "id": "ROM.12.17-21",
-          "topic": "peacemaking"
-        },
-        {
-          "theme": "Communication",
-          "reference": "Colossians 4:6",
-          "id": "COL.4.6",
-          "topic": "communication"
+          "reference": "Romans 12:21",
+          "id": "ROM.12.21",
+          "topic": "peacemaking",
+          "sourceId": "ROM.12.17-21"
         },
         {
           "theme": "Self-control",
           "reference": "Proverbs 16:32",
           "id": "PRO.16.32",
           "topic": "self-control"
+        },
+        {
+          "theme": "Gentleness",
+          "reference": "Proverbs 15:1",
+          "id": "PRO.15.1",
+          "topic": "gentleness"
+        },
+        {
+          "theme": "Communication",
+          "reference": "Colossians 4:6",
+          "id": "COL.4.6",
+          "topic": "communication"
         },
         {
           "theme": "Loving your enemies",
@@ -2992,22 +2705,11 @@
       "group": "Words and integrity",
       "remedies": [
         {
-          "theme": "Gratitude",
-          "reference": "1 Thessalonians 5:18",
-          "id": "1TH.5.18",
-          "topic": "gratitude"
-        },
-        {
           "theme": "Thankfulness",
-          "reference": "Colossians 3:15–17",
-          "id": "COL.3.15-17",
-          "topic": "thankfulness"
-        },
-        {
-          "theme": "Contentment",
-          "reference": "Philippians 4:11–13",
-          "id": "PHP.4.11-13",
-          "topic": "contentment"
+          "reference": "Colossians 3:17",
+          "id": "COL.3.17",
+          "topic": "thankfulness",
+          "sourceId": "COL.3.15-17"
         },
         {
           "theme": "Communication",
@@ -3026,6 +2728,20 @@
           "reference": "Psalm 136:1",
           "id": "PSA.136.1",
           "topic": "gratitude"
+        },
+        {
+          "theme": "Gratitude",
+          "reference": "1 Thessalonians 5:16–18",
+          "id": "1TH.5.16-18",
+          "topic": "gratitude",
+          "sourceId": "1TH.5.18"
+        },
+        {
+          "theme": "Contentment",
+          "reference": "Philippians 4:12",
+          "id": "PHP.4.12",
+          "topic": "contentment",
+          "sourceId": "PHP.4.11-13"
         }
       ]
     },
@@ -3035,21 +2751,16 @@
       "remedies": [
         {
           "theme": "Listening",
-          "reference": "James 1:19",
-          "id": "JAS.1.19",
-          "topic": "listening"
+          "reference": "James 1:19–20",
+          "id": "JAS.1.19-20",
+          "topic": "listening",
+          "sourceId": "JAS.1.19"
         },
         {
           "theme": "Communication",
           "reference": "Colossians 4:6",
           "id": "COL.4.6",
           "topic": "communication"
-        },
-        {
-          "theme": "Counsel",
-          "reference": "Proverbs 19:20",
-          "id": "PRO.19.20",
-          "topic": "counsel"
         },
         {
           "theme": "Restoration",
@@ -3064,10 +2775,10 @@
           "topic": "speech"
         },
         {
-          "theme": "Humility",
-          "reference": "Proverbs 11:2",
-          "id": "PRO.11.2",
-          "topic": "humility"
+          "theme": "Counsel",
+          "reference": "Proverbs 19:20",
+          "id": "PRO.19.20",
+          "topic": "counsel"
         }
       ]
     },
@@ -3089,9 +2800,10 @@
         },
         {
           "theme": "Humility",
-          "reference": "Philippians 2:3",
-          "id": "PHP.2.3",
-          "topic": "humility"
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "humility",
+          "sourceId": "PHP.2.3"
         },
         {
           "theme": "Gentleness",
@@ -3101,9 +2813,10 @@
         },
         {
           "theme": "Compassion",
-          "reference": "Colossians 3:12–13",
-          "id": "COL.3.12-13",
-          "topic": "compassion"
+          "reference": "Colossians 3:12",
+          "id": "COL.3.12",
+          "topic": "compassion",
+          "sourceId": "COL.3.12-13"
         },
         {
           "theme": "Justice",
@@ -3124,12 +2837,6 @@
           "topic": "sincerity"
         },
         {
-          "theme": "Integrity",
-          "reference": "Proverbs 10:9",
-          "id": "PRO.10.9",
-          "topic": "integrity"
-        },
-        {
           "theme": "Brotherly love",
           "reference": "1 John 3:18",
           "id": "1JN.3.18",
@@ -3142,16 +2849,17 @@
           "topic": "confession"
         },
         {
-          "theme": "Giving",
-          "reference": "Matthew 6:1–4",
-          "id": "MAT.6.1-4",
-          "topic": "giving"
+          "theme": "Sincerity",
+          "reference": "Matthew 6:1",
+          "id": "MAT.6.1",
+          "topic": "giving",
+          "sourceId": "MAT.6.1-4"
         },
         {
-          "theme": "Repentance",
-          "reference": "Matthew 3:8",
-          "id": "MAT.3.8",
-          "topic": "repentance"
+          "theme": "Integrity",
+          "reference": "Proverbs 10:9",
+          "id": "PRO.10.9",
+          "topic": "integrity"
         }
       ]
     },
@@ -3166,22 +2874,10 @@
           "topic": "speech"
         },
         {
-          "theme": "Integrity",
-          "reference": "Proverbs 11:3",
-          "id": "PRO.11.3",
-          "topic": "integrity"
-        },
-        {
           "theme": "Friendship",
           "reference": "Proverbs 27:6",
           "id": "PRO.27.6",
           "topic": "friendship"
-        },
-        {
-          "theme": "Truth",
-          "reference": "1 John 3:18",
-          "id": "1JN.3.18",
-          "topic": "truth"
         },
         {
           "theme": "Communication",
@@ -3190,10 +2886,16 @@
           "topic": "communication"
         },
         {
-          "theme": "Honesty",
-          "reference": "2 Corinthians 8:21",
-          "id": "2CO.8.21",
-          "topic": "honesty"
+          "theme": "Integrity",
+          "reference": "Proverbs 11:3",
+          "id": "PRO.11.3",
+          "topic": "integrity"
+        },
+        {
+          "theme": "Truth",
+          "reference": "1 John 3:18",
+          "id": "1JN.3.18",
+          "topic": "truth"
         }
       ]
     },
@@ -3203,15 +2905,22 @@
       "remedies": [
         {
           "theme": "Humility",
-          "reference": "Philippians 2:3",
-          "id": "PHP.2.3",
-          "topic": "humility"
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "humility",
+          "sourceId": "PHP.2.3"
         },
         {
           "theme": "Grace",
           "reference": "Ephesians 2:8–9",
           "id": "EPH.2.8-9",
           "topic": "grace"
+        },
+        {
+          "theme": "Brotherly love",
+          "reference": "Romans 12:10",
+          "id": "ROM.12.10",
+          "topic": "brotherly_love"
         },
         {
           "theme": "Gratitude",
@@ -3224,12 +2933,6 @@
           "reference": "2 Corinthians 3:5",
           "id": "2CO.3.5",
           "topic": "confidence"
-        },
-        {
-          "theme": "Brotherly love",
-          "reference": "Romans 12:10",
-          "id": "ROM.12.10",
-          "topic": "brotherly_love"
         },
         {
           "theme": "Humility",
@@ -3250,18 +2953,6 @@
           "topic": "keeping_promises"
         },
         {
-          "theme": "Keeping your word",
-          "reference": "James 5:12",
-          "id": "JAS.5.12",
-          "topic": "keeping_your_word"
-        },
-        {
-          "theme": "Integrity",
-          "reference": "Luke 16:10",
-          "id": "LUK.16.10",
-          "topic": "integrity"
-        },
-        {
           "theme": "Confession",
           "reference": "Proverbs 28:13",
           "id": "PRO.28.13",
@@ -3272,6 +2963,12 @@
           "reference": "Ecclesiastes 5:4–5",
           "id": "ECC.5.4-5",
           "topic": "keeping_promises"
+        },
+        {
+          "theme": "Integrity",
+          "reference": "Luke 16:10",
+          "id": "LUK.16.10",
+          "topic": "integrity"
         },
         {
           "theme": "Faithfulness",
@@ -3286,40 +2983,16 @@
       "group": "Work and provision",
       "remedies": [
         {
-          "theme": "Paying debts",
-          "reference": "Romans 13:7–8",
-          "id": "ROM.13.7-8",
-          "topic": "paying_debts"
+          "theme": "Community",
+          "reference": "Galatians 6:2",
+          "id": "GAL.6.2",
+          "topic": "community"
         },
         {
           "theme": "Planning",
           "reference": "Luke 14:28",
           "id": "LUK.14.28",
           "topic": "planning"
-        },
-        {
-          "theme": "Counsel",
-          "reference": "Proverbs 11:14",
-          "id": "PRO.11.14",
-          "topic": "counsel"
-        },
-        {
-          "theme": "Helping the needy",
-          "reference": "Deuteronomy 15:7–8",
-          "id": "DEU.15.7-8",
-          "topic": "helping_the_needy"
-        },
-        {
-          "theme": "Planning",
-          "reference": "Proverbs 21:5",
-          "id": "PRO.21.5",
-          "topic": "planning"
-        },
-        {
-          "theme": "Community",
-          "reference": "Galatians 6:2",
-          "id": "GAL.6.2",
-          "topic": "community"
         }
       ]
     },
@@ -3328,40 +3001,30 @@
       "group": "Work and provision",
       "remedies": [
         {
-          "theme": "Helping the needy",
-          "reference": "Deuteronomy 15:7–8",
-          "id": "DEU.15.7-8",
-          "topic": "helping_the_needy"
-        },
-        {
-          "theme": "Sharing",
-          "reference": "Isaiah 58:7",
-          "id": "ISA.58.7",
-          "topic": "sharing"
-        },
-        {
           "theme": "Community",
-          "reference": "Acts 2:42–47",
-          "id": "ACT.2.42-47",
-          "topic": "community"
-        },
-        {
-          "theme": "Justice",
-          "reference": "Isaiah 1:17",
-          "id": "ISA.1.17",
-          "topic": "justice"
+          "reference": "Acts 2:44–45",
+          "id": "ACT.2.44-45",
+          "topic": "community",
+          "sourceId": "ACT.2.42-47"
         },
         {
           "theme": "Helping others",
-          "reference": "James 2:14–17",
-          "id": "JAS.2.14-17",
-          "topic": "helping_others"
+          "reference": "James 2:15–16",
+          "id": "JAS.2.15-16",
+          "topic": "helping_others",
+          "sourceId": "JAS.2.14-17"
         },
         {
           "theme": "Refuge",
           "reference": "Psalm 46:1",
           "id": "PSA.46.1",
           "topic": "refuge"
+        },
+        {
+          "theme": "Sharing",
+          "reference": "Isaiah 58:7",
+          "id": "ISA.58.7",
+          "topic": "sharing"
         }
       ]
     },
@@ -3371,39 +3034,16 @@
       "remedies": [
         {
           "theme": "Sharing",
-          "reference": "Luke 3:11",
-          "id": "LUK.3.11",
-          "topic": "sharing"
-        },
-        {
-          "theme": "Helping the poor",
-          "reference": "Proverbs 22:9",
-          "id": "PRO.22.9",
-          "topic": "helping_the_poor"
+          "reference": "James 2:15–16",
+          "id": "JAS.2.15-16",
+          "topic": "sharing",
+          "sourceId": "JAS.2.14-17"
         },
         {
           "theme": "Sharing",
-          "reference": "James 2:14–17",
-          "id": "JAS.2.14-17",
+          "reference": "Luke 3:11",
+          "id": "LUK.3.11",
           "topic": "sharing"
-        },
-        {
-          "theme": "Helping others",
-          "reference": "Matthew 25:35–40",
-          "id": "MAT.25.35-40",
-          "topic": "helping_others"
-        },
-        {
-          "theme": "Helping the needy",
-          "reference": "1 John 3:17–18",
-          "id": "1JN.3.17-18",
-          "topic": "helping_the_needy"
-        },
-        {
-          "theme": "Helping the poor",
-          "reference": "Deuteronomy 15:11",
-          "id": "DEU.15.11",
-          "topic": "helping_the_poor"
         }
       ]
     },
@@ -3412,40 +3052,17 @@
       "group": "Work and provision",
       "remedies": [
         {
+          "theme": "Shelter",
+          "reference": "Psalm 61:4",
+          "id": "PSA.61.4",
+          "topic": "shelter",
+          "sourceId": "PSA.61.2-4"
+        },
+        {
           "theme": "Sharing",
           "reference": "Isaiah 58:7",
           "id": "ISA.58.7",
           "topic": "sharing"
-        },
-        {
-          "theme": "Hospitality",
-          "reference": "Hebrews 13:2",
-          "id": "HEB.13.2",
-          "topic": "hospitality"
-        },
-        {
-          "theme": "Helping others",
-          "reference": "Matthew 25:35–40",
-          "id": "MAT.25.35-40",
-          "topic": "helping_others"
-        },
-        {
-          "theme": "Shelter",
-          "reference": "Psalm 61:2–4",
-          "id": "PSA.61.2-4",
-          "topic": "shelter"
-        },
-        {
-          "theme": "Helping the needy",
-          "reference": "1 John 3:17–18",
-          "id": "1JN.3.17-18",
-          "topic": "helping_the_needy"
-        },
-        {
-          "theme": "Hospitality",
-          "reference": "Romans 12:13",
-          "id": "ROM.12.13",
-          "topic": "hospitality"
         }
       ]
     },
@@ -3454,40 +3071,22 @@
       "group": "Work and provision",
       "remedies": [
         {
-          "theme": "Guidance",
-          "reference": "Proverbs 3:5–6",
-          "id": "PRO.3.5-6",
-          "topic": "guidance"
-        },
-        {
-          "theme": "Helping the needy",
-          "reference": "Deuteronomy 15:7–8",
-          "id": "DEU.15.7-8",
-          "topic": "helping_the_needy"
-        },
-        {
           "theme": "Planning",
           "reference": "Proverbs 15:22",
           "id": "PRO.15.22",
           "topic": "planning"
         },
         {
-          "theme": "Encouraging others",
-          "reference": "Proverbs 12:25",
-          "id": "PRO.12.25",
-          "topic": "encouraging_others"
-        },
-        {
-          "theme": "Provision",
-          "reference": "Philippians 4:19",
-          "id": "PHP.4.19",
-          "topic": "provision"
-        },
-        {
           "theme": "Community",
           "reference": "Galatians 6:2",
           "id": "GAL.6.2",
           "topic": "community"
+        },
+        {
+          "theme": "Guidance",
+          "reference": "Proverbs 3:5–6",
+          "id": "PRO.3.5-6",
+          "topic": "guidance"
         }
       ]
     },
@@ -3502,22 +3101,25 @@
           "topic": "contentment"
         },
         {
-          "theme": "Helping the needy",
-          "reference": "Matthew 6:19–21",
-          "id": "MAT.6.19-21",
-          "topic": "helping_the_needy"
+          "theme": "Material wealth",
+          "reference": "Matthew 6:21",
+          "id": "MAT.6.21",
+          "topic": "helping_the_needy",
+          "sourceId": "MAT.6.19-21"
         },
         {
-          "theme": "Generosity",
-          "reference": "1 Timothy 6:17–19",
-          "id": "1TI.6.17-19",
-          "topic": "generosity"
+          "theme": "Trusting God",
+          "reference": "1 Timothy 6:17",
+          "id": "1TI.6.17",
+          "topic": "generosity",
+          "sourceId": "1TI.6.17-19"
         },
         {
           "theme": "Contentment",
-          "reference": "Philippians 4:11–13",
-          "id": "PHP.4.11-13",
-          "topic": "contentment"
+          "reference": "Philippians 4:12",
+          "id": "PHP.4.12",
+          "topic": "contentment",
+          "sourceId": "PHP.4.11-13"
         },
         {
           "theme": "Sharing",
@@ -3527,9 +3129,10 @@
         },
         {
           "theme": "Giving",
-          "reference": "Matthew 6:1–4",
-          "id": "MAT.6.1-4",
-          "topic": "giving"
+          "reference": "Matthew 6:3–4",
+          "id": "MAT.6.3-4",
+          "topic": "giving",
+          "sourceId": "MAT.6.1-4"
         }
       ]
     },
@@ -3556,12 +3159,6 @@
           "topic": "sabbath"
         },
         {
-          "theme": "Time management",
-          "reference": "Psalm 90:12",
-          "id": "PSA.90.12",
-          "topic": "time_management"
-        },
-        {
           "theme": "Community",
           "reference": "Galatians 6:2",
           "id": "GAL.6.2",
@@ -3569,9 +3166,16 @@
         },
         {
           "theme": "Rest",
-          "reference": "Matthew 11:28–30",
-          "id": "MAT.11.28-30",
-          "topic": "rest"
+          "reference": "Matthew 11:28",
+          "id": "MAT.11.28",
+          "topic": "rest",
+          "sourceId": "MAT.11.28-30"
+        },
+        {
+          "theme": "Time management",
+          "reference": "Psalm 90:12",
+          "id": "PSA.90.12",
+          "topic": "time_management"
         }
       ]
     },
@@ -3580,22 +3184,10 @@
       "group": "Work and provision",
       "remedies": [
         {
-          "theme": "Time management",
-          "reference": "Ephesians 5:15–17",
-          "id": "EPH.5.15-17",
-          "topic": "time_management"
-        },
-        {
           "theme": "Rest",
           "reference": "Mark 6:31",
           "id": "MRK.6.31",
           "topic": "rest"
-        },
-        {
-          "theme": "Seeking God",
-          "reference": "Matthew 6:33",
-          "id": "MAT.6.33",
-          "topic": "seeking_god"
         },
         {
           "theme": "Time management",
@@ -3604,16 +3196,16 @@
           "topic": "time_management"
         },
         {
-          "theme": "Prayer",
-          "reference": "Matthew 6:6",
-          "id": "MAT.6.6",
-          "topic": "prayer"
-        },
-        {
           "theme": "Sabbath",
           "reference": "Mark 2:27",
           "id": "MRK.2.27",
           "topic": "sabbath"
+        },
+        {
+          "theme": "Prayer",
+          "reference": "Matthew 6:6",
+          "id": "MAT.6.6",
+          "topic": "prayer"
         }
       ]
     },
@@ -3622,16 +3214,16 @@
       "group": "Work and provision",
       "remedies": [
         {
-          "theme": "Diligence",
-          "reference": "Proverbs 6:6–8",
-          "id": "PRO.6.6-8",
-          "topic": "diligence"
-        },
-        {
           "theme": "Time management",
           "reference": "Ephesians 5:15–17",
           "id": "EPH.5.15-17",
           "topic": "time_management"
+        },
+        {
+          "theme": "Encouraging others",
+          "reference": "Hebrews 10:24–25",
+          "id": "HEB.10.24-25",
+          "topic": "encouraging_others"
         },
         {
           "theme": "Planning",
@@ -3640,22 +3232,10 @@
           "topic": "planning"
         },
         {
-          "theme": "Hard work",
-          "reference": "Colossians 3:23",
-          "id": "COL.3.23",
-          "topic": "hard_work"
-        },
-        {
           "theme": "Diligence",
           "reference": "Galatians 6:9",
           "id": "GAL.6.9",
           "topic": "diligence"
-        },
-        {
-          "theme": "Encouraging others",
-          "reference": "Hebrews 10:24–25",
-          "id": "HEB.10.24-25",
-          "topic": "encouraging_others"
         }
       ]
     },
@@ -3676,28 +3256,16 @@
           "topic": "prayer"
         },
         {
-          "theme": "Time management",
-          "reference": "Ephesians 5:15–17",
-          "id": "EPH.5.15-17",
-          "topic": "time_management"
-        },
-        {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
-        },
-        {
           "theme": "Renewing your mind",
           "reference": "Philippians 4:8",
           "id": "PHP.4.8",
           "topic": "renewing_your_mind"
         },
         {
-          "theme": "Endurance",
-          "reference": "Hebrews 12:1–3",
-          "id": "HEB.12.1-3",
-          "topic": "endurance"
+          "theme": "Time management",
+          "reference": "Ephesians 5:15–17",
+          "id": "EPH.5.15-17",
+          "topic": "time_management"
         }
       ]
     },
@@ -3710,18 +3278,6 @@
           "reference": "James 1:5",
           "id": "JAS.1.5",
           "topic": "wisdom"
-        },
-        {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
-        },
-        {
-          "theme": "Counsel",
-          "reference": "Proverbs 11:14",
-          "id": "PRO.11.14",
-          "topic": "counsel"
         },
         {
           "theme": "Guidance",
@@ -3740,6 +3296,12 @@
           "reference": "James 3:17",
           "id": "JAS.3.17",
           "topic": "wisdom"
+        },
+        {
+          "theme": "Counsel",
+          "reference": "Proverbs 11:14",
+          "id": "PRO.11.14",
+          "topic": "counsel"
         }
       ]
     },
@@ -3767,9 +3329,10 @@
         },
         {
           "theme": "Friendship",
-          "reference": "Ecclesiastes 4:9–12",
-          "id": "ECC.4.9-12",
-          "topic": "friendship"
+          "reference": "Ecclesiastes 4:9–10",
+          "id": "ECC.4.9-10",
+          "topic": "friendship",
+          "sourceId": "ECC.4.9-12"
         },
         {
           "theme": "Second chances",
@@ -3797,9 +3360,10 @@
         },
         {
           "theme": "Forgiveness",
-          "reference": "Psalm 103:10–14",
-          "id": "PSA.103.10-14",
-          "topic": "forgiveness"
+          "reference": "Psalm 103:11–12",
+          "id": "PSA.103.11-12",
+          "topic": "forgiveness",
+          "sourceId": "PSA.103.10-14"
         },
         {
           "theme": "Grace",
@@ -3809,9 +3373,10 @@
         },
         {
           "theme": "Confession",
-          "reference": "Psalm 32:5–6",
-          "id": "PSA.32.5-6",
-          "topic": "confession"
+          "reference": "Psalm 32:5",
+          "id": "PSA.32.5",
+          "topic": "confession",
+          "sourceId": "PSA.32.5-6"
         },
         {
           "theme": "New beginnings",
@@ -3821,9 +3386,10 @@
         },
         {
           "theme": "Repentance",
-          "reference": "Acts 3:19",
-          "id": "ACT.3.19",
-          "topic": "repentance"
+          "reference": "Acts 3:19–20",
+          "id": "ACT.3.19-20",
+          "topic": "repentance",
+          "sourceId": "ACT.3.19"
         }
       ]
     },
@@ -3833,21 +3399,24 @@
       "remedies": [
         {
           "theme": "Being in Christ",
-          "reference": "Romans 8:1",
-          "id": "ROM.8.1",
-          "topic": "being_in_christ"
+          "reference": "Romans 8:1–2",
+          "id": "ROM.8.1-2",
+          "topic": "being_in_christ",
+          "sourceId": "ROM.8.1"
         },
         {
           "theme": "Confidence",
-          "reference": "1 John 3:20–21",
-          "id": "1JN.3.20-21",
-          "topic": "confidence"
+          "reference": "1 John 3:20",
+          "id": "1JN.3.20",
+          "topic": "confidence",
+          "sourceId": "1JN.3.20-21"
         },
         {
           "theme": "Forgiveness",
-          "reference": "Psalm 103:10–14",
-          "id": "PSA.103.10-14",
-          "topic": "forgiveness"
+          "reference": "Psalm 103:13–14",
+          "id": "PSA.103.13-14",
+          "topic": "forgiveness",
+          "sourceId": "PSA.103.10-14"
         },
         {
           "theme": "God’s love",
@@ -3874,10 +3443,16 @@
           "topic": "guilt_and_shame"
         },
         {
-          "theme": "Restoration",
-          "reference": "Isaiah 61:7",
-          "id": "ISA.61.7",
-          "topic": "restoration"
+          "theme": "Self worth",
+          "reference": "Luke 12:6–7",
+          "id": "LUK.12.6-7",
+          "topic": "self_worth"
+        },
+        {
+          "theme": "New beginnings",
+          "reference": "2 Corinthians 5:17",
+          "id": "2CO.5.17",
+          "topic": "new_beginnings"
         },
         {
           "theme": "Mercy",
@@ -3890,18 +3465,6 @@
           "reference": "Romans 5:8",
           "id": "ROM.5.8",
           "topic": "grace"
-        },
-        {
-          "theme": "Self worth",
-          "reference": "Luke 12:6–7",
-          "id": "LUK.12.6-7",
-          "topic": "self_worth"
-        },
-        {
-          "theme": "New beginnings",
-          "reference": "2 Corinthians 5:17",
-          "id": "2CO.5.17",
-          "topic": "new_beginnings"
         }
       ]
     },
@@ -3916,10 +3479,11 @@
           "topic": "new_beginnings"
         },
         {
-          "theme": "Forgiving yourself",
-          "reference": "2 Corinthians 5:17–18",
-          "id": "2CO.5.17-18",
-          "topic": "forgiving_yourself"
+          "theme": "New beginnings",
+          "reference": "2 Corinthians 5:17",
+          "id": "2CO.5.17",
+          "topic": "forgiving_yourself",
+          "sourceId": "2CO.5.17-18"
         },
         {
           "theme": "Confession",
@@ -3932,12 +3496,6 @@
           "reference": "Lamentations 3:21–23",
           "id": "LAM.3.21-23",
           "topic": "second_chances"
-        },
-        {
-          "theme": "Repentance",
-          "reference": "Matthew 3:8",
-          "id": "MAT.3.8",
-          "topic": "repentance"
         },
         {
           "theme": "Grace",
@@ -3965,27 +3523,10 @@
         },
         {
           "theme": "Seeking God",
-          "reference": "Matthew 7:7–8",
-          "id": "MAT.7.7-8",
-          "topic": "seeking_god"
-        },
-        {
-          "theme": "Doubt",
-          "reference": "Jude 1:22",
-          "id": "JUD.1.22",
-          "topic": "doubt"
-        },
-        {
-          "theme": "Faithfulness",
-          "reference": "2 Timothy 2:13",
-          "id": "2TI.2.13",
-          "topic": "faithfulness"
-        },
-        {
-          "theme": "Assurance",
-          "reference": "Hebrews 10:22",
-          "id": "HEB.10.22",
-          "topic": "assurance"
+          "reference": "Matthew 7:7",
+          "id": "MAT.7.7",
+          "topic": "seeking_god",
+          "sourceId": "MAT.7.7-8"
         }
       ]
     },
@@ -4012,12 +3553,6 @@
           "topic": "assurance"
         },
         {
-          "theme": "Hope",
-          "reference": "Romans 12:12",
-          "id": "ROM.12.12",
-          "topic": "hope"
-        },
-        {
           "theme": "Refuge",
           "reference": "Psalm 62:8",
           "id": "PSA.62.8",
@@ -4028,6 +3563,12 @@
           "reference": "Psalm 130:5–6",
           "id": "PSA.130.5-6",
           "topic": "waiting_on_god"
+        },
+        {
+          "theme": "Hope",
+          "reference": "Romans 12:12",
+          "id": "ROM.12.12",
+          "topic": "hope"
         }
       ]
     },
@@ -4091,27 +3632,16 @@
         },
         {
           "theme": "Discernment",
-          "reference": "1 Thessalonians 5:21",
-          "id": "1TH.5.21",
-          "topic": "discernment"
-        },
-        {
-          "theme": "Teaching",
-          "reference": "2 Timothy 3:16–17",
-          "id": "2TI.3.16-17",
-          "topic": "teaching"
+          "reference": "1 Thessalonians 5:20–22",
+          "id": "1TH.5.20-22",
+          "topic": "discernment",
+          "sourceId": "1TH.5.21"
         },
         {
           "theme": "Wisdom",
           "reference": "James 1:5",
           "id": "JAS.1.5",
           "topic": "wisdom"
-        },
-        {
-          "theme": "Discernment",
-          "reference": "Philippians 1:9–10",
-          "id": "PHP.1.9-10",
-          "topic": "discernment"
         }
       ]
     },
@@ -4126,28 +3656,24 @@
           "topic": "courage"
         },
         {
+          "theme": "God loves me",
+          "reference": "Romans 8:38–39",
+          "id": "ROM.8.38-39",
+          "topic": "god_loves_me",
+          "sourceId": "ROM.8.35-39"
+        },
+        {
+          "theme": "Community",
+          "reference": "1 Corinthians 12:26–27",
+          "id": "1CO.12.26-27",
+          "topic": "community",
+          "sourceId": "1CO.12.25-27"
+        },
+        {
           "theme": "Protection",
           "reference": "2 Thessalonians 3:3",
           "id": "2TH.3.3",
           "topic": "protection"
-        },
-        {
-          "theme": "Loving your enemies",
-          "reference": "Luke 6:27–28",
-          "id": "LUK.6.27-28",
-          "topic": "loving_your_enemies"
-        },
-        {
-          "theme": "God loves me",
-          "reference": "Romans 8:35–39",
-          "id": "ROM.8.35-39",
-          "topic": "god_loves_me"
-        },
-        {
-          "theme": "Community",
-          "reference": "1 Corinthians 12:25–27",
-          "id": "1CO.12.25-27",
-          "topic": "community"
         },
         {
           "theme": "Courage",
@@ -4162,46 +3688,17 @@
       "group": "Faith and justice",
       "remedies": [
         {
-          "theme": "Standing up for others",
-          "reference": "Proverbs 31:8–9",
-          "id": "PRO.31.8-9",
-          "topic": "standing_up_for_others"
-        },
-        {
           "theme": "Refuge",
-          "reference": "Psalm 46:1–3",
-          "id": "PSA.46.1-3",
-          "topic": "refuge"
-        },
-        {
-          "theme": "Justice",
-          "reference": "Isaiah 1:17",
-          "id": "ISA.1.17",
-          "topic": "justice"
-        },
-        {
-          "theme": "Care for the poor",
-          "reference": "Isaiah 58:6–7",
-          "id": "ISA.58.6-7",
-          "topic": "taking_care_of_poor"
-        },
-        {
-          "theme": "Justice",
-          "reference": "Micah 6:8",
-          "id": "MIC.6.8",
-          "topic": "justice"
+          "reference": "Psalm 46:1",
+          "id": "PSA.46.1",
+          "topic": "refuge",
+          "sourceId": "PSA.46.1-3"
         },
         {
           "theme": "Oppression",
           "reference": "Psalm 9:9",
           "id": "PSA.9.9",
           "topic": "oppression"
-        },
-        {
-          "theme": "Standing up for others",
-          "reference": "Psalm 82:3",
-          "id": "PSA.82.3",
-          "topic": "standing_up_for_others"
         },
         {
           "theme": "Injustice",
@@ -4216,10 +3713,35 @@
           "topic": "justice"
         },
         {
-          "theme": "Social justice",
-          "reference": "Deuteronomy 1:16–17",
-          "id": "DEU.1.16-17",
-          "topic": "social_justice"
+          "theme": "Standing up for others",
+          "reference": "Proverbs 31:8–9",
+          "id": "PRO.31.8-9",
+          "topic": "standing_up_for_others"
+        },
+        {
+          "theme": "Justice",
+          "reference": "Isaiah 1:17",
+          "id": "ISA.1.17",
+          "topic": "justice"
+        },
+        {
+          "theme": "Justice",
+          "reference": "Isaiah 58:6",
+          "id": "ISA.58.6",
+          "topic": "taking_care_of_poor",
+          "sourceId": "ISA.58.6-7"
+        },
+        {
+          "theme": "Justice",
+          "reference": "Micah 6:8",
+          "id": "MIC.6.8",
+          "topic": "justice"
+        },
+        {
+          "theme": "Standing up for others",
+          "reference": "Psalm 82:3",
+          "id": "PSA.82.3",
+          "topic": "standing_up_for_others"
         },
         {
           "theme": "Oppression",
@@ -4229,9 +3751,10 @@
         },
         {
           "theme": "Helping others",
-          "reference": "James 2:14–17",
-          "id": "JAS.2.14-17",
-          "topic": "helping_others"
+          "reference": "James 2:15–16",
+          "id": "JAS.2.15-16",
+          "topic": "helping_others",
+          "sourceId": "JAS.2.14-17"
         }
       ]
     },
@@ -4246,18 +3769,6 @@
           "topic": "oppression"
         },
         {
-          "theme": "Standing up for others",
-          "reference": "Psalm 82:3",
-          "id": "PSA.82.3",
-          "topic": "standing_up_for_others"
-        },
-        {
-          "theme": "Freedom",
-          "reference": "Isaiah 61:1",
-          "id": "ISA.61.1",
-          "topic": "freedom"
-        },
-        {
           "theme": "Oppression",
           "reference": "Psalm 103:6",
           "id": "PSA.103.6",
@@ -4268,12 +3779,6 @@
           "reference": "Isaiah 1:17",
           "id": "ISA.1.17",
           "topic": "justice"
-        },
-        {
-          "theme": "Being oppressed",
-          "reference": "Luke 10:30–37",
-          "id": "LUK.10.30-37",
-          "topic": "being_oppressed"
         }
       ]
     },
@@ -4288,16 +3793,11 @@
           "topic": "social_justice"
         },
         {
-          "theme": "Respecting others",
-          "reference": "Philippians 2:3–4",
-          "id": "PHP.2.3-4",
-          "topic": "respecting_others"
-        },
-        {
           "theme": "Hospitality",
-          "reference": "Luke 14:12–14",
-          "id": "LUK.14.12-14",
-          "topic": "hospitality"
+          "reference": "Luke 14:13–14",
+          "id": "LUK.14.13-14",
+          "topic": "hospitality",
+          "sourceId": "LUK.14.12-14"
         },
         {
           "theme": "Unity",
@@ -4312,6 +3812,12 @@
           "topic": "justice"
         },
         {
+          "theme": "Respecting others",
+          "reference": "Philippians 2:3–4",
+          "id": "PHP.2.3-4",
+          "topic": "respecting_others"
+        },
+        {
           "theme": "Standing up for others",
           "reference": "Proverbs 31:8–9",
           "id": "PRO.31.8-9",
@@ -4324,34 +3830,10 @@
       "group": "Faith and justice",
       "remedies": [
         {
-          "theme": "Standing up for others",
-          "reference": "Psalm 82:3",
-          "id": "PSA.82.3",
-          "topic": "standing_up_for_others"
-        },
-        {
           "theme": "Refuge",
           "reference": "Psalm 62:8",
           "id": "PSA.62.8",
           "topic": "refuge"
-        },
-        {
-          "theme": "Speaking up",
-          "reference": "Proverbs 31:9",
-          "id": "PRO.31.9",
-          "topic": "speaking_up"
-        },
-        {
-          "theme": "Encouraging others",
-          "reference": "Ephesians 4:29",
-          "id": "EPH.4.29",
-          "topic": "encouraging_others"
-        },
-        {
-          "theme": "Confidence",
-          "reference": "Hebrews 13:6",
-          "id": "HEB.13.6",
-          "topic": "confidence"
         },
         {
           "theme": "Friendship",

@@ -53,22 +53,24 @@ function fitTitle() {
 new ResizeObserver(fitTitle).observe(el('vista'))
 document.fonts.ready.then(fitTitle)
 
-// Use the largest size that fits. A long reading scrolls at a comfortable minimum.
+// Fit the actual rendered text, leaving the reference and both credits in place.
+// Keep scrolling available for unusually small viewports and enlarged system text.
 function fitPassage() {
   if (!el('reader').classList.contains('revealed')) return
   const passage = el('passage')
   passage.classList.remove('fits')
-  let lo = Math.round(Math.min(40, Math.max(27, innerWidth * .032)))
+  const fits = () => passage.scrollHeight <= passage.clientHeight && passage.scrollWidth <= passage.clientWidth
+  let lo = 16
   let hi = Math.ceil(Math.min(innerWidth * .108, innerHeight * .145, 160))
   while (lo < hi) {
     const size = Math.ceil((lo + hi) / 2)
     passage.style.fontSize = size + 'px'
-    if (passage.scrollHeight <= passage.clientHeight + 1 && passage.scrollWidth <= passage.clientWidth + 1) lo = size
+    if (fits()) lo = size
     else hi = size - 1
   }
   passage.style.fontSize = lo + 'px'
   // Even a fraction of a scrollable pixel lets a focused word shift on tap.
-  passage.classList.toggle('fits', passage.scrollHeight <= passage.clientHeight + 1)
+  passage.classList.toggle('fits', fits())
 }
 new ResizeObserver(fitPassage).observe(document.querySelector('.verse-stage'))
 document.fonts.ready.then(fitPassage)
