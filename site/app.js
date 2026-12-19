@@ -13,6 +13,7 @@ let tipSeen = false
 const tipKey = 'strongholds.readingTipSeen'
 try { tipSeen = localStorage.getItem(tipKey) === '1' } catch {}
 function dismissTip() {
+  el('destroy-tip').hidden = true
   if (tipSeen) return
   tipSeen = el('speak-tip').hidden = true
   try { localStorage.setItem(tipKey,'1') } catch {}
@@ -75,6 +76,7 @@ document.fonts.ready.then(fitPassage)
 function closeReader() {
   request?.abort()
   narration.clear()
+  el('destroy-tip').hidden=true
   el('speak-tip').hidden=true
   el('reader').classList.remove('revealed')
   request = null
@@ -112,6 +114,7 @@ async function readScroll(button, id, reference) {
     if (!text?.trim() || !credit?.trim()) throw new Error()
     el('credit').textContent = credit
     readingCue.display(text)
+    el('destroy-tip').hidden = false
     el('speak-tip').hidden = tipSeen
     el('reader').classList.add('revealed')
     fitPassage()
@@ -125,11 +128,10 @@ async function readScroll(button, id, reference) {
     return
   }
   el('replay').hidden = !window.battlefield
-  window.battlefield?.strike()
 }
 el('return').onclick = returnToScrolls
 el('retry').onclick = () => selected?.click()
-el('replay').onclick = () => window.battlefield?.strike(true)
+el('replay').onclick = () => window.battlefield?.strike()
 
 function show(i, p=0) {
   if (!trials.length) return

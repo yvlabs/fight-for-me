@@ -277,13 +277,13 @@ window.battlefield = (() => {
   return {
     redraw(){render(performance.now())},
     reset(){tower.reset();start=null;hit.textContent='';replay.disabled=false;this.redraw()},
-    strike(repeat=false){
+    strike(){
       if(!tower.standing && !tower.reading)tower.reset()
       hit.textContent=''
       replay.disabled=true
       aim={x:cx+Math.round((tower.target.x-59)*1.08),y:Math.max(18,tower.target.y)}
       if(paused){impact();this.redraw();return}
-      start=performance.now()+(repeat?0:520)
+      start=performance.now()
     }
   }
 })()
