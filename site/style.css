@@ -40,7 +40,7 @@ header{display:flex;position:relative;justify-content:space-between;align-items:
 #add{margin-left:auto}
 .overview #find{margin-left:auto}
 .overview #add{margin-left:3px}
-#find svg,#choose svg,#return svg{width:19px;height:19px}
+#find svg,#choose svg{width:19px;height:19px}
 #choose{position:relative;isolation:isolate;min-height:44px}
 #about{display:inline-block;padding:8px 12px 24px;color:#bdbdd2;font-size:14px}
 .trial{
@@ -242,14 +242,15 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   content:"";position:absolute;z-index:-1;inset:-45px -40px -36px -55px;pointer-events:none;
   background:radial-gradient(ellipse,#09081335 15%,#05071318 40%,transparent 72%)
 }
-.reader-tools button{min-height:41px;gap:6px}
-#choose,#return,#settings{
+#return{width:48px;height:48px;touch-action:manipulation}
+#return svg{width:31px;height:31px;shape-rendering:geometricPrecision}
+.amen #return{color:#392e22}
+.amen #return svg{filter:none}
+#choose,#return{
   background:none;border:none;color:#fff6dc;text-shadow:0 1px 3px #000,0 0 8px #000,0 0 16px #000
 }
 #choose svg,.left-tools svg{filter:drop-shadow(0 1px 2px #000)}
 #choose,#return{font-size:17px;font-weight:600;gap:3px;padding:0}
-#settings{font-size:13px;font-weight:600;padding-left:4px}
-#settings svg{width:16px;height:16px}
 #version{
   padding:0 12px;background:var(--tool-bg,#080806e8);border:1px solid var(--tool-line,#ffda8866);
   border-radius:var(--radius);color:var(--accent);font-size:15px;font-weight:550
@@ -373,7 +374,7 @@ main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
 #audio-info:hover{text-decoration:underline}
 #credit{text-wrap:balance;overflow-wrap:anywhere}
 
-/* The settings samples and reader use the same button palette. */
+/* Keep previously saved palettes available. */
 [data-style]{
   --accent:#ffe2a3;--radius:999px;--fill:linear-gradient(#ffe7a8,#f3c467);
   --edge:#ffe7ae;--label:#281906;--glow:0 3px 22px #ffbd4529;
@@ -396,27 +397,15 @@ main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
   --glow:inset 0 1px 1px #fff5,0 0 18px #9bcaff29;--side:#b1bdcd;--side-bg:#a0bbee14;
   --side-line:#bbd4ed2b;--accent:#d3e9ff;--tool-bg:#132236df;--tool-line:#adcde97a
 }
-#amen,.amen-sample{
+#amen{
   background:var(--fill);color:var(--label);border:1px solid var(--edge);
   border-radius:var(--radius);box-shadow:var(--glow);font-weight:680;letter-spacing:.02em
 }
 #amen:disabled{opacity:0;visibility:hidden;pointer-events:none}
-#verse-nav > button,.paddle{
+#verse-nav > button{
   background:var(--side-bg);border:1px solid var(--side-line);color:var(--side);border-radius:var(--radius)
 }
 #verse-nav > button:active,#amen:active{filter:brightness(.87)}
-#styles{width:min(430px,94vw)}
-#style-options{padding:12px;display:grid;gap:5px}
-#style-options button{
-  min-height:61px;justify-content:space-between;padding:9px 14px;
-  border:1px solid transparent;border-radius:12px;color:#e4ded3;background:#111
-}
-#style-options button[aria-pressed=true]{color:var(--gold);background:#211c12;border-color:#ad8b50}
-.style-sample{display:flex;align-items:center;gap:6px;font-size:14px}
-.amen-sample,.paddle{display:grid;place-items:center}
-.amen-sample{width:clamp(75px,23vw,98px);height:36px}
-.paddle{width:28px;height:28px}
-.paddle svg{width:16px;height:16px}
 /* Keep comparisons over the sky. Neither the strip nor a backdrop should
    cover or dim the passage while different versions load. */
 #versions{
@@ -512,10 +501,8 @@ body:has(#versions[open]) .reader-tools{opacity:0}
   #verse-nav > button svg{width:16px;height:20px}
   #reference{font-size:clamp(16px,4.5vw,20px)}
   .reader-tools{gap:2px}
-  .reader-tools button{min-height:39px}
   #version{padding:0 9px;font-size:14px;gap:4px}
   #choose,#return{font-size:15px}
-  #settings{font-size:12px}
   main:has(.reading) .trial-heading{top:52%}
 }
 @media(max-width:420px){
@@ -525,7 +512,6 @@ body:has(#versions[open]) .reader-tools{opacity:0}
 }
 @media(max-height:740px){
   .reader-tools{top:max(6px,env(safe-area-inset-top));gap:2px}
-  .reader-tools button{min-height:36px}
 }
 @media(max-height:680px) and (min-width:681px){
   .scene{min-height:258px}
@@ -562,7 +548,6 @@ body:has(#versions[open]) .reader-tools{opacity:0}
   main:has(.reading) #vista{inset:0 auto auto 0;width:36vw;height:83dvh}
   main:has(.reading) .trial-heading{top:47%}
   .reader-tools{top:4px;gap:2px}
-  .reader-tools button{min-height:33px}
   .left-tools{left:max(12px,env(safe-area-inset-left))}
   #version,#choose,#return{font-size:14px}
   #reader{padding:74px max(10px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) 37vw;gap:3px}
