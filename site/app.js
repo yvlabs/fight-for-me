@@ -191,7 +191,24 @@ function returnToScrolls() {
   el('scrolls').children[verseIndex%size]?.focus({preventScroll:true})
 }
 
-// Keep the full reference both in the center and in each accessible name.
+// Keep only passage identifiers, independent of the selected translation.
+const favorites = new Set()
+const favoritesKey = 'strongholds.favorites'
+try {
+  const saved = JSON.parse(localStorage.getItem(favoritesKey))
+  if (Array.isArray(saved)) saved.forEach(id=>favorites.add(id))
+} catch {}
+el('play-reference').onclick = () => el('listen').click()
+el('favorite').onclick = () => {
+  const id = el('favorite').dataset.passage
+  if (favorites.has(id)) favorites.delete(id)
+  else favorites.add(id)
+  el('favorite').setAttribute('aria-pressed', String(favorites.has(id)))
+  for (const scroll of el('scrolls').children)
+    if (scroll.dataset.passage===id) scroll.classList.toggle('starred',favorites.has(id))
+  try { localStorage.setItem(favoritesKey,JSON.stringify([...favorites])) } catch {}
+}
+
 const shortBooks = {
   GEN:'Gen', EXO:'Ex', LEV:'Lev', NUM:'Num', DEU:'Deut', JOS:'Josh', JDG:'Judg', RUT:'Ruth',
   '1SA':'1 Sam', '2SA':'2 Sam', '1KI':'1 Kgs', '2KI':'2 Kgs', '1CH':'1 Chr', '2CH':'2 Chr',
@@ -207,6 +224,8 @@ function setReferences(remedies) {
   const count=remedies.length
   const {id,reference}=remedies[verseIndex]
   el('verse-name').textContent=reference
+  el('favorite').dataset.passage=id
+  el('favorite').setAttribute('aria-pressed',String(favorites.has(id)))
   el('version').querySelector('span').textContent=edition.abbr
   el('version').setAttribute('aria-label','Bible version, '+edition.abbr)
   el('context').href='https://www.bible.com/bible/'+edition.id+'/'+id+'.'+encodeURIComponent(edition.abbr)
@@ -323,9 +342,11 @@ function show(i, p=0, origin=null) {
   el('title').textContent = name
   el('title').dataset.size = name.length>13?'widest':name.length>9?'long':name.length>6?'medium':'short'
   fitTitle()
-  el('scrolls').replaceChildren(...remedies.slice(page*size,page*size+size).map(({reference,theme},offset)=>{
+  el('scrolls').replaceChildren(...remedies.slice(page*size,page*size+size).map(({id,reference,theme},offset)=>{
     const button = document.createElement('button')
     button.className='scroll'
+    button.dataset.passage=id
+    button.classList.toggle('starred',favorites.has(id))
     button.onclick=()=>readScroll(page*size+offset,{initial:true})
     const ref = document.createElement('span')
     ref.className='verse '+(reference.length>19?'long':reference.length>15?'medium':'')
