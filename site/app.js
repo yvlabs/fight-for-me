@@ -273,7 +273,6 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
   if (loaded) {
     el('credit').textContent=result.credit || ''
     readingCue.display(result.text)
-    if (!el('amen').disabled) readingCue.prime()
     narration.prepare(metadata,signal)
   } else {
     narration.clear()
