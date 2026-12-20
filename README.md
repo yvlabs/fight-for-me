@@ -38,7 +38,17 @@ The December 18, 2026 order is an editorial estimate of interest. Sources measur
 
 ## Deployment
 
-The project repository remains private. Publish only the browser files in `site/` to the `fight-for-me/` folder of [the Pages host](https://github.com/yvlabs/yvlabs.github.io) on main. Omit the unused Jersey font and its license. The host workflow injects the dedicated browser identifier from `YVP_DEMO_APP_KEY` into the deployment artifact. This value is visible to browsers. The dormant workflow here skips pushes to the private source repository.
+Edit `site/` here and push or merge to `main`. Keep the repository private.
+The [Pages workflow](https://github.com/yvlabs/yvlabs.github.io/actions/workflows/pages.yml)
+checks this branch on a five-minute schedule. GitHub may delay the check.
+No second push or running desktop is required. The host publishes only approved
+browser files, skipping unchanged builds. Add new public paths to the host's
+`.github/stage-game.py` before relying on them. Keep the browser key placeholder
+in source. The host injects `YVP_DEMO_APP_KEY` during deployment.
+
+Check the [live build fingerprint](https://yvlabs.github.io/fight-for-me/build.txt)
+and verify the changed files on the [demo](https://yvlabs.github.io/fight-for-me/).
+For rollback, revert the game change on `main`.
 
 ## Credits
 
