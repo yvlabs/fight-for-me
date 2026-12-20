@@ -2,27 +2,10 @@
 ;(() => {
   const styleKey='strongholds.buttonStyle'
   const styles=['Sunlight','Outline','Ivory','Ember','Glass']
-  const choices=el('style-options')
-  function apply(name) {
-    reader.dataset.style=name
-    for (const option of choices.children)
-      option.setAttribute('aria-pressed',String(option.dataset.style===name))
-  }
-  for (const name of styles) {
-    const option=el('style-option').content.firstElementChild.cloneNode(true)
-    option.dataset.style=name
-    option.querySelector('.style-name').textContent=name
-    option.onclick=()=>{
-      apply(name)
-      try { localStorage.setItem(styleKey,name) } catch {}
-      el('styles').close()
-    }
-    choices.append(option)
-  }
+  // Preserve styles selected before the style picker was retired.
   let saved
   try { saved=localStorage.getItem(styleKey) } catch {}
-  apply(styles.includes(saved) ? saved : 'Ivory')
-  el('settings').onclick=()=>el('styles').showModal()
+  reader.dataset.style=styles.includes(saved) ? saved : 'Ivory'
 
   const picker=el('versions')
   const strip=el('version-strip')
