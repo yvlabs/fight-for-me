@@ -1,7 +1,7 @@
 // Only manual taps select individual words. Narration colors the entire passage.
 const readingCue = (() => {
   const passage = document.getElementById('passage')
-  let words = [], active, nextWord = 0, previewed = 0
+  let words = [], active, nextWord = 0
 
   function unhighlight() {
     active?.classList.remove('spoken')
@@ -12,7 +12,7 @@ const readingCue = (() => {
     passage.classList.remove('narrating')
     unhighlight()
     for (let i = 0; i < nextWord; i++) words[i].classList.remove('tapped')
-    nextWord = previewed = 0
+    nextWord = 0
   }
 
   function display(text) {
@@ -45,23 +45,13 @@ const readingCue = (() => {
     const word = words[nextWord++]
     highlight(word)
     word.classList.add('tapped')
-    window.fortress?.readWord(nextWord-previewed, words.length-previewed)
-  }
-
-  // Show where to start without counting the cue as a hit.
-  function prime() {
-    if (!words.length || nextWord) return
-    highlight(words[0])
-    if (words.length>1) {
-      words[0].classList.add('tapped')
-      nextWord = previewed = 1
-    }
+    window.fortress?.readWord(nextWord, words.length)
   }
 
   function narrate() {
     passage.classList.add('narrating')
   }
-  return {display, clear, prime, tap, narrate, unhighlight}
+  return {display, clear, tap, narrate, unhighlight}
 })()
 
 const narration = (() => {
