@@ -155,7 +155,9 @@ function fitPassage() {
   // Even a fraction of a scrollable pixel lets a focused word shift on tap.
   passage.classList.toggle('fits', fits())
 }
-new ResizeObserver(fitPassage).observe(document.querySelector('.verse-stage'))
+const passageLayout=new ResizeObserver(fitPassage)
+passageLayout.observe(document.querySelector('.verse-stage'))
+passageLayout.observe(document.querySelector('.passage-tools'))
 document.fonts.ready.then(fitPassage)
 
 function stopPassage(switching=false) {
@@ -191,22 +193,116 @@ function returnToScrolls() {
   el('scrolls').children[verseIndex%size]?.focus({preventScroll:true})
 }
 
-// Keep only passage identifiers, independent of the selected translation.
-const favorites = new Set()
-const favoritesKey = 'strongholds.favorites'
-try {
-  const saved = JSON.parse(localStorage.getItem(favoritesKey))
-  if (Array.isArray(saved)) saved.forEach(id=>favorites.add(id))
-} catch {}
-el('play-reference').onclick = () => el('listen').click()
-el('favorite').onclick = () => {
-  const id = el('favorite').dataset.passage
-  if (favorites.has(id)) favorites.delete(id)
-  else favorites.add(id)
-  el('favorite').setAttribute('aria-pressed', String(favorites.has(id)))
+// Store identifiers only. Never persist Scripture, audio or reading progress.
+const bookmarkKey='strongholds.bookmarks.v1'
+let bookmarks=[], statusTimer
+const isSaved=(trial,id=null)=>bookmarks.some(item=>item.trial===trial && item.id===id)
+function saveStatus(message) {
+  const status=el('save-status')
+  clearTimeout(statusTimer)
+  status.textContent=message
+  status.hidden=false
+  statusTimer=setTimeout(()=>{status.hidden=true},1800)
+}
+function refreshStars() {
+  el('open-saves').hidden=!bookmarks.length
+  const trial=trials[current]?.name
+  el('trial-star').setAttribute('aria-pressed',String(isSaved(trial)))
+  el('favorite').setAttribute('aria-pressed',String(isSaved(trial,el('favorite').dataset.passage)))
   for (const scroll of el('scrolls').children)
-    if (scroll.dataset.passage===id) scroll.classList.toggle('starred',favorites.has(id))
-  try { localStorage.setItem(favoritesKey,JSON.stringify([...favorites])) } catch {}
+    scroll.classList.toggle('starred',isSaved(trial,scroll.dataset.passage))
+}
+function writeBookmarks(next) {
+  try {
+    localStorage.setItem(bookmarkKey,JSON.stringify(next))
+  } catch {
+    saveStatus('Couldn’t save changes. Check browser storage.')
+    return false
+  }
+  bookmarks=next
+  refreshStars()
+  return true
+}
+function loadBookmarks() {
+  try {
+    const stored=JSON.parse(localStorage.getItem(bookmarkKey))
+    if (Array.isArray(stored)) {
+      bookmarks=stored.filter(item=>typeof item?.trial==='string' &&
+        (item.id===null || (typeof item.id==='string' && Number.isInteger(item.version?.id) &&
+         typeof item.version.abbr==='string')))
+    } else {
+      // Old stars appeared on every matching scroll, regardless of trial.
+      const legacy=JSON.parse(localStorage.getItem('strongholds.favorites'))
+      if (Array.isArray(legacy)) {
+        const ids=new Set(legacy)
+        const migrated=trials.flatMap(({name,remedies})=>remedies.filter(r=>ids.has(r.id))
+          .map(({id})=>({trial:name,id,version:{id:111,abbr:'NIV'}})))
+        if (writeBookmarks(migrated)) localStorage.removeItem('strongholds.favorites')
+      }
+    }
+  } catch { /* Reading still works when browser storage is blocked. */ }
+  refreshStars()
+}
+function toggleBookmark(id=null) {
+  const trial=trials[current].name
+  const remove=isSaved(trial,id)
+  const item={trial,id}
+  if (id) item.version={id:edition.id,abbr:edition.abbr}
+  const next=remove ? bookmarks.filter(b=>b.trial!==trial || b.id!==id) : [item,...bookmarks]
+  if (writeBookmarks(next)) saveStatus(remove ? 'Removed from Saved' : id ? 'Trial and passage saved' : 'Trial saved')
+}
+el('trial-star').onclick=()=>toggleBookmark()
+el('favorite').onclick=()=>{
+  if (!reader.hasAttribute('aria-busy')) toggleBookmark(el('favorite').dataset.passage)
+}
+el('play-reference').onclick=()=>el('listen').click()
+
+function renderBookmarks() {
+  const list=el('bookmark-list')
+  list.replaceChildren(...bookmarks.map((item,index)=>{
+    const i=trials.findIndex(t=>t.name===item.trial)
+    const j=trials[i]?.remedies.findIndex(r=>r.id===item.id) ?? -1
+    const passage=trials[i]?.remedies[j]
+    const row=document.createElement('li')
+    const open=document.createElement('button')
+    const detail=document.createElement('span')
+    open.textContent=item.trial
+    open.disabled=i<0 || (item.id!==null && !passage)
+    detail.textContent=open.disabled ? 'No longer available' : passage ?
+      passage.reference+' · '+item.version.abbr : 'All scrolls'
+    open.append(detail)
+    open.onclick=()=>{
+      el('bookmarks').close()
+      lastTrial=el('open-saves')
+      show(i,passage ? Math.floor(j/size) : 0)
+      if (passage) {
+        edition=item.version
+        readScroll(j,{initial:true})
+      }
+    }
+    const remove=document.createElement('button')
+    remove.textContent='Remove'
+    remove.setAttribute('aria-label','Remove '+item.trial+' '+detail.textContent)
+    remove.onclick=()=>{
+      if (!writeBookmarks(bookmarks.filter(b=>b!==item))) {
+        el('bookmarks').close()
+        return
+      }
+      if (!bookmarks.length) {
+        el('bookmarks').close()
+        el('find').focus()
+      } else {
+        renderBookmarks()
+        list.children[Math.min(index,bookmarks.length-1)].firstChild.focus()
+      }
+    }
+    row.append(open,remove)
+    return row
+  }))
+}
+el('open-saves').onclick=()=>{
+  renderBookmarks()
+  el('bookmarks').showModal()
 }
 
 const shortBooks = {
@@ -225,7 +321,7 @@ function setReferences(remedies) {
   const {id,reference}=remedies[verseIndex]
   el('verse-name').textContent=reference
   el('favorite').dataset.passage=id
-  el('favorite').setAttribute('aria-pressed',String(favorites.has(id)))
+  refreshStars()
   el('version').querySelector('span').textContent=edition.abbr
   el('version').setAttribute('aria-label','Bible version, '+edition.abbr)
   el('context').href='https://www.bible.com/bible/'+edition.id+'/'+id+'.'+encodeURIComponent(edition.abbr)
@@ -346,7 +442,6 @@ function show(i, p=0, origin=null) {
     const button = document.createElement('button')
     button.className='scroll'
     button.dataset.passage=id
-    button.classList.toggle('starred',favorites.has(id))
     button.onclick=()=>readScroll(page*size+offset,{initial:true})
     const ref = document.createElement('span')
     ref.className='verse '+(reference.length>19?'long':reference.length>15?'medium':'')
@@ -357,6 +452,7 @@ function show(i, p=0, origin=null) {
     button.append(ref,topic)
     return button
   }))
+  refreshStars()
   el('position').textContent = (page*size+1)+'–'+Math.min(page*size+size,remedies.length)+' of '+remedies.length
   el('pages').hidden = count<2
   if (origin) liftTrial(origin)
@@ -524,6 +620,12 @@ function updateScrolls(next,name) {
   const old = trials[current]?.name
   const wasOverview = inOverview()
   trials = next
+  // Removing a custom scroll should also remove any corresponding save.
+  if (!name) {
+    const kept=bookmarks.filter(b=>trials.some(t=>t.name===b.trial &&
+      (!b.id || t.remedies.some(r=>r.id===b.id))))
+    if (kept.length!==bookmarks.length) writeBookmarks(kept)
+  }
   if (name && filter.value && !name.toLowerCase().includes(filter.value.trim().toLowerCase())) filter.value=''
   library()
   if (!name && wasOverview) return
@@ -545,6 +647,7 @@ Promise.all([
     trials=personal.init(data.trials,books,updateScrolls)
     el('add').disabled=false
   } else el('add').hidden=true
+  loadBookmarks()
   library()
   el('hope-retry').onclick = () => loadHope(data.overviewVerse)
   loadHope(data.overviewVerse)
