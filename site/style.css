@@ -287,8 +287,12 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
   grid-template-columns:1fr 1.28fr 1fr;gap:clamp(5px,1vw,24px)
 }
 #reference{justify-self:center;position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:0;font-size:clamp(17px,min(2.8vw,2.7dvh),26px);text-wrap:balance;line-height:1.14}
-#listen{min-width:0;background:none;border:0;padding:0;color:inherit}
-#listen svg{width: .84em;height: .84em;font-size:18px}
+#listen{
+  order:-1;flex:none;width:24px;height:24px;min-width:0;min-height:0;
+  background:none;border:1.5px solid currentColor;border-radius:50%;padding:0;color:inherit
+}
+#listen svg{width:13px;height:13px}
+#listen use[href="#play"]{transform:translateX(1px)}
 #listen::after{content:"";position:absolute;inset:0}
 #listen:focus-visible::after{outline:2px solid currentColor;border-radius:6px}
 #listen-state{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
