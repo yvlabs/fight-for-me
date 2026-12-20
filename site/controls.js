@@ -21,7 +21,7 @@
   }
   let saved
   try { saved=localStorage.getItem(styleKey) } catch {}
-  apply(styles.includes(saved) ? saved : styles[0])
+  apply(styles.includes(saved) ? saved : 'Ivory')
   el('settings').onclick=()=>el('styles').showModal()
 
   const picker=el('versions')
