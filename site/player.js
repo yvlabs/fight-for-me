@@ -46,6 +46,8 @@ const readingCue = (() => {
     highlight(word)
     word.classList.add('tapped')
     window.fortress?.readWord(nextWord, words.length)
+    // Only buzz for a tap that advanced the reading. Haptics are optional.
+    try { navigator.vibrate?.(15) } catch { /* Device policy may block vibration. */ }
     return nextWord === words.length
   }
 
