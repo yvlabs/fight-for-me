@@ -34,7 +34,7 @@ button:where(:not(.scroll,.step,.trial-name)):active:not(:disabled){background:#
 main{min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .scene{position:relative;isolation:isolate;min-height:clamp(270px,42svh,42vw);background:var(--deep)}
 #storm{pointer-events:none;image-rendering:pixelated}
-header{display:flex;position:relative;justify-content:space-between;align-items:center;gap:6px;padding:clamp(17px,2.85svh,36px) clamp(20px,3.4vw,72px) 0}
+header{display:flex;position:relative;justify-content:space-between;align-items:center;gap:6px;padding:max(clamp(17px,2.85svh,36px),env(safe-area-inset-top)) clamp(20px,3.4vw,72px) 0}
 .brand{font:650 clamp(26px,2.6vw,38px)/1.08 Cormorant,Georgia,serif;letter-spacing:-.015em}
 #find,#add{min-height:44px;gap:7px;padding:0 15px}
 #trial-star{margin-left:auto}
@@ -73,8 +73,12 @@ header{display:flex;position:relative;justify-content:space-between;align-items:
 .desk h2{font-weight:600;line-height:1.25;color:var(--gold);text-align:center}
 #scrolls{width:min(88vw,1150px,136svh);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,1.1svh,16px) clamp(14px,2.6vw,43px)}
 @media(min-width:681px) and (min-height:501px) and (aspect-ratio > 1/1){
-  #scrolls:has(:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:min(58vw,750px,90svh)}
+  /* Count cards only. Every card also contains two label spans. */
+  #scrolls:has(> .scroll:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:min(58vw,750px,90svh)}
   #scrolls .scroll:nth-child(3n+1):last-child{grid-column:2}
+  #scrolls:has(> .scroll:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  #scrolls:has(> .scroll:nth-child(5):last-child) .scroll{grid-column:span 2}
+  #scrolls:has(> .scroll:nth-child(5):last-child) .scroll:nth-child(4){grid-column:2/span 2}
 }
 .scroll{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -145,6 +149,7 @@ main.overview{min-height:100svh;overflow:visible}
 .overview .scene{flex:1 0 auto}
 .overview .topbar{
   display:flow-root;position:sticky;top:0;z-index:3;background:var(--deep);
+  padding-top:env(safe-area-inset-top);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
   box-shadow:0 8px 22px var(--deep)
 }
 .overview header{padding-block:clamp(12px,3.5vw,24px)}
@@ -196,10 +201,14 @@ main.overview{min-height:100svh;overflow:visible}
 #hope-link:hover{text-decoration:underline}
 #hope-credit{color:#929292;font:clamp(10px,1.6vw,12px)/1.32 system-ui;text-wrap:balance}
 #hope-retry{padding-inline:15px}
+@media(max-width:340px){#hope{height:184px}}
 @media(max-height:540px) and (orientation:landscape){
-  #options .trial-name[data-length]{min-height:55px;font-size:min(6vw,30px)}
-  .overview .desk{padding-block:25px 6px}
-  #hope{max-height:43svh}
+  /* In a short window a pinned verse and open search can cover every result. */
+  .overview header{padding-block:8px}
+  #options{padding-top:8px}
+  #options .trial-name[data-length]{min-height:55px;font-size:min(6vw,30px);scroll-margin-block-end:8px}
+  .overview .desk{position:relative;padding-block:25px max(8px,env(safe-area-inset-bottom))}
+  #hope{height:auto;max-height:none;min-height:104px}
   #hope-text{font-size:15px}
   #hope-link{font-size:13px;margin:5px 0}
   #hope-credit{font-size:10px}
@@ -530,12 +539,12 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
   .scroll .topic.long{font-size:max(8.5px,5cqw)}
 }
 @media(max-width:680px){
-  header{padding:12px 13px 0}
+  header{padding:max(12px,env(safe-area-inset-top)) 13px 0}
   .brand{font-size:clamp(19px,5.65vw,29px)}
   #find,#add{padding:0 11px;font-size:15px;gap:5px;min-height:40px}
   .overview #add{padding:0 9px}
   .overview #add span{display:none}
-  main:not(:has(.reading)) #vista{top:51px;height:calc(100% - 73px)}
+  main:not(:has(.reading)) #vista{--start:max(51px,env(safe-area-inset-top) + 40px);top:var(--start);height:calc(100% - var(--start) - 22px)}
   .divider div{width:48px;height:34px}
   .divider svg{width:32px}
   .notes{padding:0 15px 19px}
@@ -559,7 +568,10 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
 }
 @media(max-height:680px) and (min-width:681px){
   .scene{min-height:258px}
-  #scrolls{width:min(90vw,840px)}
+  #scrolls{width:min(90vw,840px,130svh)}
+}
+@media(min-width:681px) and (max-height:900px){
+  main:not(:has(.reading)) .trial-heading{top:50%}
 }
 @media(max-height:620px){
   main:has(.reading) #vista{height:35dvh}
@@ -568,9 +580,11 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
   .actions button{min-height:36px;font-size:15px}
   #reader footer{font-size:10px;max-height:17dvh;overflow:auto}
 }
-@media(max-height:740px) and (orientation:portrait){
+@media(max-height:740px) and (orientation:portrait),(min-height:501px) and (max-height:680px) and (max-width:680px){
   main:not(.overview):not(:has(.reading)) .scene{min-height:min(41svh,270px)}
   #scrolls{width:min(93vw,57svh)}
+}
+@media(max-height:740px) and (orientation:portrait){
   #verse-nav,.passage-tools{margin-top:4px}
   #reader footer{line-height:1.16}
   #passage{line-height:1.12;padding-inline:1vw}
@@ -581,6 +595,10 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
   main:has(.reading) #vista{height:clamp(35svh,75svh - 280px,39svh)}
   #reader{padding-top:clamp(31svh,61svh - 210px,34svh)}
 }
+@media(max-height:500px){
+  .audio-source{height:22px}
+  #audio-info{min-height:22px;font-size:11px}
+}
 @media(max-height:500px) and (orientation:landscape){
   main:not(.overview):not(:has(.reading)){flex-direction:row;align-items:center}
   main:not(.overview):not(:has(.reading)) .scene{width:40vw;height:100dvh;min-height:0}
@@ -588,15 +606,16 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
   main:not(.overview) header{padding:10px 0 0 max(12px,env(safe-area-inset-left))}
   #choose{min-height:36px;font-size:15px}
   main:not(.overview):not(:has(.reading)) #vista{top:54px;height:calc(100% - 54px)}
-  .trial{top:54px;inset-inline:1px}
+  .trial{top:54px;inset-inline:max(1px,env(safe-area-inset-left)) 1px}
   .step{--size:32px}
-  .desk:not(.reading){padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 0}
+  main:not(.overview) .desk:not(.reading){padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 0}
   #scrolls{width:min(100%,117dvh);gap:5px 3vw}
   .scroll{aspect-ratio:2.65}
   #pages{margin-top:8px}
   main:has(.reading) #vista{inset:0 auto auto 0;width:36vw;height:83dvh}
   main:has(.reading) .trial-heading{top:47%}
   .reader-tools{top:4px;gap:2px}
+  .passage-tools{font-size:clamp(17px,2.8vw,22px)}
   #favorite{right:65vw}
   #verse-nav,.passage-tools{margin-top:0}
   .left-tools{left:max(12px,env(safe-area-inset-left))}
@@ -604,7 +623,15 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
   #reader{padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) 37vw;gap:3px}
   .actions button{width:130px;font-size:14px;min-height:32px}
   #passage{padding-inline:0;line-height:1.12}
-  .audio-source{height:22px}
-  #audio-info{min-height:22px;font-size:11px}
   #reader footer{font-size:10px;max-height:22dvh;line-height:1.14}
+}
+/* Leave the full right column for the passage when browser bars take most of the height. */
+@media(max-height:300px) and (orientation:landscape){
+  main:has(.reading) #vista{height:62dvh}
+  main:has(.reading) .trial-heading{top:56%}
+  #reader{grid-template-rows:minmax(0,1fr) auto;padding-top:max(4px,env(safe-area-inset-top))}
+  #reader footer{
+    position:absolute;left:0;bottom:0;width:36vw;max-height:38dvh;
+    padding:0 4px max(3px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))
+  }
 }

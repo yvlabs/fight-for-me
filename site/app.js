@@ -45,7 +45,8 @@ function liftTrial(origin) {
   frames.push({transform:'none',color:getComputedStyle(title).color})
   motion(title,frames,490)
   enter(el('storm'),{opacity:0,scale:'1.045'},450)
-  const rise = origin.divider - divider.getBoundingClientRect().top
+  // On short screens the overview divider follows the entire list.
+  const rise = Math.min(innerHeight,origin.divider) - divider.getBoundingClientRect().top
   if (divider.offsetHeight) enter(desk,{translate:'0 '+rise+'px'},500,25)
 }
 function moveScene(previous) {
