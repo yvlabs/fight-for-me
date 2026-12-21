@@ -164,8 +164,16 @@ window.battlefield = (() => {
     }
   }
   function resize(){
-    if(!canvas.clientHeight){w=0;return}
-    w=2*Math.round(height*canvas.clientWidth/canvas.clientHeight/2)
+    const h=canvas.clientHeight
+    const width=h ? 2*Math.round(height*canvas.clientWidth/h/2) : 0
+    if(width===w)return
+    w=width
+    if(!w){
+      cancelAnimationFrame(animation)
+      animation=0
+      return
+    }
+    if(!paused && !animation)animation=requestAnimationFrame(frame)
     cx=w/2
     canvas.width=backdrop.width=w
     canvas.height=backdrop.height=height
@@ -226,7 +234,7 @@ window.battlefield = (() => {
     paused=value
     tower.pause(value)
     cancelAnimationFrame(animation)
-    if(!value)animation=requestAnimationFrame(frame)
+    animation=!value && w ? requestAnimationFrame(frame) : 0
     render(performance.now())
   }
   reduced.onchange=()=>toggle(reduced.matches)
