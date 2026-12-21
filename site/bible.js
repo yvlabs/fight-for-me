@@ -5,7 +5,48 @@ const bible = (() => {
   const recording = '86mZOMg-T43U6eRCwESNVQ'
   let retryAfter = 0
 
-  async function request(path,signal) {
+  // A small, per-tab working set for repeat reads and comparisons. Never
+  // persist API data or keep it past the origin's remaining freshness.
+  const recent=new Map()
+  const pending=new Map()
+  function evict(path) {
+    clearTimeout(recent.get(path)?.timer)
+    recent.delete(path)
+  }
+  function remember(path,headers,data,started) {
+    const policy=headers.get('Cache-Control') || ''
+    const max=policy.match(/(?:^|,)\s*max-age\s*=\s*"?(\d+)"?\s*(?:,|$)/i)
+    if (!max || /no-cache|no-store/i.test(policy) || headers.get('Vary')==='*') return
+    const age=Number(headers.get('Age') || 0)*1000
+    const date=Date.parse(headers.get('Date'))
+    const elapsed=Number.isFinite(date) ? Math.max(0,started-date) : 0
+    const until=started+Number(max[1])*1000-Math.max(age,elapsed)
+    const ttl=until-Date.now()
+    if (!Number.isFinite(ttl) || ttl<=0) return
+    if (recent.has(path)) evict(path)
+    if (recent.size>=24) evict(recent.keys().next().value)
+    const timer=setTimeout(()=>recent.delete(path),Math.min(ttl,2147483647))
+    recent.set(path,{data,until,timer})
+  }
+  function request(path,signal) {
+    if (signal?.aborted) return Promise.reject(signal.reason)
+    const now=Date.now()
+    if (recent.get(path)?.until<=now) evict(path)
+    const hit=recent.get(path)
+    if (hit) {
+      recent.delete(path)
+      recent.set(path,hit)
+      return Promise.resolve(hit.data)
+    }
+    // Only share independent metadata requests. Navigation still cancels
+    // its own passage and timing requests without disturbing other readers.
+    if (signal) return download(path,signal,now)
+    if (!pending.has(path)) {
+      pending.set(path,download(path,undefined,now).finally(()=>pending.delete(path)))
+    }
+    return pending.get(path)
+  }
+  async function download(path,signal,started) {
     if(Date.now() < retryAfter) throw new Error('Please try again later')
     const res = await fetch('https://api.youversion.com/v1/' + path, {
       signal, credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
@@ -17,7 +58,10 @@ const bible = (() => {
         ? Date.parse(delay) : Date.now() + (Number(delay) || 60)*1000
     }
     if(!res.ok) throw new Error('Content unavailable')
-    return res.status===204 ? {data:[]} : res.json()
+    if(res.status===204)return {data:[]}
+    const data=await res.json()
+    if(!signal?.aborted && data)remember(path,res.headers,data,started)
+    return data
   }
 
   async function englishCatalog(allAvailable) {
@@ -52,7 +96,7 @@ const bible = (() => {
 
   async function passage(id,signal,version=defaultVersion) {
     const [info, result, index] = await Promise.all([
-      request('bibles/' + version,signal),
+      request('bibles/' + version),
       request('bibles/' + version + '/passages/' + encodeURIComponent(id) + '?format=text',signal),
       version !== defaultVersion && id.includes('-') ? verses(id,signal,version) : null
     ])
@@ -68,8 +112,7 @@ const bible = (() => {
     return {text:result.content,credit}
   }
 
-  // Share one listing across rapid choices. After a request resolves the
-  // browser's private HTTP cache handles max-age and revalidation.
+  // Share the paginated listing while choices are in flight.
   let pendingList
   async function recordings() {
     const items=[]
