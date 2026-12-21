@@ -12,7 +12,7 @@
   const status=el('version-status')
   const featured=[111,12,3034,1932] // NIV, ASV, BSB, FBV
   const rank=item=>featured.includes(item.id) ? featured.indexOf(item.id) : featured.length
-  let catalog, expires=0
+  let pickerRequest=0
   function scroll(step) {
     strip.scrollBy({left:step*Math.max(145,strip.clientWidth-90),
       behavior:reduceMotion.matches ? 'instant' : 'smooth'})
@@ -86,14 +86,13 @@
     if (reader.hasAttribute('aria-busy')) return
     picker.showModal()
     const book=trials[current].remedies[verseIndex].id.split('.')[0]
-    if (!catalog || Date.now()>=expires) {
-      status.textContent='Loading English versions…'
-      strip.replaceChildren()
-      expires=Date.now()+300000
-      catalog=bible.versions()
-    }
+    const request=++pickerRequest
+    status.textContent='Loading English versions…'
+    strip.replaceChildren()
     try {
-      const list=await catalog
+      // Each page observes its own HTTP freshness in bible.js.
+      const list=await bible.versions()
+      if (request!==pickerRequest) return
       if (!list.length) throw new Error()
       if (!picker.open) return
       const items=[...list].sort((a,b)=>rank(a)-rank(b) ||
@@ -104,7 +103,7 @@
       strip.scrollLeft=0
       updateArrows()
     } catch {
-      catalog=null
+      if (request!==pickerRequest) return
       status.textContent='Couldn’t load versions. Close and reopen to retry.'
     }
   }
