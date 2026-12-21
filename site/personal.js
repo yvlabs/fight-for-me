@@ -170,5 +170,8 @@ const personal = (() => {
     const firstField = name ? verse : trial
     firstField.focus()
   }
-  return {init,open}
+  function hasSavedScrolls() {
+    try { return !!localStorage.getItem(key) } catch { return false }
+  }
+  return {init,open,hasSavedScrolls}
 })()
