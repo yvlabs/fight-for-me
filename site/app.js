@@ -6,7 +6,7 @@ const desk = document.querySelector('.desk')
 const options = el('options')
 const filter = el('filter')
 const inOverview = () => main.classList.contains('overview')
-let listPosition = 0, lastTrial
+let listPosition = 0, listAnchor, lastTrial
 let request, verseIndex=0
 let edition={id:111,abbr:'NIV'}
 
@@ -138,13 +138,23 @@ document.fonts.ready.then(fitTitle)
 
 // Fit the actual rendered text above the fixed controls and attribution.
 // Keep scrolling available for unusually small viewports and enlarged system text.
+const stage = document.querySelector('.verse-stage')
+const tools = document.querySelector('.passage-tools')
+let lastFit
 function fitPassage() {
-  if (!el('reader').classList.contains('revealed')) return
-  const passage = el('passage')
+  if (!reader.classList.contains('revealed')) return
+  const passage = passageText
+  const hiLimit = Math.ceil(Math.min(innerWidth * .108, innerHeight * .145, 160))
+  const room = stage.clientHeight-tools.offsetHeight-parseFloat(getComputedStyle(tools).marginTop)
+  const key = [stage.clientWidth,room,hiLimit].join(':')
+  // One verse update can trigger both observers. Only measure it once.
+  if (key===lastFit || room<=0) return
+  lastFit=key
+  const top=passage.scrollTop
   passage.classList.remove('fits')
   const fits = () => passage.scrollHeight <= passage.clientHeight && passage.scrollWidth <= passage.clientWidth
   let lo = 16
-  let hi = Math.ceil(Math.min(innerWidth * .108, innerHeight * .145, 160))
+  let hi = hiLimit
   while (lo < hi) {
     const size = Math.ceil((lo + hi) / 2)
     passage.style.fontSize = size + 'px'
@@ -154,11 +164,12 @@ function fitPassage() {
   passage.style.fontSize = lo + 'px'
   // Even a fraction of a scrollable pixel lets a focused word shift on tap.
   passage.classList.toggle('fits', fits())
+  if (top) passage.scrollTop=top
 }
 const passageLayout=new ResizeObserver(fitPassage)
-passageLayout.observe(document.querySelector('.verse-stage'))
-passageLayout.observe(document.querySelector('.passage-tools'))
-document.fonts.ready.then(fitPassage)
+passageLayout.observe(stage)
+passageLayout.observe(tools)
+document.fonts.ready.then(()=>{lastFit=null;fitPassage()})
 
 function stopPassage(switching=false) {
   request?.abort()
@@ -340,7 +351,7 @@ function setReferences(remedies) {
 async function slideOut(direction) {
   if (reduceMotion.matches || !passageText.animate) return
   const animation=passageText.animate([{opacity:1,translate:'0 0'},
-    {opacity:0,translate:-direction*42+'px 0'}],{duration:190,easing:'ease-in',fill:'forwards'})
+    {opacity:0,translate:-direction*26+'px 0'}],{duration:135,easing:'ease-in',fill:'forwards'})
   moves.set(passageText,animation)
   await animation.finished.catch(()=>{})
   animation.cancel()
@@ -387,6 +398,7 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
   el('amen').hidden=!loaded
   if (loaded) {
     el('credit').textContent=result.credit || ''
+    lastFit=null
     readingCue.display(result.text)
     narration.prepare(metadata,signal)
   } else {
@@ -400,7 +412,7 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
   fitPassage()
   passageText.scrollTop=0
   reader.querySelector('footer').scrollTop=0
-  if (!initial) enter(passageText,{opacity:0,translate:direction*56+'px 0'},410)
+  if (!initial) enter(passageText,{opacity:0,translate:direction*32+'px 0'},245)
 }
 function adjacent(step) {
   if (el('reader').hasAttribute('aria-busy')) return
@@ -426,6 +438,8 @@ function show(i, p=0, origin=null) {
   for (const node of [el('title'),heading,el('vista'),el('storm'),desk]) moves.get(node)?.cancel()
   if (opening) {
     listPosition = window.scrollY
+    // A first save can insert Saved above the rows while the list is away.
+    listAnchor = lastTrial?.isConnected ? {node:lastTrial, top:lastTrial.getBoundingClientRect().top} : null
     main.classList.remove('overview')
     window.scrollTo(0,0)
     el('choose').focus({preventScroll:true})
@@ -532,11 +546,14 @@ pinned.observe(desk)
 function overview() {
   closeReader()
   main.classList.add('overview')
-  window.scrollTo(0,listPosition)
-  const target = lastTrial?.isConnected ? lastTrial : el('find')
+  const offset = listAnchor?.node.isConnected
+    ? window.scrollY + listAnchor.node.getBoundingClientRect().top - listAnchor.top
+    : listPosition
+  window.scrollTo(0,listPosition===0 ? 0 : offset)
+  const target = lastTrial?.isConnected && !lastTrial.hidden ? lastTrial : el('find')
   target.focus({preventScroll:true})
-  enter(el('library'),{opacity:.2,translate:'0 -10px'})
-  enter(desk,{opacity:.2,translate:'0 14px'})
+  enter(el('library'),{opacity:.5},155)
+  enter(desk,{opacity:.5},155)
 }
 el('choose').onclick = overview
 el('find').onclick = () => {
@@ -638,17 +655,24 @@ el('add').onclick = () => {
   if (request && el('reader').hidden) closeReader()
   personal.open(inOverview() ? '' : trials[current].name)
 }
-Promise.all([
-  fetch('trials.json').then(r=>r.json()),
-  fetch('books.json').then(r=>r.json()).catch(()=>null)
-]).then(([data,books])=>{
-  trials=data.trials
-  if (books) {
-    trials=personal.init(data.trials,books,updateScrolls)
-    el('add').disabled=false
-  } else el('add').hidden=true
-  loadBookmarks()
-  library()
+const bookIndex=fetch('books.json').then(r=>r.json()).catch(()=>null)
+fetch('trials.json').then(r=>r.json()).then(async data=>{
   el('hope-retry').onclick = () => loadHope(data.overviewVerse)
   loadHope(data.overviewVerse)
+  // Personal entries depend on the book index. Everyone else can browse
+  // while it downloads, without a second render replacing a scrolled list.
+  trials=data.trials
+  function displayList() {
+    loadBookmarks()
+    library()
+  }
+  const custom=personal.hasSavedScrolls()
+  if (!custom) displayList()
+  const books=await bookIndex
+  if (books) {
+    const combined=personal.init(data.trials,books,updateScrolls)
+    if (custom) trials=combined
+    el('add').disabled=false
+  } else el('add').hidden=true
+  if (custom) displayList()
 }).catch(()=>{el('error').hidden=false})
