@@ -12,13 +12,13 @@
   <link rel="preload" as="fetch" href="books.json" crossorigin>
   <link rel="preload" as="image" href="assets/parchment.svg">
   <link rel="preload" as="font" href="assets/CormorantGaramond.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=stable6">
+  <link rel="stylesheet" href="style.css?v=ripple7">
   <script src="fortress.js" defer></script>
   <script src="scene.js?v=stable6" defer></script>
   <script src="bible.js?v=stable6" defer></script>
-  <script src="player.js?v=tools3" defer></script>
+  <script src="player.js?v=ripple7" defer></script>
   <script src="personal.js?v=stable6" defer></script>
-  <script src="app.js?v=stable6" defer></script>
+  <script src="app.js?v=ripple7" defer></script>
   <script src="controls.js?v=stable6" defer></script>
 </head>
 <body>
@@ -28,7 +28,9 @@
   <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></symbol>
   <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
-  <symbol id="external" viewBox="0 0 12 12"><path d="M5 0h7v1H5zM5 1h7v1H5zM9 2h3v1H9zM0 3h4v1H0zM8 3h4v1H8zM0 4h2v1H0zM7 4h2v1H7zM10 4h2v1H10zM0 5h2v1H0zM6 5h2v1H6zM10 5h2v1H10zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM0 7h2v1H0zM4 7h2v1H4zM0 8h2v1H0zM9 8h2v1H9zM0 9h2v1H0zM9 9h2v1H9zM0 10h11v1H0zM0 11h11v1H0z"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 4h6v6M20 4 10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/>
+  </symbol>
   <symbol id="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
   <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5v15l13-7.5z" fill="currentColor"/></symbol>
   <symbol id="star" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 .95-5.1 4.96 1.2 7-6.2-3.3-6.2 3.3 1.2-7L1.9 9.35l7-.95Z"/></symbol>
@@ -171,7 +173,7 @@
     <h2 id="details-title">About the scrolls</h2>
   </div>
   <div class="notes">
-    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to begin. Tap the version beside the reference to compare English Bibles. Star a trial on its scroll screen, or star a passage to save it with its trial and version. Open Saved on the trial list to return to a save or remove it. When a play triangle appears, tap the verse reference to play or pause YouVersion audio. Your first tap lights up the first word. Tap anywhere on the reading screen to advance one word at a time. Use the arrows beside Amen for the previous or next passage in the same trial. They wrap around and preserve the scene. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. Tap Amen at any point to finish bringing down the tower, reveal the cross and fade the page to white. Audio can keep playing. Use the back arrow or Escape to return to the scrolls. The external link beside the version opens the passage on YouVersion in a new tab.</p>
+    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to begin. Tap the version beside the reference to compare English Bibles. Star a trial on its scroll screen, or star a passage to save it with its trial and version. Open Saved on the trial list to return to a save or remove it. When a play triangle appears, tap the verse reference to play or pause YouVersion audio. Your first tap lights up the first word. Tap anywhere on the reading screen to advance one word at a time. Use the arrows beside Amen for the previous or next passage in the same trial. They wrap around and preserve the scene. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. Tapping the last word triggers Amen automatically. You can also tap Amen at any point to finish bringing down the tower, reveal the cross and fade the page to white. Audio can keep playing. Use the back arrow or Escape to return to the scrolls. The external link beside the version opens the passage on YouVersion in a new tab.</p>
     <p>The trial and passage pairings draw on community votes in the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener noreferrer">OpenBible.info Topical Bible</a>. We selected, regrouped and relabeled entries and adjusted verse ranges from its December 14, 2026 <a href="https://a.openbible.info/data/topic-scores.zip">index</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
     <p>Your own trials come first. Anxiety leads the built-in list because it was among the <a href="https://www.youversion.com/news/anxiety-hope-and-healing-youversion-reveals-what-the-world-is-searching-for-in-the-bible-this-year" target="_blank" rel="noopener noreferrer">top Bible App searches</a>. Next come five experiences in <a href="https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx" target="_blank" rel="noopener noreferrer">Gallup’s worldwide survey</a>, ordered by how often people reported them. The rest follow <a href="https://a.openbible.info/data/topic-votes.txt" target="_blank" rel="noopener noreferrer">OpenBible topic votes</a>, a measure of interest that can differ from how common a struggle is.</p>
     <p>Read each passage in context. There is no score, diagnosis or promise of recovery. Some trials involve adult themes.</p>
