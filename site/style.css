@@ -288,36 +288,57 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 }
 #verse-nav{
   position:relative;display:grid;align-items:center;justify-self:center;width:min(100%,680px);
-  grid-template-columns:1fr 1.25fr 1fr;gap:6px;margin-top:clamp(5px,1.6dvh,20px)
+  grid-template-columns:1fr min(33%,110px) 1fr;gap:6px;margin-top:clamp(4px,1.05dvh,16px)
 }
-#verse-nav .actions #amen{font-size:20px;border-radius:99px}
+#verse-nav .actions #amen{
+  position:relative;width:min(100%,110px);min-height:52px;border-radius:13px;font-size:20px
+}
+@media(prefers-reduced-motion:no-preference){
+  #amen.completing{animation:tap-pulse .69s ease-in-out,amen-press .16s .70s ease-in forwards}
+  #amen.completing::before,#amen.completing::after{
+    content:"";position:absolute;inset:-1px;border:2px solid white;border-radius:inherit;
+    pointer-events:none;opacity:0;animation:amen-ripple .69s ease-out
+  }
+  #amen.completing::after{animation-delay:.13s}
+  @keyframes amen-ripple{
+    0%{opacity:0}
+    15%{opacity:.8}
+    100%{opacity:0;transform:scale(1.29,1.6)}
+  }
+  @keyframes amen-press{to{scale:.93;filter:brightness(.82)}}
+}
 .passage-tools{
+  --target:52px;
   display:flex;align-items:center;justify-content:center;flex:none;width:100%;
-  color:#f0d098;margin-top:clamp(5px,1.25dvh,16px)
+  color:var(--gold);margin-top:clamp(4px,.85dvh,12px);
+  font:600 clamp(17px,4.9vw,22px)/1.15 var(--ui)
 }
 #reference{
-  position:relative;display:flex;align-items:center;min-height:44px;min-width:0;
-  font-size:clamp(15px,4.2vw,19px);font-weight:550;text-align:center;
-  text-wrap:balance;line-height:1.14;overflow-wrap:anywhere
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:var(--target);min-width:var(--target);padding:0 3px;color:inherit;
+  font:inherit;text-align:center;text-wrap:balance;overflow-wrap:anywhere
 }
-#play-reference{position:absolute;inset:0;background:none;border:none}
+#play-reference{position:absolute;inset:0;width:100%;height:100%;background:none;border:none}
 .passage-tools:has(#listen[hidden]) #play-reference{display:none}
-/* Balance the external link and avoid moving the reference under a finger
-   when YouVersion timing data arrives late or there is no recording. */
-.passage-tools:has(#listen[hidden])::before{content:"";flex:0 0 44px}
+/* Leave the control's space intact when audio resolves late. */
+.passage-tools:has(#listen[hidden])::before{content:"";flex:0 0 var(--target)}
 #listen,#context,#version{
-  display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;
-  flex:none;border:0;background:none;padding:0;color:inherit
+  display:inline-flex;justify-content:center;align-items:center;
+  min-width:var(--target);min-height:var(--target);
+  flex:none;border:0;background:none;padding:0;color:inherit;font:inherit
 }
-#listen svg{width:23px;height:23px;padding:5px;border:1.5px solid currentColor;border-radius:50%}
+#listen svg{width:30px;height:30px;padding:6px;border:2px solid currentColor;border-radius:50%}
 #listen use[href="#play"]{transform:translateX(1px)}
-#version{max-width:34%;padding:0 4px 0 12px;gap:6px;color:#c1bfc9;font-size:14px;overflow-wrap:anywhere}
-#version::before{content:"";flex:none;width:1px;height:14px;background:#555157;margin-right:6px}
-#version::after{content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-#context{color:#b0aeb5}
-#context svg{width:15px;height:15px}
+#version{max-width:34%;padding:0 3px 0 10px;gap:7px;overflow-wrap:anywhere}
+#version::before{content:"";flex:none;width:1px;height:1em;background:currentColor;opacity:.36;margin-right:5px}
+#version::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#context svg{width:25px;height:25px;shape-rendering:geometricPrecision}
+.passage-tools :is(button,a):active{background:#f0c97222;border-radius:12px}
 .amen .passage-tools{color:#835505}
-.amen #version{color:#463112}
+@media(max-width:359px){
+  .passage-tools{--target:50px}
+  #version{gap:5px;padding-left:5px}
+}
 .star{display:inline-flex;min-width:48px;min-height:48px;color:#fff6dc;background:none;border:none}
 .star svg{width:23px;height:23px;fill:none;filter:drop-shadow(0 1px 3px black)}
 .star[aria-pressed=true],#open-saves{color:var(--gold)}
@@ -350,15 +371,15 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 #verse-nav .actions button{width:min(100%,190px);min-height:44px}
 #next-verse{grid-column:3;grid-row:1}
 #verse-nav > button{
-  display:flex;width:fit-content;max-width:100%;min-width:0;min-height:44px;
-  padding:0;gap:1px;font-size:clamp(12px,3.35vw,15px);line-height:1.25;
+  display:flex;width:100%;max-width:175px;min-width:0;min-height:52px;
+  padding:0;gap:1px;font-size:clamp(13px,3.65vw,16px);line-height:1.25;
   background:none;border:0;color:#b0afbb;
   text-wrap:balance;transition:color .3s ease,background .3s ease,border-color .3s ease
 }
 #verse-nav > button span{min-width:0;overflow-wrap:anywhere}
 #verse-nav > button svg{height:20px;width:20px}
-#prev-verse{justify-self:start}
-#next-verse{justify-self:end}
+#prev-verse{justify-self:start;justify-content:flex-start}
+#next-verse{justify-self:end;justify-content:flex-end}
 #passage{
   width:100%;max-width:1600px;max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;
   font:400 clamp(27px,4vw,56px)/1.16 Georgia,"Times New Roman",serif;padding:.06em 2vw .12em;
@@ -391,16 +412,14 @@ main:has(.reading) #vista::after{
 }
 main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
 .amen #passage{color:#835505;--read-ink:#835505;text-shadow:none}
-.amen #reference{color:#835505}
 .amen #reader footer,.amen #audio-info{color:#626262}
 .amen #verse-nav > button{color:#655a4c;transition-delay:.42s}
 .amen #verse-nav > button:focus-visible{outline-color:#835505}
-.amen #context{color:#555}
-.amen #reader :is(#passage,#reference,footer,#context,#audio-info){
+.amen #reader :is(#passage,.passage-tools,footer,#audio-info){
   transition:background-color 1.15s ease-in-out,color .14s ease .48s,--read-ink .14s ease .48s,text-shadow .14s ease .48s
 }
 @media(prefers-reduced-motion:reduce){
-  html:has(.desk.amen),main:has(.amen),main:has(.amen) .scene,main:has(.amen) #vista::after,.amen #reader :is(#passage,#reference,footer,#context,#audio-info){transition:none}
+  html:has(.desk.amen),main:has(.amen),main:has(.amen) .scene,main:has(.amen) #vista::after,.amen #reader :is(#passage,.passage-tools,footer,#audio-info){transition:none}
 }
 .actions{position:relative;display:flex;gap:20px;justify-content:center;align-items:center;min-width:0}
 .actions button{font-size:17px;min-height:46px;width:min(190px,42vw);white-space:nowrap}

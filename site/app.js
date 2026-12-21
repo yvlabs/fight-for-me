@@ -103,10 +103,25 @@ async function revealReader(signal,exitMs) {
   el('return').focus({preventScroll:true})
 }
 
+// Only manual reading can finish a passage automatically. Give the last
+// word time to register and let explicit navigation take precedence.
+let amenTimer
+function cancelAutoAmen() {
+  clearTimeout(amenTimer)
+  el('amen').classList.remove('completing')
+}
+function queueAutoAmen() {
+  const button=el('amen')
+  button.classList.add('completing')
+  amenTimer=setTimeout(()=>button.click(),reduceMotion.matches ? 450 : 860)
+}
+el('listen').addEventListener('click',cancelAutoAmen)
+el('version').addEventListener('click',cancelAutoAmen)
+
 function tapVerse() {
   if (el('amen').disabled || !reader.classList.contains('revealed') ||
       reader.hasAttribute('aria-busy') || window.getSelection()?.type === 'Range') return
-  narration.tapReading()
+  if (narration.tapReading()) queueAutoAmen()
 }
 const readingSurface = target => desk.classList.contains('reading') && !target.closest('button,a,input')
 main.addEventListener('mousedown', event => {
@@ -172,6 +187,7 @@ passageLayout.observe(tools)
 document.fonts.ready.then(()=>{lastFit=null;fitPassage()})
 
 function stopPassage(switching=false) {
+  cancelAutoAmen()
   request?.abort()
   hidePrompt()
   moves.get(passageText)?.cancel()
@@ -423,6 +439,7 @@ el('prev-verse').onclick=()=>adjacent(-1)
 el('next-verse').onclick=()=>adjacent(1)
 el('return').onclick = returnToScrolls
 el('amen').onclick = () => {
+  cancelAutoAmen()
   readingCue.unhighlight()
   el('amen').disabled = true
   const fade = () => desk.classList.add('amen')

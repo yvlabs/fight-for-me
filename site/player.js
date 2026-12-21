@@ -46,6 +46,7 @@ const readingCue = (() => {
     highlight(word)
     word.classList.add('tapped')
     window.fortress?.readWord(nextWord, words.length)
+    return nextWord === words.length
   }
 
   function narrate() {
@@ -168,7 +169,7 @@ const narration = (() => {
       old.load()
       status('Listen')
     }
-    readingCue.tap()
+    return readingCue.tap()
   }
   return {clear, prepare, tapReading}
 })()
