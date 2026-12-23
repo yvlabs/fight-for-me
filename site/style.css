@@ -352,9 +352,15 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 #context svg{width:25px;height:25px;shape-rendering:geometricPrecision}
 .passage-tools :is(button,a):active{background:#f0c97222;border-radius:12px}
 .amen .passage-tools{color:#835505}
+/* Reserve up to three lines for long book names beside wide version labels. */
+@media(max-width:500px){
+  .passage-tools{line-height:1.05;min-height:3lh}
+  #version{max-width:30%}
+}
 @media(max-width:359px){
   .passage-tools{--target:50px}
-  #version{gap:5px;padding-left:5px}
+  #version{gap:4px;padding-left:3px;max-width:26%}
+  #reference{padding-inline:0;letter-spacing:-.015em}
 }
 .star{display:inline-flex;min-width:48px;min-height:48px;color:#fff6dc;background:none;border:none}
 .star svg{width:23px;height:23px;fill:none;filter:drop-shadow(0 1px 3px black)}
@@ -392,7 +398,10 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 #verse-nav > a svg{height:20px;width:20px}
 #prev-verse{justify-self:start;justify-content:flex-start}
 #next-verse{justify-self:end;justify-content:flex-end}
+/* Keep the reference controls at the bottom of the stage. Center shorter
+   readings in the space above them and let long readings scroll from the top. */
 #passage{
+  flex:1 1 0;align-content:safe center;
   width:100%;max-width:1600px;max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;
   font:400 clamp(27px,4vw,56px)/1.16 Georgia,"Times New Roman",serif;padding:.06em 2vw .12em;
   color:#fff5d9;transition:color .4s ease;white-space:pre-wrap;text-wrap:balance;overflow-wrap:break-word;overflow-anchor:none;
