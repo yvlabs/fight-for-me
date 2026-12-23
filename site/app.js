@@ -67,9 +67,26 @@ const promptText = el('read-prompt')
 const passageText = el('passage')
 const reader = el('reader')
 
-// Fetch in parallel with the full black interlude. Keep the scrolls in place
-// under the fade and switch layouts only when the screen is fully covered.
+// Remember the cue across trials and visits. If storage is blocked, keep
+// the same once-only behavior for the lifetime of this page.
+const tapPromptKey='strongholds.tapPromptSeen.v1'
+let tapPromptSeen=false
+function firstReading() {
+  if (tapPromptSeen) return false
+  tapPromptSeen=true
+  try {
+    if (localStorage.getItem(tapPromptKey)==='1') return false
+    localStorage.setItem(tapPromptKey,'1')
+  } catch { /* Storage is optional. */ }
+  return true
+}
+
 async function introduce(signal, remedies) {
+  if (!firstReading()) {
+    stageReader(remedies)
+    el('return').focus({preventScroll:true})
+    return
+  }
   main.inert=true
   promptText.hidden=false
   const exitMs=reduceMotion.matches || !promptText.animate ? 0 : 300
