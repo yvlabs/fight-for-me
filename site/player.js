@@ -41,14 +41,15 @@ const readingCue = (() => {
   }
 
   function tap() {
-    if (nextWord >= words.length) return
+    // Leave the final word highlighted until a separate tap requests Amen.
+    if (nextWord >= words.length) return words.length > 0
     const word = words[nextWord++]
     highlight(word)
     word.classList.add('tapped')
     window.fortress?.readWord(nextWord, words.length)
     // Only buzz for a tap that advanced the reading. Haptics are optional.
     try { navigator.vibrate?.(15) } catch { /* Device policy may block vibration. */ }
-    return nextWord === words.length
+    return false
   }
 
   function narrate() {
