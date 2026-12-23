@@ -260,6 +260,13 @@ window.fortress = (() => {
     },
     get progress(){return progress},
     pause(value){frozen=value},
+    restoreAmen(){
+      reset()
+      breakTo(1)
+      clock=2
+      ending={done:null}
+      window.battlefield?.redraw()
+    },
     finish(done){
       if(ending)return
       reading=null

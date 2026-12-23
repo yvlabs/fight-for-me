@@ -79,6 +79,10 @@ async function introduce(signal, remedies) {
   // the cue or prevent the reader from returning to the scrolls.
   await new Promise(resolve=>setTimeout(resolve,2000-exitMs))
   if (signal.aborted) return
+  stageReader(remedies)
+  revealReader(signal,exitMs)
+}
+function stageReader(remedies) {
   for (const node of [desk,el('title'),el('storm'),heading,el('vista')]) moves.get(node)?.cancel()
   desk.classList.add('reading')
   desk.setAttribute('aria-labelledby','reference')
@@ -86,7 +90,6 @@ async function introduce(signal, remedies) {
   el('amen').hidden=el('retry').hidden=true
   passageText.textContent='Loading…'
   reader.hidden=false
-  revealReader(signal,exitMs)
 }
 function hidePrompt() {
   moves.get(promptText)?.cancel()
@@ -215,6 +218,11 @@ function returnToScrolls() {
   if (page!==targetPage) show(current,targetPage)
   else {
     closeReader()
+    gameLinks.scrolls(false)
+    // Allow copying or opening a scroll with the newly selected version.
+    const trial=trials[current]
+    for (const [i,node] of [...el('scrolls').children].entries())
+      node.href=gameLinks.verseURL(trial,trial.remedies[page*size+i],edition)
     fanScrolls()
   }
   moveScene(previous)
@@ -275,6 +283,8 @@ function toggleBookmark(id=null) {
   const trial=trials[current].name
   const remove=isSaved(trial,id)
   const item={trial,id}
+  const remedies=trials[current].remedies
+  if (remedies.some(r=>r.shared && (!id || r.id===id))) item.link=location.hash
   if (id) item.version={id:edition.id,abbr:edition.abbr}
   const next=remove ? bookmarks.filter(b=>b.trial!==trial || b.id!==id) : [item,...bookmarks]
   if (writeBookmarks(next)) saveStatus(remove ? 'Removed from Saved' : id ? 'Trial and passage saved' : 'Trial saved')
@@ -292,22 +302,28 @@ function renderBookmarks() {
     const j=trials[i]?.remedies.findIndex(r=>r.id===item.id) ?? -1
     const passage=trials[i]?.remedies[j]
     const row=document.createElement('li')
-    const open=document.createElement('button')
+    const linked=typeof item.link==='string' && item.link.startsWith('#/trial/')
+    const unavailable=!linked && (i<0 || (item.id!==null && !passage))
+    const open=document.createElement(unavailable ? 'button' : 'a')
     const detail=document.createElement('span')
     open.textContent=item.trial
-    open.disabled=i<0 || (item.id!==null && !passage)
-    detail.textContent=open.disabled ? 'No longer available' : passage ?
-      passage.reference+' · '+item.version.abbr : 'All scrolls'
+    if (unavailable) open.disabled=true
+    else open.dataset.nav=''
+    detail.textContent=unavailable ? 'No longer available' : item.id ?
+      (passage?.reference || item.id)+' · '+item.version.abbr : 'All scrolls'
     open.append(detail)
-    open.onclick=()=>{
+    const href=linked ? item.link : unavailable ? null : passage ?
+      gameLinks.verseURL(trials[i],passage,item.version) : gameLinks.trialURL(trials[i])
+    if (href) gameLinks.bind(open,href,()=>{
       el('bookmarks').close()
       lastTrial=el('open-saves')
+      if (linked) return gameLinks.open(item.link)
       show(i,passage ? Math.floor(j/size) : 0)
       if (passage) {
         edition=item.version
         readScroll(j,{initial:true})
       }
-    }
+    })
     const remove=document.createElement('button')
     remove.textContent='Remove'
     remove.setAttribute('aria-label','Remove '+item.trial+' '+detail.textContent)
@@ -357,6 +373,7 @@ function setReferences(remedies) {
     const button=el(name)
     const neighbor=remedies[(verseIndex+step+count)%count]
     const [book,chapter,verses]=neighbor.id.split('.')
+    gameLinks.bind(button,gameLinks.verseURL(trials[current],neighbor,edition),()=>adjacent(step))
     button.hidden=count===1
     button.querySelector('span').textContent=shortBooks[book].replace(' ',' ')+' '+chapter+':'+verses.replace('-','–')
     button.setAttribute('aria-label',direction+' verse, '+neighbor.reference)
@@ -373,7 +390,7 @@ async function slideOut(direction) {
   await animation.finished.catch(()=>{})
   animation.cancel()
 }
-async function readScroll(index, {initial=false, direction=0, version}={}) {
+async function readScroll(index, {initial=false, direction=0, version, linkedVersion, completed=false}={}) {
   // A newer comparison can interrupt an earlier translation request.
   if (!promptText.hidden || (!version && reader.hasAttribute('aria-busy'))) return
   version ??= edition
@@ -384,7 +401,27 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
   request = new AbortController()
   const {signal}=request
   reader.setAttribute('aria-busy','true')
-  const covered=initial ? introduce(signal,remedies) : null
+  if (initial) {
+    gameLinks.reading(true,index,linkedVersion ? {id:linkedVersion} : version,completed)
+    if (completed) {
+      desk.classList.add('amen')
+      el('amen').disabled=true
+      window.fortress?.restoreAmen()
+      stageReader(remedies)
+    }
+  }
+  const covered=initial && !completed ? introduce(signal,remedies) : null
+  if (linkedVersion) {
+    // A URL supplies only the numeric ID. Use YouVersion's label and coverage.
+    const known=new Map([[111,'NIV'],[12,'ASV'],[3034,'BSB'],[1932,'FBV']])
+    const selected=known.has(linkedVersion) ? {id:linkedVersion,abbr:known.get(linkedVersion)}
+      : (await bible.versions().catch(()=>[])).find(v=>v.id===linkedVersion)
+    if (signal.aborted) return
+    if (!selected) saveStatus('Version unavailable. Showing NIV.')
+    version=selected || {id:111,abbr:'NIV'}
+    edition=version
+    if (!reader.hidden) setReferences(remedies)
+  }
   const available=!version.books || version.books.includes(id.split('.')[0])
   // Check coverage behind the opening cue, or after a short pause to skip
   // intermediate choices when browsing rapidly. Never hold up the text.
@@ -405,6 +442,7 @@ async function readScroll(index, {initial=false, direction=0, version}={}) {
 
   verseIndex=index
   edition=version
+  gameLinks.reading(false,index,edition,el('amen').disabled)
   if (!initial) setReferences(remedies)
   const loaded=!!result?.text?.trim()
   reader.classList.toggle('revealed',loaded)
@@ -436,13 +474,12 @@ function adjacent(step) {
   const count=trials[current].remedies.length
   if(count>1) readScroll((verseIndex+step+count)%count,{direction:step})
 }
-el('prev-verse').onclick=()=>adjacent(-1)
-el('next-verse').onclick=()=>adjacent(1)
-el('return').onclick = returnToScrolls
+gameLinks.bind(el('return'),'./',()=>history.back())
 el('amen').onclick = () => {
   cancelAutoAmen()
   readingCue.unhighlight()
   el('amen').disabled = true
+  gameLinks.complete()
   const fade = () => desk.classList.add('amen')
   if (window.fortress) window.fortress.finish(fade)
   else fade()
@@ -467,14 +504,26 @@ function show(i, p=0, origin=null) {
   const {name,remedies} = trials[current]
   const count = Math.ceil(remedies.length/size)
   page = (p+count)%count
+  gameLinks.scrolls(opening)
+  for (const [key,step] of [['back',-1],['forward',1]]) {
+    const next=trials[(current+step+trials.length)%trials.length]
+    gameLinks.bind(el(key),gameLinks.trialURL(next),()=>show(current+step))
+  }
+  for (const [key,step] of [['earlier',-1],['later',1]]) {
+    const next=(page+step+count)%count
+    gameLinks.bind(el(key),gameLinks.trialURL(trials[current],next),()=>show(current,page+step))
+  }
   el('title').textContent = name
   el('title').dataset.size = name.length>13?'widest':name.length>9?'long':name.length>6?'medium':'short'
   fitTitle()
   el('scrolls').replaceChildren(...remedies.slice(page*size,page*size+size).map(({id,reference,theme},offset)=>{
-    const button = document.createElement('button')
+    const button = document.createElement('a')
+    button.dataset.nav=''
     button.className='scroll'
     button.dataset.passage=id
-    button.onclick=()=>readScroll(page*size+offset,{initial:true})
+    const index=page*size+offset
+    gameLinks.bind(button,gameLinks.verseURL(trials[current],remedies[index],edition),
+      ()=>readScroll(index,{initial:true}))
     const ref = document.createElement('span')
     ref.className='verse '+(reference.length>19?'long':reference.length>15?'medium':'')
     ref.textContent=reference
@@ -500,19 +549,20 @@ function library() {
   const rows = document.createDocumentFragment()
   trials.forEach(({name},i)=>{
     if(!name.toLowerCase().includes(term)) return
-    const row = document.createElement('button')
+    const row = document.createElement('a')
+    row.dataset.nav=''
     row.className = 'trial-name'
     const word = document.createElement('span')
     word.textContent = name
     row.append(word)
     row.dataset.length = name.length>15?'widest':name.length>10?'long':'short'
-    row.onclick = () => {
+    gameLinks.bind(row,gameLinks.trialURL(trials[i]),()=>{
       lastTrial = row
       // Measure the actual letters in viewport coordinates before hiding the
       // scrolled list. The button itself spans almost the entire screen.
       show(i,0,{word:word.getBoundingClientRect(),color:getComputedStyle(row).color,
         divider:divider.getBoundingClientRect().top})
-    }
+    })
     rows.append(row)
   })
   if(!rows.childElementCount) {
@@ -564,6 +614,7 @@ pinned.observe(desk)
 function overview() {
   closeReader()
   main.classList.add('overview')
+  gameLinks.libraryPage()
   const offset = listAnchor?.node.isConnected
     ? window.scrollY + listAnchor.node.getBoundingClientRect().top - listAnchor.top
     : listPosition
@@ -573,7 +624,7 @@ function overview() {
   enter(el('library'),{opacity:.5},155)
   enter(desk,{opacity:.5},155)
 }
-el('choose').onclick = overview
+gameLinks.bind(el('choose'),'./',()=>history.back())
 el('find').onclick = () => {
   const bar = el('search-bar')
   bar.hidden = !bar.hidden
@@ -590,7 +641,7 @@ el('find').onclick = () => {
 }
 filter.oninput = library
 filter.onkeydown = e => {
-  if(e.key==='Enter')options.querySelector('button')?.click()
+  if(e.key==='Enter')options.querySelector('.trial-name')?.click()
 }
 
 // The overview passage is independent of the trial list and search.
@@ -617,10 +668,6 @@ for(const dialog of document.querySelectorAll('dialog')){
   dialog.querySelector('[data-close]').onclick=()=>dialog.close()
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 }
-el('back').onclick=()=>show(current-1)
-el('forward').onclick=()=>show(current+1)
-el('earlier').onclick=()=>show(current,page-1)
-el('later').onclick=()=>show(current,page+1)
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
   if(inOverview()){
@@ -630,7 +677,7 @@ document.addEventListener('keydown',e=>{
     }
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       const row = options.contains(e.target) ? e.target : null
-      const next = !row ? options.querySelector('button') :
+      const next = !row ? options.querySelector('.trial-name') :
         (e.key==='ArrowDown' ? row.nextElementSibling : row.previousElementSibling)
       if(next){
         e.preventDefault()
@@ -640,10 +687,10 @@ document.addEventListener('keydown',e=>{
     return
   }
   if (!promptText.hidden) {
-    if (e.key==='Escape') returnToScrolls()
+    if (e.key==='Escape') history.back()
     return
   }
-  if(e.key==='Escape')return el('reader').hidden ? overview() : returnToScrolls()
+  if(e.key==='Escape')return history.back()
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
     const step=e.key==='ArrowLeft' ? -1 : 1
@@ -654,10 +701,10 @@ document.addEventListener('keydown',e=>{
 function updateScrolls(next,name) {
   const old = trials[current]?.name
   const wasOverview = inOverview()
-  trials = next
+  trials = [...next]
   // Removing a custom scroll should also remove any corresponding save.
   if (!name) {
-    const kept=bookmarks.filter(b=>trials.some(t=>t.name===b.trial &&
+    const kept=bookmarks.filter(b=>b.link || trials.some(t=>t.name===b.trial &&
       (!b.id || t.remedies.some(r=>r.id===b.id))))
     if (kept.length!==bookmarks.length) writeBookmarks(kept)
   }
@@ -679,18 +726,20 @@ fetch('trials.json').then(r=>r.json()).then(async data=>{
   loadHope(data.overviewVerse)
   // Personal entries depend on the book index. Everyone else can browse
   // while it downloads, without a second render replacing a scrolled list.
-  trials=data.trials
+  trials=[...data.trials]
   function displayList() {
     loadBookmarks()
     library()
+    gameLinks.start()
   }
   const custom=personal.hasSavedScrolls()
-  if (!custom) displayList()
+  const waitForBooks=custom || !!location.hash
+  if (!waitForBooks) displayList()
   const books=await bookIndex
   if (books) {
     const combined=personal.init(data.trials,books,updateScrolls)
-    if (custom) trials=combined
+    if (custom) trials=[...combined]
     el('add').disabled=false
   } else el('add').hidden=true
-  if (custom) displayList()
+  if (waitForBooks) displayList()
 }).catch(()=>{el('error').hidden=false})

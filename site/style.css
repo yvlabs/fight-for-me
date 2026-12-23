@@ -13,7 +13,8 @@ svg{width:20px;height:20px;fill:currentColor;shape-rendering:crispEdges;pointer-
 .symbols{position:absolute;width:0;height:0}
 button,input{font:inherit;color:inherit}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button{
+a[data-nav]{text-decoration:none;text-align:center}
+button,:where(a[data-nav]){
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   appearance:none;cursor:pointer;padding:0;min-width:40px;min-height:40px;
   color:var(--gold);background:none;border:none
@@ -24,7 +25,7 @@ button:where(:not(.scroll,.step,.trial-name)){
   background:#000;border:1px solid var(--border-gold);border-radius:8px;
   font:500 16px/1.2 system-ui,sans-serif;color:var(--gold)
 }
-button svg,.search svg{shape-rendering:geometricPrecision}
+button svg,a[data-nav] svg,.search svg{shape-rendering:geometricPrecision}
 @media(hover:hover){
   button:hover:not(:disabled){filter:brightness(1.2)}
   .scroll:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.09) drop-shadow(0 5px #0a0a23)}
@@ -37,8 +38,8 @@ main{min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;position:relative;justify-content:space-between;align-items:center;gap:6px;padding:max(clamp(17px,2.85svh,36px),env(safe-area-inset-top)) clamp(20px,3.4vw,72px) 0}
 .brand{font:650 clamp(26px,2.6vw,38px)/1.08 Cormorant,Georgia,serif;letter-spacing:-.015em}
 #find,#add{min-height:44px;gap:7px;padding:0 15px}
-#trial-star{margin-left:auto}
-.overview #trial-star{display:none}
+#share-trial{margin-left:auto}
+.overview #trial-star,.overview #share-trial{display:none}
 .overview #find{margin-left:auto}
 .overview #add{margin-left:3px}
 #find svg,#choose svg{width:19px;height:19px}
@@ -101,7 +102,7 @@ header{display:flex;position:relative;justify-content:space-between;align-items:
 .scroll .topic{max-width:80%;font:550 5.6cqw/1.1 var(--ui);color:#7b3926;text-wrap:balance}
 .scroll .topic.long{font-size:4.85cqw}
 #pages{display:flex;align-items:center;gap:12px;margin:clamp(9px,1.6svh,25px) 0 0;color:var(--gold)}
-#pages button{min-width:38px;min-height:36px}
+#pages a{min-width:38px;min-height:36px}
 #pages svg{width:20px;height:20px}
 #position{font:500 14px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:80px;text-align:center}
 
@@ -352,7 +353,12 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 .star svg{width:23px;height:23px;fill:none;filter:drop-shadow(0 1px 3px black)}
 .star[aria-pressed=true],#open-saves{color:var(--gold)}
 .star[aria-pressed=true] svg,#open-saves svg{fill:currentColor}
+.share{min-width:48px;min-height:48px;background:none;border:0;color:#fff6dc}
+.share svg{height:23px;width:23px;filter:drop-shadow(0 1px 3px black)}
 #favorite{right:max(3vw,env(safe-area-inset-right))}
+#share-verse{right:calc(max(3vw,env(safe-area-inset-right)) + 48px)}
+.amen #share-verse{color:#835505}
+.amen #share-verse svg{filter:none}
 .amen #favorite{color:#835505}
 .amen #favorite svg{filter:none}
 #open-saves{padding-inline:14px;gap:7px}
@@ -362,7 +368,7 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 #bookmark-list{list-style:none;margin:0;padding:0 18px}
 #bookmark-list li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff26}
 #bookmark-list button{border:none;background:none;min-height:44px}
-#bookmark-list button:first-child{flex:1;display:grid;text-align:left;justify-content:start;padding:14px 0;gap:4px;color:var(--ivory);font-size:19px;overflow-wrap:anywhere}
+#bookmark-list :is(button,a):first-child{flex:1;display:grid;text-align:left;justify-content:start;padding:14px 0;gap:4px;color:var(--ivory);font-size:19px;overflow-wrap:anywhere}
 #bookmark-list span{font-size:14px;color:var(--gold)}
 #bookmark-list button:last-child{font-size:14px;color:#c1bfc9}
 #save-status{
@@ -379,14 +385,14 @@ main:has(.reading) :is(.trial,header),.reading :is(.divider,#scrolls,#pages){dis
 .actions{grid-column:2;grid-row:1}
 #verse-nav .actions button{width:min(100%,190px);min-height:44px}
 #next-verse{grid-column:3;grid-row:1}
-#verse-nav > button{
+#verse-nav > a{
   display:flex;width:100%;max-width:175px;min-width:0;min-height:52px;
   padding:0;gap:1px;font-size:clamp(13px,3.65vw,16px);line-height:1.25;
   background:none;border:0;color:#b0afbb;
   text-wrap:balance;transition:color .3s ease,background .3s ease,border-color .3s ease
 }
-#verse-nav > button span{min-width:0;overflow-wrap:anywhere}
-#verse-nav > button svg{height:20px;width:20px}
+#verse-nav > a span{min-width:0;overflow-wrap:anywhere}
+#verse-nav > a svg{height:20px;width:20px}
 #prev-verse{justify-self:start;justify-content:flex-start}
 #next-verse{justify-self:end;justify-content:flex-end}
 #passage{
@@ -422,8 +428,8 @@ main:has(.reading) #vista::after{
 main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
 .amen #passage{color:#835505;--read-ink:#835505;text-shadow:none}
 .amen #reader footer,.amen #audio-info{color:#626262}
-.amen #verse-nav > button{color:#655a4c;transition-delay:.42s}
-.amen #verse-nav > button:focus-visible{outline-color:#835505}
+.amen #verse-nav > a{color:#655a4c;transition-delay:.42s}
+.amen #verse-nav > a:focus-visible{outline-color:#835505}
 .amen #reader :is(#passage,.passage-tools,footer,#audio-info){
   transition:background-color 1.15s ease-in-out,color .14s ease .48s,--read-ink .14s ease .48s,text-shadow .14s ease .48s
 }
@@ -468,7 +474,7 @@ main:has(.amen) #vista::after{opacity:1;transition:opacity 1.15s ease-in-out}
 }
 #amen:disabled{opacity:0;visibility:hidden;pointer-events:none}
 
-#verse-nav > button:active,#amen:active{filter:brightness(.87)}
+#verse-nav > a:active,#amen:active{filter:brightness(.87)}
 /* Open above the lower safe area so the text stays visible while comparing. */
 #versions{
   --bottom:max(8px,env(safe-area-inset-bottom));
@@ -617,6 +623,10 @@ body:has(#versions[open]) #version::after{transform:translateY(2px) rotate(225de
   .reader-tools{top:4px;gap:2px}
   .passage-tools{font-size:clamp(17px,2.8vw,22px)}
   #favorite{right:65vw}
+  #share-verse{right:calc(65vw + 48px)}
+  #add span{display:none}
+  main:not(.overview) header{gap:1px}
+  main:not(.overview) #add{padding:0}
   #verse-nav,.passage-tools{margin-top:0}
   .left-tools{left:max(12px,env(safe-area-inset-left))}
   #choose,#return{font-size:14px}
