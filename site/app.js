@@ -124,8 +124,7 @@ async function revealReader(signal,exitMs) {
   el('return').focus({preventScroll:true})
 }
 
-// Only manual reading can finish a passage automatically. Give the last
-// word time to register and let explicit navigation take precedence.
+// Only a manual tap beyond the final word can start the Amen ripple.
 let amenTimer
 function cancelAutoAmen() {
   clearTimeout(amenTimer)
@@ -133,6 +132,7 @@ function cancelAutoAmen() {
 }
 function queueAutoAmen() {
   const button=el('amen')
+  if (button.classList.contains('completing')) return
   button.classList.add('completing')
   amenTimer=setTimeout(()=>button.click(),reduceMotion.matches ? 450 : 860)
 }
