@@ -25,8 +25,16 @@ const personal = (() => {
     return {
       id: book+'.'+chapter+'.'+range,
       reference: books[book]+' '+chapter+':'+range.replace('-','–'),
-      theme: 'My scroll'
+      theme: 'My scroll', custom:true
     }
+  }
+
+  // Accept only canonical reference IDs, using the same bounds as Add.
+  function fromId(id) {
+    const parts=/^([A-Z0-9]{3})\.(\d{1,3})\.(\d{1,3}(?:-\d{1,3})?)$/.exec(id)
+    if (!parts || !books?.[parts[1]]) return
+    const ref=parse(parts[1]+' '+parts[2]+':'+parts[3])
+    if (ref?.id===id) return {...ref,shared:true,theme:'Shared'}
   }
 
   function rebuild() {
@@ -173,5 +181,5 @@ const personal = (() => {
   function hasSavedScrolls() {
     try { return !!localStorage.getItem(key) } catch { return false }
   }
-  return {init,open,hasSavedScrolls}
+  return {init,open,hasSavedScrolls,fromId}
 })()
