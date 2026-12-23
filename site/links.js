@@ -74,7 +74,7 @@ const gameLinks = (() => {
     }
     return {name,id,custom,version:Number(params.get('version'))||111,page:Number(params.get('page'))-1}
   }
-  function resolve(hash,parent) {
+  function resolve(hash,parent,render=true) {
     const route=unpack(hash)
     if (!route) return
     const {name,id,custom,version}=route
@@ -95,12 +95,18 @@ const gameLinks = (() => {
       const trial={name,remedies}
       if (i<0) i=trials.length
       trials[i]=trial
-      library()
+      if (render) library()
     }
     const j=remedies.findIndex(r=>r.id===id)
     const p=j>=0 ? Math.floor(j/size) : Number.isInteger(route.page) &&
       route.page>0 && route.page*size<remedies.length ? route.page : 0
     return {i,j,p,version,missing:!!id && j<0}
+  }
+  // Bring starred shared scrolls back before rendering the trial list.
+  function restoreSaved(items) {
+    for (const item of items) {
+      if (typeof item.link==='string') resolve(item.link,null,false)
+    }
   }
   function open(hash,state) {
     const route=resolve(hash,state?.parent)
@@ -154,5 +160,5 @@ const gameLinks = (() => {
     window.addEventListener('popstate',restore)
     restore()
   }
-  return {start,bind,trialURL,verseURL,scrolls,reading,complete,libraryPage,open}
+  return {start,restoreSaved,bind,trialURL,verseURL,scrolls,reading,complete,libraryPage,open}
 })()

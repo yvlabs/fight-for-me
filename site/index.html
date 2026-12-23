@@ -12,14 +12,14 @@
   <link rel="preload" as="fetch" href="books.json" crossorigin>
   <link rel="preload" as="image" href="assets/parchment.svg">
   <link rel="preload" as="font" href="assets/CormorantGaramond.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=links9">
+  <link rel="stylesheet" href="style.css?v=stars10">
   <script src="fortress.js?v=links9" defer></script>
   <script src="scene.js?v=stable6" defer></script>
   <script src="bible.js?v=stable6" defer></script>
   <script src="player.js?v=buzz8" defer></script>
   <script src="personal.js?v=links9" defer></script>
-  <script src="links.js?v=links9" defer></script>
-  <script src="app.js?v=links9" defer></script>
+  <script src="links.js?v=stars10" defer></script>
+  <script src="app.js?v=stars10" defer></script>
   <script src="controls.js?v=stable6" defer></script>
 </head>
 <body>
@@ -65,7 +65,6 @@
       <label class="search" id="search-bar" hidden><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Find a trial" aria-label="Find a trial" autocomplete="off" spellcheck="false"></label>
     </div>
     <div id="library">
-      <button id="open-saves" class="star" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#star"/></svg>Saved</button>
       <div id="options" role="group" aria-label="All trials"><noscript>Enable JavaScript to browse the trial library.</noscript></div>
       <a id="about" href="#details" aria-haspopup="dialog">Sources and privacy</a>
       <p id="error" role="alert" hidden>The library couldn’t load. <a href="./">Try again</a></p>
@@ -124,14 +123,6 @@
 </main>
 <div id="read-prompt" role="status" hidden><span><strong>Tap</strong><br>as you read and pray</span></div>
 <div id="save-status" role="status" hidden></div>
-<dialog id="bookmarks" aria-labelledby="bookmarks-title">
-  <div class="modal-top">
-    <button data-close aria-label="Close saved items"><svg><use href="#close"/></svg></button>
-    <h2 id="bookmarks-title">Saved</h2>
-  </div>
-  <ul id="bookmark-list"></ul>
-  <p class="privacy">Saved in this browser only.</p>
-</dialog>
 <dialog id="versions" aria-labelledby="versions-title">
   <div class="modal-top">
     <button data-close aria-label="Close versions"><svg><use href="#close"/></svg></button>
@@ -179,9 +170,9 @@
     <h2 id="details-title">About the scrolls</h2>
   </div>
   <div class="notes">
-    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to begin. Tap the version beside the reference to compare English Bibles. Star a trial on its scroll screen, or star a passage to save it with its trial and version. Open Saved on the trial list to return to a save or remove it. When a play triangle appears, tap the verse reference to play or pause YouVersion audio. Your first tap lights up the first word. Tap anywhere on the reading screen to advance one word at a time. Use the arrows beside Amen for the previous or next passage in the same trial. They wrap around and preserve the scene. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. Tapping the last word triggers Amen automatically. You can also tap Amen at any point to finish bringing down the tower, reveal the cross and fade the page to white. Audio can keep playing. Use the back arrow or Escape to return to the scrolls. The external link beside the version opens the passage on YouVersion in a new tab.</p>
+    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to begin. Tap the version beside the reference to compare English Bibles. Star a trial on its scroll screen, or star a passage to save it with its trial and version. Starred trials and trials with starred passages appear first. Tap a filled star again to remove it. When a play triangle appears, tap the verse reference to play or pause YouVersion audio. Your first tap lights up the first word. Tap anywhere on the reading screen to advance one word at a time. Use the arrows beside Amen for the previous or next passage in the same trial. They wrap around and preserve the scene. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. Tapping the last word triggers Amen automatically. You can also tap Amen at any point to finish bringing down the tower, reveal the cross and fade the page to white. Audio can keep playing. Use the back arrow or Escape to return to the scrolls. The external link beside the version opens the passage on YouVersion in a new tab.</p>
     <p>The trial and passage pairings draw on community votes in the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener noreferrer">OpenBible.info Topical Bible</a>. We selected, regrouped and relabeled entries and adjusted verse ranges from its December 14, 2026 <a href="https://a.openbible.info/data/topic-scores.zip">index</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
-    <p>Your own trials come first. Anxiety leads the built-in list because it was among the <a href="https://www.youversion.com/news/anxiety-hope-and-healing-youversion-reveals-what-the-world-is-searching-for-in-the-bible-this-year" target="_blank" rel="noopener noreferrer">top Bible App searches</a>. Next come five experiences in <a href="https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx" target="_blank" rel="noopener noreferrer">Gallup’s worldwide survey</a>, ordered by how often people reported them. The rest follow <a href="https://a.openbible.info/data/topic-votes.txt" target="_blank" rel="noopener noreferrer">OpenBible topic votes</a>, a measure of interest that can differ from how common a struggle is.</p>
+    <p>After starred trials, your own trials come first. Anxiety leads the built-in list because it was among the <a href="https://www.youversion.com/news/anxiety-hope-and-healing-youversion-reveals-what-the-world-is-searching-for-in-the-bible-this-year" target="_blank" rel="noopener noreferrer">top Bible App searches</a>. Next come five experiences in <a href="https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx" target="_blank" rel="noopener noreferrer">Gallup’s worldwide survey</a>, ordered by how often people reported them. The rest follow <a href="https://a.openbible.info/data/topic-votes.txt" target="_blank" rel="noopener noreferrer">OpenBible topic votes</a>, a measure of interest that can differ from how common a struggle is.</p>
     <p>Read each passage in context. There is no score, diagnosis or promise of recovery. Some trials involve adult themes.</p>
     <p>Use Add to save a verse under an existing trial or create a new one. Anyone using this browser profile can see your saved names and references. To remove them, open Add and expand My scrolls. The app does not save the text or audio.</p>
     <p>Saved trials, references and version choices are visible to anyone using this browser profile. Your browser history can show trial names and references. Amen stays in this tab’s reading entry. Share opens the trial or passage without your progress. Shared custom scrolls are temporary unless you star them. The overview loads a single verse from the YouVersion Platform. Opening a scroll requests its passage and publisher notice. The version picker requests the English catalog. The reader checks YouVersion for a matching recording and verse timings. Tapping the play triangle or its reference starts streaming audio. The app sends only references and version requests to YouVersion. Anyone with a shared link can see the trial name and included references. External links open sites with their own privacy practices.</p>
