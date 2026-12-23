@@ -222,7 +222,7 @@ function returnToScrolls() {
     // Allow copying or opening a scroll with the newly selected version.
     const trial=trials[current]
     for (const [i,node] of [...el('scrolls').children].entries())
-      node.href=gameLinks.verseURL(trial,trial.remedies[page*size+i],edition)
+      node.href=gameLinks.verseURL(trial,trial.remedies[page*size+i],scrollVersion(trial.name,node.dataset.passage))
     fanScrolls()
   }
   moveScene(previous)
@@ -232,7 +232,9 @@ function returnToScrolls() {
 // Store identifiers only. Never persist Scripture, audio or reading progress.
 const bookmarkKey='strongholds.bookmarks.v1'
 let bookmarks=[], statusTimer
-const isSaved=(trial,id=null)=>bookmarks.some(item=>item.trial===trial && item.id===id)
+const bookmark=(trial,id=null)=>bookmarks.find(item=>item.trial===trial && item.id===id)
+const isSaved=(trial,id)=>!!bookmark(trial,id)
+const scrollVersion=(trial,id)=>bookmark(trial,id)?.version ?? edition
 function saveStatus(message) {
   const status=el('save-status')
   clearTimeout(statusTimer)
@@ -241,7 +243,6 @@ function saveStatus(message) {
   statusTimer=setTimeout(()=>{status.hidden=true},1800)
 }
 function refreshStars() {
-  el('open-saves').hidden=!bookmarks.length
   const trial=trials[current]?.name
   el('trial-star').setAttribute('aria-pressed',String(isSaved(trial)))
   el('favorite').setAttribute('aria-pressed',String(isSaved(trial,el('favorite').dataset.passage)))
@@ -287,67 +288,18 @@ function toggleBookmark(id=null) {
   if (remedies.some(r=>r.shared && (!id || r.id===id))) item.link=location.hash
   if (id) item.version={id:edition.id,abbr:edition.abbr}
   const next=remove ? bookmarks.filter(b=>b.trial!==trial || b.id!==id) : [item,...bookmarks]
-  if (writeBookmarks(next)) saveStatus(remove ? 'Removed from Saved' : id ? 'Trial and passage saved' : 'Trial saved')
+  if (!writeBookmarks(next)) return
+  // Reorder the hidden list before Back reveals it, never during a swipe.
+  library()
+  lastTrial=[...options.children].find(row=>row.textContent===trial)
+  if (lastTrial?.classList.contains('starred')) listPosition=0
+  saveStatus(remove ? 'Star removed' : id ? 'Trial and passage saved' : 'Trial saved')
 }
 el('trial-star').onclick=()=>toggleBookmark()
 el('favorite').onclick=()=>{
   if (!reader.hasAttribute('aria-busy')) toggleBookmark(el('favorite').dataset.passage)
 }
 el('play-reference').onclick=()=>el('listen').click()
-
-function renderBookmarks() {
-  const list=el('bookmark-list')
-  list.replaceChildren(...bookmarks.map((item,index)=>{
-    const i=trials.findIndex(t=>t.name===item.trial)
-    const j=trials[i]?.remedies.findIndex(r=>r.id===item.id) ?? -1
-    const passage=trials[i]?.remedies[j]
-    const row=document.createElement('li')
-    const linked=typeof item.link==='string' && item.link.startsWith('#/trial/')
-    const unavailable=!linked && (i<0 || (item.id!==null && !passage))
-    const open=document.createElement(unavailable ? 'button' : 'a')
-    const detail=document.createElement('span')
-    open.textContent=item.trial
-    if (unavailable) open.disabled=true
-    else open.dataset.nav=''
-    detail.textContent=unavailable ? 'No longer available' : item.id ?
-      (passage?.reference || item.id)+' · '+item.version.abbr : 'All scrolls'
-    open.append(detail)
-    const href=linked ? item.link : unavailable ? null : passage ?
-      gameLinks.verseURL(trials[i],passage,item.version) : gameLinks.trialURL(trials[i])
-    if (href) gameLinks.bind(open,href,()=>{
-      el('bookmarks').close()
-      lastTrial=el('open-saves')
-      if (linked) return gameLinks.open(item.link)
-      show(i,passage ? Math.floor(j/size) : 0)
-      if (passage) {
-        edition=item.version
-        readScroll(j,{initial:true})
-      }
-    })
-    const remove=document.createElement('button')
-    remove.textContent='Remove'
-    remove.setAttribute('aria-label','Remove '+item.trial+' '+detail.textContent)
-    remove.onclick=()=>{
-      if (!writeBookmarks(bookmarks.filter(b=>b!==item))) {
-        el('bookmarks').close()
-        return
-      }
-      if (!bookmarks.length) {
-        el('bookmarks').close()
-        el('find').focus()
-      } else {
-        renderBookmarks()
-        list.children[Math.min(index,bookmarks.length-1)].firstChild.focus()
-      }
-    }
-    row.append(open,remove)
-    return row
-  }))
-}
-el('open-saves').onclick=()=>{
-  renderBookmarks()
-  el('bookmarks').showModal()
-}
 
 const shortBooks = {
   GEN:'Gen', EXO:'Ex', LEV:'Lev', NUM:'Num', DEU:'Deut', JOS:'Josh', JDG:'Judg', RUT:'Ruth',
@@ -493,7 +445,6 @@ function show(i, p=0, origin=null) {
   for (const node of [el('title'),heading,el('vista'),el('storm'),desk]) moves.get(node)?.cancel()
   if (opening) {
     listPosition = window.scrollY
-    // A first save can insert Saved above the rows while the list is away.
     listAnchor = lastTrial?.isConnected ? {node:lastTrial, top:lastTrial.getBoundingClientRect().top} : null
     main.classList.remove('overview')
     window.scrollTo(0,0)
@@ -522,8 +473,10 @@ function show(i, p=0, origin=null) {
     button.className='scroll'
     button.dataset.passage=id
     const index=page*size+offset
-    gameLinks.bind(button,gameLinks.verseURL(trials[current],remedies[index],edition),
-      ()=>readScroll(index,{initial:true}))
+    gameLinks.bind(button,gameLinks.verseURL(trials[current],remedies[index],scrollVersion(name,id)),()=>{
+      edition=scrollVersion(name,id)
+      readScroll(index,{initial:true})
+    })
     const ref = document.createElement('span')
     ref.className='verse '+(reference.length>19?'long':reference.length>15?'medium':'')
     ref.textContent=reference
@@ -547,8 +500,14 @@ function show(i, p=0, origin=null) {
 function library() {
   const term = filter.value.trim().toLowerCase()
   const rows = document.createDocumentFragment()
-  trials.forEach(({name},i)=>{
-    if(!name.toLowerCase().includes(term)) return
+  // One row per trial, including trials with only a saved passage.
+  // Keep the original indices for navigation and the original order for the rest.
+  const rank=new Map()
+  for (const {trial} of bookmarks) if (!rank.has(trial)) rank.set(trial,rank.size)
+  const priority=name=>rank.get(name) ?? rank.size
+  const ordered=trials.map(({name},i)=>({name,i})).filter(t=>t.name.toLowerCase().includes(term))
+  ordered.sort((a,b)=>priority(a.name)-priority(b.name))
+  ordered.forEach(({name,i})=>{
     const row = document.createElement('a')
     row.dataset.nav=''
     row.className = 'trial-name'
@@ -556,11 +515,23 @@ function library() {
     word.textContent = name
     row.append(word)
     row.dataset.length = name.length>15?'widest':name.length>10?'long':'short'
-    gameLinks.bind(row,gameLinks.trialURL(trials[i]),()=>{
+    let startPage=0
+    if (rank.has(name)) {
+      row.classList.add('starred')
+      row.setAttribute('aria-label',name+', starred')
+      const star=el('trial-star').querySelector('svg').cloneNode(true)
+      word.prepend(star)
+      const recent=bookmarks.find(b=>b.trial===name && b.id)
+      if (recent) {
+        const index=trials[i].remedies.findIndex(r=>r.id===recent.id)
+        if (index>=0) startPage=Math.floor(index/size)
+      }
+    }
+    gameLinks.bind(row,gameLinks.trialURL(trials[i],startPage),()=>{
       lastTrial = row
       // Measure the actual letters in viewport coordinates before hiding the
       // scrolled list. The button itself spans almost the entire screen.
-      show(i,0,{word:word.getBoundingClientRect(),color:getComputedStyle(row).color,
+      show(i,startPage,{word:word.getBoundingClientRect(),color:getComputedStyle(row).color,
         divider:divider.getBoundingClientRect().top})
     })
     rows.append(row)
@@ -702,6 +673,7 @@ function updateScrolls(next,name) {
   const old = trials[current]?.name
   const wasOverview = inOverview()
   trials = [...next]
+  gameLinks.restoreSaved(bookmarks)
   // Removing a custom scroll should also remove any corresponding save.
   if (!name) {
     const kept=bookmarks.filter(b=>b.link || trials.some(t=>t.name===b.trial &&
@@ -727,13 +699,14 @@ fetch('trials.json').then(r=>r.json()).then(async data=>{
   // Personal entries depend on the book index. Everyone else can browse
   // while it downloads, without a second render replacing a scrolled list.
   trials=[...data.trials]
+  loadBookmarks()
   function displayList() {
-    loadBookmarks()
+    gameLinks.restoreSaved(bookmarks)
     library()
     gameLinks.start()
   }
   const custom=personal.hasSavedScrolls()
-  const waitForBooks=custom || !!location.hash
+  const waitForBooks=custom || !!location.hash || bookmarks.some(b=>b.link)
   if (!waitForBooks) displayList()
   const books=await bookIndex
   if (books) {
